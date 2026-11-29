@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
+import { useConfirm, useConfirmDiscardUnsavedChanges, useUnsavedChanges } from "./unsavedChanges";
 import { LockNoteOption, ZoneNote } from "../../../main/zodSchemas/schemas";
 
 function getLockButtonProps(lockNoteOption: LockNoteOption): {
@@ -32,7 +33,7 @@ function getLockButtonProps(lockNoteOption: LockNoteOption): {
     }
 }
 
-export function ZoneNotesSettingsComponent() {
+export function ZoneNotesSettingsComponent({ onUnsavedChangesChange }: { onUnsavedChangesChange?: (hasUnsavedChanges: boolean) => void }) {
     const [selectedBuild, setSelectedBuild] = useState("");
     const [allBuildNames, setAllBuildNames] = useState<string[]>([]);
     const [addingBuild, setAddingBuild] = useState(false);
@@ -40,6 +41,15 @@ export function ZoneNotesSettingsComponent() {
     const [buildToCopyName, setBuildToCopyName] = useState<string>("");
 
     const [editableZoneNotes, setEditableZoneNotes] = useState<ZoneNote[]>([]);
+    const [savedZoneNotes, setSavedZoneNotes] = useState<ZoneNote[]>([]);
+    const confirm = useConfirm();
+    const confirmDiscard = useConfirmDiscardUnsavedChanges();
+    const hasUnsavedChanges = useUnsavedChanges(savedZoneNotes, editableZoneNotes, onUnsavedChangesChange);
+
+    const loadZoneNotes = (zoneNotes: ZoneNote[]) => {
+        setEditableZoneNotes(zoneNotes);
+        setSavedZoneNotes(zoneNotes);
+    };
     const textareaRefs = React.useRef<{ [zoneCode: string]: HTMLTextAreaElement | null; }>({});
     const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -53,23 +63,24 @@ export function ZoneNotesSettingsComponent() {
             setSelectedBuild(response.buildName);
             setAllBuildNames(response.allBuildNames);
 
-            setEditableZoneNotes(response.allZoneNotes || []);
+            loadZoneNotes(response.allZoneNotes || []);
         });
     }, []);
 
-    const handleBuildDropdownSelection = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const handleBuildDropdownSelection = async (event: React.ChangeEvent<HTMLSelectElement>) => {
         const value = event.target.value;
+        if (!(await confirmDiscard(hasUnsavedChanges))) return;
         if (value === "__add__") {
             setAddingBuild(true);
             setNewBuildName("");
         } else {
             setAddingBuild(false);
             // Post the change to main process and get back the new build selected
-            window.electron.postBuildSelectedFromZoneNotes(event.target.value).then((response) => {
+            window.electron.postBuildSelectedFromZoneNotes(value).then((response) => {
                 setSelectedBuild(response.buildName);
                 setAllBuildNames(response.allBuildNames);
 
-                setEditableZoneNotes(response.allZoneNotes || []);
+                loadZoneNotes(response.allZoneNotes || []);
             });
         }
     };
@@ -82,19 +93,19 @@ export function ZoneNotesSettingsComponent() {
             setAddingBuild(false);
             setNewBuildName("");
 
-            setEditableZoneNotes(response.allZoneNotes || []);
+            loadZoneNotes(response.allZoneNotes || []);
         });
     };
 
-    const handleDeleteBuild = () => {
+    const handleDeleteBuild = async () => {
         if (
             selectedBuild &&
-            window.confirm(`Are you sure you want to delete build "${selectedBuild}"?`)
+            (await confirm(`Delete build "${selectedBuild}"? This cannot be undone.`, "Delete"))
         ) {
             window.electron.postDeleteBuildFromZoneNotes(selectedBuild).then((response) => {
                 setSelectedBuild(response.buildName);
                 setAllBuildNames(response.allBuildNames);
-                setEditableZoneNotes(response.allZoneNotes || []);
+                loadZoneNotes(response.allZoneNotes || []);
             });
         }
     };
@@ -107,12 +118,14 @@ export function ZoneNotesSettingsComponent() {
 
         // Save notes in main process and use returned state to refresh local state
         window.electron.saveZoneNotesForBuild(payload).then((response) => {
-            setEditableZoneNotes(response.allZoneNotes);
+            loadZoneNotes(response.allZoneNotes);
         });
     };
 
-    const handleCopyZoneNotesFromBuild = () => {
+    const handleCopyZoneNotesFromBuild = async () => {
         if (!buildToCopyName || buildToCopyName === selectedBuild) return;
+        const question = `Copy notes from "${buildToCopyName}"? This replaces the zone notes of "${selectedBuild}".`;
+        if (!(await confirm(question, "Replace"))) return;
 
         const payload = {
             buildName: selectedBuild,
@@ -120,7 +133,7 @@ export function ZoneNotesSettingsComponent() {
         };
 
         window.electron.postCopyZoneNotesFromBuild(payload).then((response) => {
-            setEditableZoneNotes(response.allZoneNotes || []);
+            loadZoneNotes(response.allZoneNotes || []);
         });
     };
 
