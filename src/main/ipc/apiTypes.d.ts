@@ -61,6 +61,10 @@ type channelReturnTypeMapping = {
 	zoneLayoutImageUpdates: string[];
 	getLayoutImagePaths: string[];
 
+	// Login/character select
+	gameWorldUpdates: boolean;
+	getInGameWorld: boolean;
+
 	// Level Tracker
 	subscribeToLevelUpdates: LevelDataDto;
 	getLevelState: LevelDataDto;
