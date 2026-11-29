@@ -21,7 +21,8 @@ import { ipcMainHandle, ipcWebContentsSend } from "./ipc/ipcWrappers.js";
 // Only allow one instance of the app
 if (!app.requestSingleInstanceLock()) {
 	log.info("Another instance of the app is already running, quitting this one.");
-	app.quit();
+	// app.quit is async, the 2nd instance still got to whenReady and made a window
+	app.exit(0);
 }
 
 export function getAutoUpdater(): AppUpdater {
@@ -216,6 +217,8 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 	ipcMainHandle("getLayoutImagePaths", async (_) => {
 		return objectFactory.getZoneTracker().zoneImageFilePaths;
 	});
+
+	ipcMainHandle("getInGameWorld", async () => objectFactory.getStateTracker().inGameWorld);
 
 	// Handle events from the level tracker
 	ipcMainHandle("getLevelState", async (_, args) => {
@@ -682,8 +685,14 @@ function registerGlobalHotkeys(mainWindow: BrowserWindow) {
 			value: objectFactory.getStateTracker().settingsOpen,
 		});
 
-		// Enable clicks on overlay
-		mainWindow.setIgnoreMouseEvents(!objectFactory.getStateTracker().settingsOpen);
+		// let the overlay lib know who gets focus, otherwise it stays on top of other apps
+		if (mainWindow.isVisible()) {
+			if (objectFactory.getStateTracker().settingsOpen) OverlayController.activateOverlay();
+			else OverlayController.focusTarget();
+		} else {
+			// game not attached, focusing would show the overlay on its own
+			mainWindow.setIgnoreMouseEvents(!objectFactory.getStateTracker().settingsOpen);
+		}
 	});
 	//Show/hide zone notes - default shown
 	globalShortcut.register("Ctrl+Alt+z", () => {

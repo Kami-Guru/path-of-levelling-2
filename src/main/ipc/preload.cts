@@ -93,6 +93,14 @@ electron.contextBridge.exposeInMainWorld("electron", {
 	},
 	getLayoutImagePaths: async () => ipcRendererInvokeGet("getLayoutImagePaths"),
 
+	// Login/character select
+	subscribeToGameWorldUpdates: (callback) => {
+		return ipcRendererOn("gameWorldUpdates", (_, args) => {
+			callback(args);
+		});
+	},
+	getInGameWorld: async () => ipcRendererInvokeGet("getInGameWorld"),
+
 	// Methods for the level tracker
 	subscribeToLevelUpdates: (callback) => {
 		return ipcRendererOn("subscribeToLevelUpdates", (_, args) => {
