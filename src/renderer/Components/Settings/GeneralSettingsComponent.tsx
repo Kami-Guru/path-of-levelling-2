@@ -28,8 +28,10 @@ export function GeneralSettingsComponent({
     const handleSaveFontSize = () => {
         const parsed = parseInt(fontSizeInput, 10);
         if (!isNaN(parsed)) {
-            window.electron.saveFontSize(parsed);
-            setFontSizeFunction(parsed);
+            window.electron.saveFontSize(parsed).then((savedFontSize) => {
+                setFontSizeFunction(savedFontSize);
+                setFontSizeInput(String(savedFontSize));
+            });
         }
     };
 

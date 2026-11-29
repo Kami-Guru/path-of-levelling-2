@@ -1,6 +1,6 @@
 import { BrowserWindow } from 'electron';
 import { LogWatcherService } from './LogWatcherService.js';
-import { OverlayPosition, UiSettings } from '../zodSchemas/schemas.js';
+import { FontSizeZodSchema, OverlayPosition, UiSettings } from '../zodSchemas/schemas.js';
 import { objectFactory } from '../objectFactory.js';
 
 export class SettingsService {
@@ -14,6 +14,7 @@ export class SettingsService {
 	}
 
 	saveFontSize(fontSize: number) {
+		if (!FontSizeZodSchema.safeParse(fontSize).success) return;
 		objectFactory.getStoreService().setGlobalSetting('fontSize', fontSize);
 	}
 
