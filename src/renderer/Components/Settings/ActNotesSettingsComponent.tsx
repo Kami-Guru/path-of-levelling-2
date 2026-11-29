@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useConfirm, useConfirmDiscardUnsavedChanges, useUnsavedChanges } from "./unsavedChanges";
 import { ActNote, LockNoteOption } from "../../../main/zodSchemas/schemas";
 
 function getLockButtonProps(lockNoteOption: LockNoteOption): {
@@ -32,7 +33,7 @@ function getLockButtonProps(lockNoteOption: LockNoteOption): {
     }
 }
 
-export function ActNotesSettingsComponent() {
+export function ActNotesSettingsComponent({ onUnsavedChangesChange }: { onUnsavedChangesChange?: (hasUnsavedChanges: boolean) => void }) {
     const [selectedBuild, setSelectedBuild] = useState("");
     const [allBuildNames, setAllBuildNames] = useState<string[]>([]);
     const [addingBuild, setAddingBuild] = useState(false);
@@ -40,6 +41,15 @@ export function ActNotesSettingsComponent() {
     const [buildToCopyName, setBuildToCopyName] = useState<string>("");
 
     const [editableActNotes, setEditableActNotes] = useState<ActNote[]>([]);
+    const [savedActNotes, setSavedActNotes] = useState<ActNote[]>([]);
+    const confirm = useConfirm();
+    const confirmDiscard = useConfirmDiscardUnsavedChanges();
+    const hasUnsavedChanges = useUnsavedChanges(savedActNotes, editableActNotes, onUnsavedChangesChange);
+
+    const loadActNotes = (actNotes: ActNote[]) => {
+        setEditableActNotes(actNotes);
+        setSavedActNotes(actNotes);
+    };
 
     // Load initial act names & notes from main
     useEffect(() => {
@@ -51,23 +61,24 @@ export function ActNotesSettingsComponent() {
             setSelectedBuild(response.buildName);
             setAllBuildNames(response.allBuildNames);
 
-            setEditableActNotes(response.allActNotes || []);
+            loadActNotes(response.allActNotes || []);
         });
     }, []);
 
-    const handleBuildDropdownSelection = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const handleBuildDropdownSelection = async (event: React.ChangeEvent<HTMLSelectElement>) => {
         const value = event.target.value;
+        if (!(await confirmDiscard(hasUnsavedChanges))) return;
         if (value === "__add__") {
             setAddingBuild(true);
             setNewBuildName("");
         } else {
             setAddingBuild(false);
             // Post the change to main process and get back the new build selected
-            window.electron.postBuildSelectedFromActNotes(event.target.value).then((response) => {
+            window.electron.postBuildSelectedFromActNotes(value).then((response) => {
                 setSelectedBuild(response.buildName);
                 setAllBuildNames(response.allBuildNames);
 
-                setEditableActNotes(response.allActNotes || []);
+                loadActNotes(response.allActNotes || []);
             });
         }
     };
@@ -80,19 +91,19 @@ export function ActNotesSettingsComponent() {
             setAddingBuild(false);
             setNewBuildName("");
 
-            setEditableActNotes(response.allActNotes || []);
+            loadActNotes(response.allActNotes || []);
         });
     };
 
-    const handleDeleteBuild = () => {
+    const handleDeleteBuild = async () => {
         if (
             selectedBuild &&
-            window.confirm(`Are you sure you want to delete build "${selectedBuild}"?`)
+            (await confirm(`Delete build "${selectedBuild}"? This cannot be undone.`, "Delete"))
         ) {
             window.electron.postDeleteBuildFromActNotes(selectedBuild).then((response) => {
                 setSelectedBuild(response.buildName);
                 setAllBuildNames(response.allBuildNames);
-                setEditableActNotes(response.allActNotes || []);
+                loadActNotes(response.allActNotes || []);
             });
         }
     };
@@ -104,7 +115,7 @@ export function ActNotesSettingsComponent() {
         };
         // Save notes in main process and use returned state to refresh local state
         window.electron.saveActNotesForBuild(payload).then((response) => {
-            setEditableActNotes(response.allActNotes || editableActNotes);
+            loadActNotes(response.allActNotes || editableActNotes);
         });
     };
 
@@ -117,7 +128,7 @@ export function ActNotesSettingsComponent() {
         };
 
         window.electron.postCopyActNotesFromBuild(payload).then((response) => {
-            setEditableActNotes(response.allActNotes || []);
+            loadActNotes(response.allActNotes || []);
         });
     };
 
