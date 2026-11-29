@@ -143,7 +143,7 @@ export function GemSettingsComponent() {
 					))}
 					<option value="__add__">Add build...</option>
 				</select>
-				{!addingBuild && (
+				{!addingBuild && selectedBuild !== "Default" && (
 					<button
 						className="GemSettingsDeleteBuildButton"
 						onClick={handleDeleteBuild}

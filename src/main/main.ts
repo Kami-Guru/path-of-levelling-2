@@ -243,6 +243,9 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
@@ -271,11 +274,21 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
 			mainWindow.webContents,
 			objectFactory.getGemTracker().getGemDataDto()
+		);
+
+		// Send the updated state to the Zone Tracker component
+		ipcWebContentsSend(
+			"zoneUpdatesFromLog",
+			mainWindow.webContents,
+			objectFactory.getZoneTracker().getZoneDataDto()
 		);
 
 		// Return the updated state to Gem Tracker Settings component
@@ -292,11 +305,21 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
 			mainWindow.webContents,
 			objectFactory.getGemTracker().getGemDataDto()
+		);
+
+		// Send the updated state to the Zone Tracker component
+		ipcWebContentsSend(
+			"zoneUpdatesFromLog",
+			mainWindow.webContents,
+			objectFactory.getZoneTracker().getZoneDataDto()
 		);
 
 		// Return the updated state to Gem Tracker Settings component
