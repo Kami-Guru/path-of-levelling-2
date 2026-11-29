@@ -13,11 +13,9 @@ export function GeneralSettingsComponent({
     const [isClientPathSaveClicked, setIsClientPathSaveClicked] = useState(false);
     const [isClientWatcherActive, setIsClientWatcherActive] = useState(Boolean);
 
-    // This basically just records keystrokes in the input component so that the text
-    // is actually stored.
     const handleClientPathChange = (event: any) => {
         setClientPath(event.target.value);
-        setIsClientPathSaveClicked(true);
+        setIsClientPathSaveClicked(false);
     };
 
     // Setting up the Font Size inputs
