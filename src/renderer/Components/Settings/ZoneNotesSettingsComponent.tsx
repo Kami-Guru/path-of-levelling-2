@@ -255,7 +255,7 @@ export function ZoneNotesSettingsComponent() {
                     ))}
                     <option value="__add__">Add build...</option>
                 </select>
-                {!addingBuild && (
+                {!addingBuild && selectedBuild !== "Default" && (
                     <button
                         className="ZoneNotesSettingsDeleteBuildButton"
                         onClick={handleDeleteBuild}

@@ -217,7 +217,7 @@ export function ActNotesSettingsComponent() {
                     ))}
                     <option value="__add__">Add build...</option>
                 </select>
-                {!addingBuild && (
+                {!addingBuild && selectedBuild !== "Default" && (
                     <button
                         className="ActNotesSettingsDeleteBuildButton"
                         onClick={handleDeleteBuild}
