@@ -725,6 +725,15 @@ function registerGlobalHotkeys(mainWindow: BrowserWindow) {
 			value: objectFactory.getStateTracker().gemTrackerOpen,
 		});
 	});
+	//Show/hide all trackers - hides all if all are shown, otherwise shows all
+	globalShortcut.register("Ctrl+Alt+a", () => {
+		const state = objectFactory.getStateTracker();
+		const open = !(state.zoneNotesOpen && state.layoutImagesOpen && state.levelTrackerOpen && state.gemTrackerOpen);
+		state.zoneNotesOpen = state.layoutImagesOpen = state.levelTrackerOpen = state.gemTrackerOpen = open;
+
+		for (const hotkey of ["ToggleZoneNotes", "ToggleLayoutImages", "ToggleLevelTracker", "ToggleGemTracker"] as const)
+			ipcWebContentsSend("Hotkeys", mainWindow.webContents, { hotkey, value: open });
+	});
 }
 
 //-----------------------testing
