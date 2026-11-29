@@ -174,17 +174,18 @@ export class LogWatcherService {
 		var monsterLevel = 0;
 		var zoneCode = "";
 
-		var newLines = buffer.toString();
+		// the log is only read once a second, so take the last zone/level not the first
+		for (const line of buffer.toString().split(/\r?\n/)) {
+			var matches = line.match(this.levelUpRegex);
+			if (matches) {
+				playerLevel = parseInt(matches[1]);
+			}
 
-		var matches = newLines.match(this.levelUpRegex);
-		if (matches) {
-			playerLevel = parseInt(matches[1]);
-		}
-
-		var matches = newLines.match(this.newZoneRegex);
-		if (matches) {
-			monsterLevel = parseInt(matches[1]);
-			zoneCode = matches[2];
+			var matches = line.match(this.newZoneRegex);
+			if (matches) {
+				monsterLevel = parseInt(matches[1]);
+				zoneCode = matches[2];
+			}
 		}
 
 		return { playerLevel, monsterLevel, zoneCode };
