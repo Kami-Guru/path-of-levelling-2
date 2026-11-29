@@ -250,8 +250,7 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 			objectFactory.getGemTracker().getGemDataDto()
 		);
 
-		// Send the updated state to the Zone Tracker component (zone tracker also cares about
-		// build change)
+		// Send the updated state to the Zone Tracker component
 		ipcWebContentsSend(
 			"zoneUpdatesFromLog",
 			mainWindow.webContents,
