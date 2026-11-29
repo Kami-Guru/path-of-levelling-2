@@ -244,42 +244,15 @@ export class ZoneTracker {
 		this.saveZoneNotes(buildName, buildToCopy.zoneNotes);
 	}
 
-	// Remove the user's act note from the saved custom Act Notes
+	// only returns the default, saving the page removes the custom note
 	resetActNoteForAct(actName: string): ActNote {
-		const currentBuildName = objectFactory.getSettingsService().getBuildName();
-		const currentBuild = objectFactory.getStoreService().getBuild(currentBuildName);
-
-		// If there is no build selected, idk, we have other problems just send the default note
-		if (!currentBuild)
-			return this.defaultActAndZoneNotes.actNotes
-				.find(defaultActNote => defaultActNote.actName == actName)!;
-
-		objectFactory.getStoreService().setBuild(currentBuildName, {
-			...currentBuild,
-			actNotes: currentBuild.actNotes.filter(existingActNote => existingActNote.actName !== actName),
-		});
-
 		return this.defaultActAndZoneNotes.actNotes
 			.find(defaultActNote => defaultActNote.actName == actName)!;
 	}
 
-	// Remove the user's zone note from the saved array of custom Zone Notes
 	resetZoneNoteForZone(zoneCode: string): ZoneNote {
-		const currentBuildName = objectFactory.getSettingsService().getBuildName();
-		const currentBuild = objectFactory.getStoreService().getBuild(currentBuildName);
-		const defaultZoneNote = this.defaultActAndZoneNotes.zoneNotes
+		return this.defaultActAndZoneNotes.zoneNotes
 			.find(defaultZoneNote => defaultZoneNote.zoneCode == zoneCode)!;
-
-		// If there is no build selected, idk, we have other problems just send the default note
-		if (!currentBuild)
-			return defaultZoneNote;
-
-		objectFactory.getStoreService().setBuild(currentBuildName, {
-			...currentBuild,
-			zoneNotes: currentBuild.zoneNotes.filter(existingZoneNote => existingZoneNote.zoneCode !== zoneCode),
-		});
-
-		return defaultZoneNote;
 	}
 
 	// This is called when someone selects an act in the dropdown in the UI
