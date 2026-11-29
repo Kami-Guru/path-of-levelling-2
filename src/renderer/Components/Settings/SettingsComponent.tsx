@@ -11,14 +11,24 @@ import { useConfirmDiscardUnsavedChanges } from './unsavedChanges';
 type SettingsPage = 'General' | 'Gems' | 'Act Notes' | 'Zone Notes' | 'About';
 
 export function SettingsComponent({
+	shown,
 	setFontSizeFunction,
 	fontSize,
 }: {
+	shown: boolean;
 	setFontSizeFunction: (n: number) => void;
 	fontSize: number;
 }) {
 	const [activePage, setActivePage] = useState<SettingsPage>('General');
 	const [pageHasUnsavedChanges, setPageHasUnsavedChanges] = useState(false);
+
+	// stays mounted when closed, a page without unsaved edits loads again on open
+	const [wasShown, setWasShown] = useState(shown);
+	const [pageKey, setPageKey] = useState(0);
+	if (shown !== wasShown) {
+		setWasShown(shown);
+		if (shown && !pageHasUnsavedChanges) setPageKey((key) => key + 1);
+	}
 
 	const confirmDiscard = useConfirmDiscardUnsavedChanges();
 	const changePage = async (page: SettingsPage) => {
@@ -98,6 +108,7 @@ export function SettingsComponent({
 
 	return (
 		<Rnd
+			className={shown ? undefined : 'SettingsClosed'}
 			size={{ width: rndState.width, height: rndState.height }}
 			position={{ x: rndState.x, y: rndState.y }}
 			onDragStop={(e, d) => handleDrag(e, d)}
@@ -181,7 +192,7 @@ export function SettingsComponent({
 					</button>
 				</div>
 				{/* Main Content */}
-				<div className="SettingsPageContent">
+				<div className="SettingsPageContent" key={pageKey}>
 					{activePage === 'General' && <GeneralSettingsComponent
 						fontSize={fontSize}
 						setFontSizeFunction={setFontSizeFunction} />}

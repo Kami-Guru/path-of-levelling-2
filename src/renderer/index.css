@@ -69,6 +69,11 @@ react-draggable {
 }
 
 /* Settings Overlay */
+/* closed settings stay mounted, see SettingsComponent */
+.SettingsClosed {
+	display: none !important;
+}
+
 .SettingsOverlay {
 	position: absolute;
 	width: 100%;

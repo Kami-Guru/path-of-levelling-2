@@ -4,8 +4,17 @@ import { Confirm, ConfirmContext } from "./Settings/unsavedChanges";
 type PendingQuestion = { message: string; confirmLabel: string; resolve: (confirmed: boolean) => void };
 
 // window.confirm opens its own window, on linux that ends up behind the game
-export function ConfirmProvider({ children }: { children: ReactNode }) {
+export function ConfirmProvider({ children, active }: { children: ReactNode; active: boolean }) {
 	const [question, setQuestion] = useState<PendingQuestion | null>(null);
+
+	// closing the settings counts as cancel, so no dialog waits over the game
+	useEffect(() => {
+		if (!active)
+			setQuestion((previous) => {
+				previous?.resolve(false);
+				return null;
+			});
+	}, [active]);
 
 	const confirm = useCallback<Confirm>(
 		(message, confirmLabel = "OK") =>
