@@ -97,17 +97,17 @@ async function createWindow() {
 		},
 	});
 
-	// Prevent opening new windows within the app - open in browser instead
-	// eg. links to documentation
+	// open links in the browser, never in the overlay or in a new window (that one gets the preload api)
+	const openInBrowser = (url: string) => {
+		if (url.startsWith("https://")) shell.openExternal(url);
+	};
 	mainWindow.webContents.on("will-navigate", (event, url) => {
-		// Check if the URL is outside our app
-		const currentHost = new URL(mainWindow.webContents.getURL()).host;
-		const requestedHost = new URL(url).host;
-
-		if (requestedHost && requestedHost !== currentHost) {
-			event.preventDefault(); // Prevent default navigation within the app
-			shell.openExternal(url); // Open in external browser
-		}
+		event.preventDefault();
+		openInBrowser(url);
+	});
+	mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+		openInBrowser(url);
+		return { action: "deny" };
 	});
 
 	if (isDev()) {
