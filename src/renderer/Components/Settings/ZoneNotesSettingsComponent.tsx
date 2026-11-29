@@ -122,8 +122,10 @@ export function ZoneNotesSettingsComponent({ onUnsavedChangesChange }: { onUnsav
         });
     };
 
-    const handleCopyZoneNotesFromBuild = () => {
+    const handleCopyZoneNotesFromBuild = async () => {
         if (!buildToCopyName || buildToCopyName === selectedBuild) return;
+        const question = `Copy notes from "${buildToCopyName}"? This replaces the zone notes of "${selectedBuild}".`;
+        if (!(await confirm(question, "Replace"))) return;
 
         const payload = {
             buildName: selectedBuild,

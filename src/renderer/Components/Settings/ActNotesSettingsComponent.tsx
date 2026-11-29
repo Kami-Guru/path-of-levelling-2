@@ -119,8 +119,10 @@ export function ActNotesSettingsComponent({ onUnsavedChangesChange }: { onUnsave
         });
     };
 
-    const handleCopyActNotesFromBuild = () => {
+    const handleCopyActNotesFromBuild = async () => {
         if (!buildToCopyName || buildToCopyName === selectedBuild) return;
+        const question = `Copy notes from "${buildToCopyName}"? This replaces the act notes of "${selectedBuild}".`;
+        if (!(await confirm(question, "Replace"))) return;
 
         const payload = {
             buildName: selectedBuild,
