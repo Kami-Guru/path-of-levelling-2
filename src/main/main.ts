@@ -21,7 +21,8 @@ import { ipcMainHandle, ipcWebContentsSend } from "./ipc/ipcWrappers.js";
 // Only allow one instance of the app
 if (!app.requestSingleInstanceLock()) {
 	log.info("Another instance of the app is already running, quitting this one.");
-	app.quit();
+	// app.quit is async, the 2nd instance still got to whenReady and made a window
+	app.exit(0);
 }
 
 export function getAutoUpdater(): AppUpdater {
