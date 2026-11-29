@@ -94,7 +94,8 @@ export class GemTracker {
 		}
 
 		this.gemBuild = build.gemBuild;
-		this.allGemSetups = build.gemBuild.gemSetups;
+		// findLast below needs them sorted by level
+		this.allGemSetups = [...build.gemBuild.gemSetups].sort((a, b) => a.level - b.level);
 
 		// This is used to populate the dropdown in the UI
 		this.allGemSetupLevels = this.allGemSetups.map((setup: GemSetup) => {
@@ -107,9 +108,10 @@ export class GemTracker {
 	// Returns bool representing if gem setup was actually changed
 	// (to say if we should post state to renderer basically)
 	setGemSetupFromPlayerLevel(playerLevel: number): Boolean {
+		// below the first setup level show the first one, not the setup of the build before
 		var foundGemSetup = this.allGemSetups.findLast((gemSetup) => {
 			return playerLevel >= gemSetup.level;
-		});
+		}) ?? this.allGemSetups[0];
 
 		if (foundGemSetup == null) {
 			log.info("Could not find gem setup matching level", playerLevel);
