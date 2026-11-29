@@ -53,7 +53,8 @@ export class MigrationService {
         const globalSettings = objectFactory.getStoreService().getAllGlobalSettings();
 
         const primaryDisplayHeight = screen.screen.getPrimaryDisplay().workAreaSize.height;
-        const defaultFontSize = Math.ceil(11 * primaryDisplayHeight / 1080);
+        // keep it in the allowed 8-48, else a broken font size would reset all settings
+        const defaultFontSize = Math.min(48, Math.max(8, Math.ceil(11 * primaryDisplayHeight / 1080)));
 
         const dataValidationResult = this.FillWithDefaultsAndStrip(
             GlobalSettingsZodSchema,
