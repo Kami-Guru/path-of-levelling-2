@@ -6,8 +6,9 @@ import path from 'path';
 import { z } from 'zod';
 import poe1DefaultSettings from '../profiles/poe1/defaultUnversionedSettings.json' with { type: "json" };
 import poe2DefaultSettings from '../profiles/poe2/defaultUnversionedSettings.json' with { type: "json" };
-import { Build, DefaultPoE1GameSettings, DefaultPoE2GameSettings, GameSettingsZodSchema, GlobalSettingsZodSchema } from "../zodSchemas/schemas.js";
-import { getBuildsRootPath, guessClientTxtPathForProfileId } from "../pathResolver.js";
+import { Build, DefaultPoE1GameSettings, DefaultPoE2GameSettings, GameSettingsZodSchema, GlobalSettingsZodSchema, ProfileId } from "../zodSchemas/schemas.js";
+import { findClientTxtPathForProfileId, getBuildsRootPath, guessClientTxtPathForProfileId, isReadableFile } from "../pathResolver.js";
+import { getProfile } from "../profiles/profiles.js";
 import { objectFactory } from "../objectFactory.js";
 
 // Used on startup to migrate any old configuration files to new schemas
@@ -27,6 +28,8 @@ export class MigrationService {
         this.MigrateGlobalSettings();
         this.MigratePoE1GameSettings();
         this.MigratePoE2GameSettings();
+        this.RepairClientTxtPath("poe1", DefaultPoE1GameSettings.parse({}).clientTxtPath);
+        this.RepairClientTxtPath("poe2", DefaultPoE2GameSettings.parse({}).clientTxtPath);
         this.MigrateBuilds();
     }
 
@@ -160,6 +163,21 @@ export class MigrationService {
                 objectFactory.getStoreService().setBuildForProfileId("poe2", buildName, buildData);
             }
         }
+    }
+
+    // the default path is a windows one, so on linux it never worked (#20). only replace a default
+    // path, a custom one stays even if its drive is not mounted yet
+    private RepairClientTxtPath(profileId: ProfileId, defaultPath: string) {
+        const storeService = objectFactory.getStoreService();
+        const storedPath = storeService.getGameSettingForProfileId(profileId, 'clientTxtPath');
+        if (storedPath !== defaultPath && storedPath !== getProfile(profileId).defaultClientTxtPath) return;
+        if (isReadableFile(storedPath)) return;
+
+        const foundPath = findClientTxtPathForProfileId(profileId);
+        if (!foundPath) return;
+
+        log.warn(`Replacing default Client.txt path for ${profileId}: ${storedPath} -> ${foundPath}`);
+        storeService.setGameSettingForProfileId(profileId, 'clientTxtPath', foundPath);
     }
 
     // --- Global Settings Migrators --- //
