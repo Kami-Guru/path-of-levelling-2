@@ -16,6 +16,8 @@ declare global {
 			getIsClientWatcherActive: () => Promise<boolean>;
 			getClientPath: () => Promise<string>;
 			saveClientPath: (clientTxtPath: string) => Promise<boolean>;
+			getCharacterName: () => Promise<string>;
+			saveCharacterName: (characterName: string) => Promise<string>;
 
 			// Gem Settings
 			getGemSettingsState: () => Promise<GemSettingsDto>;
@@ -73,6 +75,10 @@ declare global {
 
 			subscribeToZoneLayoutImageUpdates: (callback: (paths: string[]) => void) => void;
 			getLayoutImagePaths: () => Promise<string[]>;
+
+			// Login/character select
+			subscribeToGameWorldUpdates: (callback: (inGameWorld: boolean) => void) => void;
+			getInGameWorld: () => Promise<boolean>;
 
 			// Level Tracker
 			subscribeToLevelUpdates: (callback: (levelDataDto: LevelDataDto) => void) => void;

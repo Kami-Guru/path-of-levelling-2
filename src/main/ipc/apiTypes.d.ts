@@ -22,6 +22,8 @@ type channelReturnTypeMapping = {
 
 	getClientPath: string;
 	saveClientPath: boolean;
+	getCharacterName: string;
+	saveCharacterName: string;
 	getIsClientWatcherActive: boolean;
 
 	Hotkeys: HotkeyEvent;
@@ -61,6 +63,10 @@ type channelReturnTypeMapping = {
 	zoneLayoutImageUpdates: string[];
 	getLayoutImagePaths: string[];
 
+	// Login/character select
+	gameWorldUpdates: boolean;
+	getInGameWorld: boolean;
+
 	// Level Tracker
 	subscribeToLevelUpdates: LevelDataDto;
 	getLevelState: LevelDataDto;
@@ -84,6 +90,7 @@ type channelRequestTypeMapping = {
 	saveFontSize: number;
 
 	saveClientPath: string;
+	saveCharacterName: string;
 
 	postBuildSelected: string;
 	postAddNewBuild: string;
