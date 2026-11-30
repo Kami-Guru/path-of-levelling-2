@@ -8,6 +8,7 @@ declare global {
 		electron: {
 			// --- SETTINGS --- //
 			subscribeToHotkeys: (callback: (hotkeyEvent: HotkeyEvent) => void) => void;
+			getAppVersion: () => Promise<string>;
 			getFontScalingFactor: () => Promise<number>;
 			getFontSize: () => Promise<number>;
 			saveFontSize: (fontSize: number) => void;
