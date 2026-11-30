@@ -30,8 +30,8 @@ input {
 }
 
 #root {
-	max-width: 9999px;
 	height: 100%;
+	text-align: center;
 }
 
 :root {

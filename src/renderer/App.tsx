@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import "./App.css";
 import { ConfirmProvider } from "./Components/ConfirmDialog";
 import { GemTrackerComponent } from "./Components/GemTrackerComponent";
 import { LevelTrackerComponent } from "./Components/LevelTrackerComponent";
