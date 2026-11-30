@@ -168,6 +168,15 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		return result;
 	});
 
+	ipcMainHandle("getCharacterName", async () => {
+		return objectFactory.getSettingsService().getCharacterName();
+	});
+
+	ipcMainHandle("saveCharacterName", async (_, characterName) => {
+		objectFactory.getSettingsService().saveCharacterName(characterName);
+		return objectFactory.getSettingsService().getCharacterName();
+	});
+
 	ipcMainHandle("getIsClientWatcherActive", async (_) => {
 		return objectFactory.getStateTracker().getIsClientWatcherActive();
 	});

@@ -46,6 +46,9 @@ electron.contextBridge.exposeInMainWorld("electron", {
 	getClientPath: async () => ipcRendererInvokeGet("getClientPath"),
 	saveClientPath: async (clientTxtPath: string) =>
 		ipcRendererInvokePost("saveClientPath", clientTxtPath),
+	getCharacterName: async () => ipcRendererInvokeGet("getCharacterName"),
+	saveCharacterName: async (characterName: string) =>
+		ipcRendererInvokePost("saveCharacterName", characterName),
 
 	// Position Settings
 	getFontScalingFactor: async () => ipcRendererInvokeGet("getFontScalingFactor"),
