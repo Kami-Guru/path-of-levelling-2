@@ -6,15 +6,36 @@ import { GemSettingsComponent } from './GemSettingsComponent';
 import { AboutSettingsComponent } from './AboutSettingsComponent';
 import { ActNotesSettingsComponent } from './ActNotesSettingsComponent';
 import { ZoneNotesSettingsComponent } from './ZoneNotesSettingsComponent';
+import { useConfirmDiscardUnsavedChanges } from './unsavedChanges';
+
+type SettingsPage = 'General' | 'Gems' | 'Act Notes' | 'Zone Notes' | 'About';
 
 export function SettingsComponent({
+	shown,
 	setFontSizeFunction,
 	fontSize,
 }: {
+	shown: boolean;
 	setFontSizeFunction: (n: number) => void;
 	fontSize: number;
 }) {
-	const [activePage, setActivePage] = useState<'General' | 'Gems' | 'Act Notes' | 'Zone Notes' | 'About'>('General');
+	const [activePage, setActivePage] = useState<SettingsPage>('General');
+	const [pageHasUnsavedChanges, setPageHasUnsavedChanges] = useState(false);
+
+	// stays mounted when closed, a page without unsaved edits loads again on open
+	const [wasShown, setWasShown] = useState(shown);
+	const [pageKey, setPageKey] = useState(0);
+	if (shown !== wasShown) {
+		setWasShown(shown);
+		if (shown && !pageHasUnsavedChanges) setPageKey((key) => key + 1);
+	}
+
+	const confirmDiscard = useConfirmDiscardUnsavedChanges();
+	const changePage = async (page: SettingsPage) => {
+		if (page === activePage || !(await confirmDiscard(pageHasUnsavedChanges))) return;
+		setPageHasUnsavedChanges(false);
+		setActivePage(page);
+	};
 	const [isHovered, setIsHovered] = useState(false);
 	const [moveMode, setMoveMode] = useState(false);
 
@@ -87,6 +108,7 @@ export function SettingsComponent({
 
 	return (
 		<Rnd
+			className={shown ? undefined : 'SettingsClosed'}
 			size={{ width: rndState.width, height: rndState.height }}
 			position={{ x: rndState.x, y: rndState.y }}
 			onDragStop={(e, d) => handleDrag(e, d)}
@@ -140,43 +162,43 @@ export function SettingsComponent({
 				<div className="SettingsSidebar">
 					<button
 						className={`SidebarTab${activePage === 'General' ? ' Active' : ''}`}
-						onClick={() => setActivePage('General')}
+						onClick={() => changePage('General')}
 					>
 						<h3>General</h3>
 					</button>
 					<button
 						className={`SidebarTab${activePage === 'Gems' ? ' Active' : ''}`}
-						onClick={() => setActivePage('Gems')}
+						onClick={() => changePage('Gems')}
 					>
 						<h3>Gems</h3>
 					</button>
 					<button
 						className={`SidebarTab${activePage === 'Act Notes' ? ' Active' : ''}`}
-						onClick={() => setActivePage('Act Notes')}
+						onClick={() => changePage('Act Notes')}
 					>
 						<h3>Act Notes</h3>
 					</button>
 					<button
 						className={`SidebarTab${activePage === 'Zone Notes' ? ' Active' : ''}`}
-						onClick={() => setActivePage('Zone Notes')}
+						onClick={() => changePage('Zone Notes')}
 					>
 						<h3>Zone Notes</h3>
 					</button>
 					<button
 						className={`SidebarTab${activePage === 'About' ? ' Active' : ''}`}
-						onClick={() => setActivePage('About')}
+						onClick={() => changePage('About')}
 					>
 						<h3>About</h3>
 					</button>
 				</div>
 				{/* Main Content */}
-				<div className="SettingsPageContent">
+				<div className="SettingsPageContent" key={pageKey}>
 					{activePage === 'General' && <GeneralSettingsComponent
 						fontSize={fontSize}
 						setFontSizeFunction={setFontSizeFunction} />}
-					{activePage === 'Gems' && <GemSettingsComponent />}
-					{activePage === 'Act Notes' && <ActNotesSettingsComponent />}
-					{activePage === 'Zone Notes' && <ZoneNotesSettingsComponent />}
+					{activePage === 'Gems' && <GemSettingsComponent onUnsavedChangesChange={setPageHasUnsavedChanges} />}
+					{activePage === 'Act Notes' && <ActNotesSettingsComponent onUnsavedChangesChange={setPageHasUnsavedChanges} />}
+					{activePage === 'Zone Notes' && <ZoneNotesSettingsComponent onUnsavedChangesChange={setPageHasUnsavedChanges} />}
 					{activePage === 'About' && <AboutSettingsComponent />}
 				</div>
 			</div>

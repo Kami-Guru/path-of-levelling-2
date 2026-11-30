@@ -30,8 +30,8 @@ input {
 }
 
 #root {
-	max-width: 9999px;
 	height: 100%;
+	text-align: center;
 }
 
 :root {
@@ -69,6 +69,11 @@ react-draggable {
 }
 
 /* Settings Overlay */
+/* closed settings stay mounted, see SettingsComponent */
+.SettingsClosed {
+	display: none !important;
+}
+
 .SettingsOverlay {
 	position: absolute;
 	width: 100%;
@@ -1217,4 +1222,62 @@ react-draggable {
 .GemSources,
 .GemLinks {
 	background-color: rgb(0, 0, 0, 0);
+}
+
+.ConfirmBackdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.ConfirmDialog {
+	max-width: 420px;
+	/* long build names scroll inside, buttons stay visible */
+	max-height: calc(100vh - 32px);
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	padding: 16px 18px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 8px;
+	background: #1a1d25;
+	color: #e8e6e3;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.ConfirmDialog p {
+	margin: 0 0 14px;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+
+.ConfirmDialogButtons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.ConfirmDialogButtons button {
+	min-width: 72px;
+	min-height: 32px;
+	padding: 4px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 4px;
+	background: #353e54;
+	color: inherit;
+	font-size: inherit;
+	cursor: pointer;
+}
+
+.ConfirmDialogButtons .ConfirmDialogConfirm {
+	background: #8c2f2b;
+}
+
+.ConfirmDialogButtons button:focus-visible {
+	outline: 2px solid #7fc8ff;
+	outline-offset: 2px;
 }

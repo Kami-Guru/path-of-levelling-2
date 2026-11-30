@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import "./App.css";
+import { ConfirmProvider } from "./Components/ConfirmDialog";
 import { GemTrackerComponent } from "./Components/GemTrackerComponent";
 import { LevelTrackerComponent } from "./Components/LevelTrackerComponent";
 import { SettingsComponent } from "./Components/Settings/SettingsComponent";
@@ -40,11 +40,6 @@ function App() {
 		});
 	}, []);
 
-	const conditionalRenderSettings = () => {
-		if (settingsActive) {
-			return <SettingsComponent fontSize={fontSize} setFontSizeFunction = {setFontSize} />;
-		}
-	};
 	const conditionalRenderLevelTracker = () => {
 		if (levelTrackerActive) {
 			return <LevelTrackerComponent />;
@@ -67,7 +62,9 @@ function App() {
 			style={{ fontSize: fontSize }}
 			className={settingsActive ? "overlay-container-shown" : "overlay-container-hidden"}
 		>
-			{conditionalRenderSettings()}
+			<ConfirmProvider active={settingsActive}>
+				<SettingsComponent shown={settingsActive} fontSize={fontSize} setFontSizeFunction={setFontSize} />
+			</ConfirmProvider>
 			{/* Zone tracker component set up a little different becuase zone & layout are coupled */}
 			<ZoneTrackerComponent
 				zoneNotesActive={zoneNotesActive}
