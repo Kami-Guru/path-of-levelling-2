@@ -59,7 +59,7 @@ export class MigrationService {
         // keep it in the allowed 8-48, else a broken font size would reset all settings
         const defaultFontSize = Math.min(48, Math.max(8, Math.ceil(11 * primaryDisplayHeight / 1080)));
 
-        const dataValidationResult = this.FillWithDefaultsAndStrip(
+        const dataValidationResult = this.FillWithDefaults(
             GlobalSettingsZodSchema,
             { ...GlobalSettingsZodSchema.parse({}), fontSize: defaultFontSize },
             globalSettings
@@ -68,7 +68,7 @@ export class MigrationService {
         if (!dataValidationResult) return; // No changes required
 
         if (dataValidationResult.success) {
-            log.warn("Stripping unknown keys and filling missing Global Settings with defaults");
+            log.warn("Filling missing Global Settings with defaults");
             objectFactory.getStoreService().setAllGlobalSettings(dataValidationResult.data);
             return;
         } else {
@@ -83,7 +83,7 @@ export class MigrationService {
         // --- Fill missing settings with defaults from zod schema --- //
         const poe1GameSettings = objectFactory.getStoreService().getAllGameSettingsForProfileId("poe1");
 
-        const dataValidationResult = this.FillWithDefaultsAndStrip(
+        const dataValidationResult = this.FillWithDefaults(
             GameSettingsZodSchema,
             DefaultPoE1GameSettings.parse({}),
             poe1GameSettings
@@ -92,7 +92,7 @@ export class MigrationService {
         if (!dataValidationResult) return; // No changes required
 
         // If the dataValidationResult.success is true, the data just needed to be filled with
-        // defaults and/or stripped of extra keys. If false, the data was too broken to fix.
+        // defaults. If false, the data was too broken to fix.
         if (dataValidationResult.success) {
             log.warn("Filling missing PoE1 Game Settings with defaults");
             objectFactory.getStoreService().setAllGameSettingsForProfileId("poe1", dataValidationResult.data);
@@ -108,7 +108,7 @@ export class MigrationService {
         // --- Fill missing settings with defaults from zod schema --- //
         const poe2GameSettings = objectFactory.getStoreService().getAllGameSettingsForProfileId("poe2");
 
-        const dataValidationResult = this.FillWithDefaultsAndStrip(
+        const dataValidationResult = this.FillWithDefaults(
             GameSettingsZodSchema,
             DefaultPoE2GameSettings.parse({}),
             poe2GameSettings
@@ -350,28 +350,28 @@ export class MigrationService {
 
     }
 
-    /** Checks existing settings, trims extra keys and fills defaults.
+    /** Checks existing settings and fills defaults, keys it doesnt know stay.
      * Returns undefined if no changes are required.
      */
-    private FillWithDefaultsAndStrip<T extends z.ZodObject<any>>(schema: T, defaults: z.infer<T>, current: object)
+    private FillWithDefaults<T extends z.ZodObject<any>>(schema: T, defaults: z.infer<T>, current: object)
         : z.ZodSafeParseResult<z.infer<T>> | undefined {
 
-        // First check that there are missing settings at all, or any extra keys
+        // First check that there are missing settings at all
         var alreadyValidCheck = schema.safeParse(current);
-        // the key count alone misses a missing key when there is also an unknown one
-        const onlyKnownKeys = Object.keys(current).every((key) => key in schema.shape);
-        if (alreadyValidCheck.success && onlyKnownKeys && Object.keys(alreadyValidCheck.data).length === Object.keys(current).length)
-            return; // No missing settings or extra keys. yeah returning undefined is yuck, whatever
+        const hasAllKeys = Object.keys(schema.shape).every((key) => key in current);
+        if (alreadyValidCheck.success && hasAllKeys)
+            return; // No missing settings. yeah returning undefined is yuck, whatever
 
         log.warn("Failed schema validation on Global Settings:",
             alreadyValidCheck.error === undefined
-                ? "Unrecognised keys!"
+                ? "Missing keys!"
                 : z.treeifyError(alreadyValidCheck.error));
 
-        // Fill in missing settings with defaults and strip extra keys at the same time.
+        // Fill in missing settings with defaults, keep keys we dont know, another version of the app may use them.
         // Return result of the safeParse - too hard to automate which store to write to 
         const merged: Record<string, unknown> = { ...defaults, ...current };
-        const result = schema.safeParse(merged);
+        const keepingUnknownKeys = schema.loose() as unknown as T;
+        const result = keepingUnknownKeys.safeParse(merged);
         if (result.success) return result;
 
         // reset only the broken keys, not everything
@@ -379,6 +379,6 @@ export class MigrationService {
             const key = issue.path[0];
             if (typeof key === "string" && key in defaults) merged[key] = (defaults as Record<string, unknown>)[key];
         }
-        return schema.safeParse(merged);
+        return keepingUnknownKeys.safeParse(merged);
     }
 }
