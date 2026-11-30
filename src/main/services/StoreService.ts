@@ -1,4 +1,5 @@
 import Store from "electron-store";
+import { openStore } from "./openStore.js";
 import { Build, BuildStore, DeepValue, GameSettings, GlobalSettings, NestedKeys, ProfileId } from "../zodSchemas/schemas.js";
 import log from "electron-log";
 
@@ -14,7 +15,7 @@ export class StoreService {
     private buildsStore: Store<BuildStore>;
 
     constructor() {
-        this.globalSettingsStore = new Store<GlobalSettings>({
+        this.globalSettingsStore = openStore<GlobalSettings>({
             name: "globalSettings"
         });
 
@@ -41,13 +42,13 @@ export class StoreService {
     }
 
     private getGameSettingsStoreForProfileId(profileId: ProfileId): Store<GameSettings> {
-        return new Store<GameSettings>({
+        return openStore<GameSettings>({
             name: `${profileId}-gameSettings`
         });
     }
 
     private getBuildsStoreForProfileId(profileId: ProfileId): Store<BuildStore> {
-        return new Store<BuildStore>({
+        return openStore<BuildStore>({
             name: `${profileId}-builds`
         });
     }

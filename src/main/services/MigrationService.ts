@@ -1,4 +1,4 @@
-import Store from "electron-store";
+import { openStore } from "./openStore.js";
 import log from "electron-log";
 import screen from "electron";
 import fs from 'fs';
@@ -183,7 +183,7 @@ export class MigrationService {
 
     // --- Global Settings Migrators --- //
     private MigrateGlobalSettingsUnversionedToV1() {
-        const oldSettingsStore = new Store(); // opens /~userData~/config.json
+        const oldSettingsStore = openStore(); // opens /~userData~/config.json
         const oldData = oldSettingsStore.store;
 
         // If there are no old settings, no migration required.
@@ -198,14 +198,14 @@ export class MigrationService {
 
         // Originally this app only supported poe2 and had one settings file - now there is a global
         // settings file and a settings file for poe1 and poe2.
-        const globalSettingsStore = new Store({
+        const globalSettingsStore = openStore({
             name: "globalSettings"
         });
         globalSettingsStore.set('version', 1);
         globalSettingsStore.set('selectedProfile', "poe2");
 
         // poe2 settings we can pull from the old file
-        const poe2SettingsStore = new Store({ name: "poe2-gameSettings" });
+        const poe2SettingsStore = openStore({ name: "poe2-gameSettings" });
 
         poe2SettingsStore.set('version', 1);
         poe2SettingsStore.set('clientTxtPath', oldSettingsStore.get('clientTxtPath') ?? poe2DefaultSettings.clientTxtPath);
@@ -214,7 +214,7 @@ export class MigrationService {
         poe2SettingsStore.set('uiSettings', oldSettingsStore.get('uiSettings') ?? poe2DefaultSettings.uiSettings);
 
         // poe1 settings we just fill with defaults
-        const poe1SettingsStore = new Store({ name: "poe1-gameSettings" });
+        const poe1SettingsStore = openStore({ name: "poe1-gameSettings" });
 
         poe1SettingsStore.set('version', 1);
         // For clientTxtPath we try to make a few guesses before falling back to the default
@@ -229,7 +229,7 @@ export class MigrationService {
 
     // --- Builds Migrators --- //
     private MigrateBuildStoresUnversionedToV1() {
-        const oldBuildStore = new Store({
+        const oldBuildStore = openStore({
             name: "builds",
             accessPropertiesByDotNotation: false // So ppl can use . in build names (eg 3.27 LA)
         });
@@ -246,7 +246,7 @@ export class MigrationService {
         // }
         // So we have to iterate through all the properties in the store and map those into the new
         // builds dict
-        const poe2newBuildStore = new Store({
+        const poe2newBuildStore = openStore({
             name: "poe2-builds",
             accessPropertiesByDotNotation: false
         });
@@ -263,7 +263,7 @@ export class MigrationService {
         poe2newBuildStore.set('builds', migratedBuilds);
 
         // There was never a poe1 builds store, so we just create an empty one
-        const poe1newBuildStore = new Store({
+        const poe1newBuildStore = openStore({
             name: "poe1-builds",
             accessPropertiesByDotNotation: false
         });
@@ -279,7 +279,7 @@ export class MigrationService {
         // 1. Change "version": 1 -> "version": 2
         // 2. Add lockNoteOption: "lockedCannotUnlock" to each act note
         // 3. Add zoneNotes: [] to each build
-        const poe2NewBuildStore = new Store({
+        const poe2NewBuildStore = openStore({
             name: "poe2-builds",
             accessPropertiesByDotNotation: false
         });
@@ -287,7 +287,7 @@ export class MigrationService {
         // Only migrate if we're on version 1
         if (poe2NewBuildStore.get('version') == 1) {
             // Backup
-            const poe2BackupBuildStore = new Store({
+            const poe2BackupBuildStore = openStore({
                 name: "poe2-builds-v1-backup",
                 defaults: poe2NewBuildStore.store,
                 accessPropertiesByDotNotation: false
@@ -314,14 +314,14 @@ export class MigrationService {
             poe2NewBuildStore.set('builds', poe2MigratedBuilds);
         };
 
-        const poe1NewBuildStore = new Store({
+        const poe1NewBuildStore = openStore({
             name: "poe1-builds",
             accessPropertiesByDotNotation: false
         });
 
         if (poe1NewBuildStore.get('version') == 1) {
             // Backup
-            const poe1BackupBuildStore = new Store({
+            const poe1BackupBuildStore = openStore({
                 name: "poe1-builds-v1-backup",
                 defaults: poe1NewBuildStore.store,
                 accessPropertiesByDotNotation: false
