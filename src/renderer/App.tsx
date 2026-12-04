@@ -14,6 +14,8 @@ function App() {
 	const [gemTrackerActive, setGemTrackerActive] = useState(true);
 
 	const [fontSize, setFontSize] = useState(11);
+	// hidden until main knows, so nothing flashes up at login
+	const [inGameWorld, setInGameWorld] = useState(false);
 
 	useEffect(() => {
 		window.electron.subscribeToHotkeys((hotkeyEvent) => {
@@ -57,6 +59,11 @@ function App() {
 	};
 
 	useEffect(() => {
+		window.electron.subscribeToGameWorldUpdates(setInGameWorld);
+		window.electron.getInGameWorld().then(setInGameWorld);
+	}, []);
+
+	useEffect(() => {
 		window.electron.getFontSize().then((fontSize) => {
 			setFontSize(fontSize);
 		});
@@ -64,7 +71,8 @@ function App() {
 
 	return (
 		<div
-			style={{ fontSize: fontSize }}
+			// hide on login/char select, but not while settings are open
+			style={{ fontSize: fontSize, visibility: inGameWorld || settingsActive ? undefined : "hidden" }}
 			className={settingsActive ? "overlay-container-shown" : "overlay-container-hidden"}
 		>
 			{conditionalRenderSettings()}

@@ -12,7 +12,8 @@
 
 html {
 	height: 100%;
-	overflow: visible;
+	/* no scrollbar when a panel is dragged off screen */
+	overflow: hidden;
 }
 
 body {

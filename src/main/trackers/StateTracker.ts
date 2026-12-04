@@ -8,6 +8,7 @@ export class StateTracker {
 	layoutImagesOpen: boolean = true;
 	levelTrackerOpen: boolean = true;
 	gemTrackerOpen: boolean = true;
+	inGameWorld: boolean = true;
 
 	logWatcherActive: boolean = false;
 

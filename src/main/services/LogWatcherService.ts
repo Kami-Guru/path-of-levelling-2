@@ -7,12 +7,15 @@ import { ipcWebContentsSend } from "../ipc/ipcWrappers.js";
 export class LogWatcherService {
 	newZoneRegex: RegExp;
 	levelUpRegex: RegExp;
+	loginScreenRegex: RegExp;
 	watchedFilePath: string = "";
 	previousFileSize: number;
 
 	constructor() {
 		this.newZoneRegex = RegExp('Generating level (.*) area "(.*)" with seed');
 		this.levelUpRegex = RegExp("is now level (.*)");
+		// log opening banner or connect to the login server = login or character select
+		this.loginScreenRegex = RegExp("\\*\\*\\*\\*\\* LOG FILE OPENING \\*\\*\\*\\*\\*|\\] Connected to .*\\.login\\.");
 
 		this.previousFileSize = 0;
 
@@ -55,6 +58,11 @@ export class LogWatcherService {
 		this.watchedFilePath = filePathGuess;
 		log.info("Successfully subscribed to Client.txt");
 
+		// new lines only come with the next game event, so check the end of the log for login screen
+		const inGameWorld = this.parseBuffer(this.readLogTail(filePathGuess)).atLoginScreen !== true;
+		objectFactory.getStateTracker().inGameWorld = inGameWorld;
+		ipcWebContentsSend("gameWorldUpdates", mainWindow.webContents, inGameWorld);
+
 		fs.watchFile(this.watchedFilePath, (current, previous) => {
 			var data = this.readNewLines(current, previous);
 
@@ -85,6 +93,11 @@ export class LogWatcherService {
 			}
 
 			//send data to the renderer
+			if (data.atLoginScreen !== undefined) {
+				objectFactory.getStateTracker().inGameWorld = !data.atLoginScreen;
+				ipcWebContentsSend("gameWorldUpdates", mainWindow.webContents, !data.atLoginScreen);
+			}
+
 			if (shouldUpdateZoneTracker) {
 				ipcWebContentsSend(
 					"zoneUpdatesFromLog",
@@ -127,6 +140,21 @@ export class LogWatcherService {
 
 	stopWatching() {
 		fs.unwatchFile(this.watchedFilePath);
+	}
+
+	readLogTail(filePath: string): Buffer {
+		const buffer = Buffer.alloc(256 * 1024);
+		let fd: number | undefined;
+		try {
+			fd = fs.openSync(filePath, "r");
+			const size = fs.fstatSync(fd).size;
+			const length = fs.readSync(fd, buffer, 0, Math.min(size, buffer.length), Math.max(0, size - buffer.length));
+			return buffer.subarray(0, length);
+		} catch {
+			return Buffer.alloc(0);
+		} finally {
+			if (fd !== undefined) fs.closeSync(fd);
+		}
 	}
 
 	readNewLines(current: fs.Stats, previous: fs.Stats) {
@@ -173,20 +201,25 @@ export class LogWatcherService {
 		var playerLevel = 0;
 		var monsterLevel = 0;
 		var zoneCode = "";
+		var atLoginScreen: boolean | undefined = undefined;
 
-		var newLines = buffer.toString();
+		// the log is only read once a second, so take the last zone/level not the first
+		for (const line of buffer.toString().split(/\r?\n/)) {
+			var matches = line.match(this.levelUpRegex);
+			if (matches) {
+				playerLevel = parseInt(matches[1]);
+			}
 
-		var matches = newLines.match(this.levelUpRegex);
-		if (matches) {
-			playerLevel = parseInt(matches[1]);
+			var matches = line.match(this.newZoneRegex);
+			if (matches) {
+				monsterLevel = parseInt(matches[1]);
+				zoneCode = matches[2];
+				atLoginScreen = false;
+			} else if (this.loginScreenRegex.test(line)) {
+				atLoginScreen = true;
+			}
 		}
 
-		var matches = newLines.match(this.newZoneRegex);
-		if (matches) {
-			monsterLevel = parseInt(matches[1]);
-			zoneCode = matches[2];
-		}
-
-		return { playerLevel, monsterLevel, zoneCode };
+		return { playerLevel, monsterLevel, zoneCode, atLoginScreen };
 	}
 }
