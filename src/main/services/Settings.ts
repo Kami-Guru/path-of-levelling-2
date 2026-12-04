@@ -18,6 +18,14 @@ export class SettingsService {
 		objectFactory.getStoreService().setGlobalSetting('fontSize', fontSize);
 	}
 
+	getCharacterName(): string {
+		return objectFactory.getStoreService().getGameSetting('characterName');
+	}
+
+	saveCharacterName(characterName: string) {
+		objectFactory.getStoreService().setGameSetting('characterName', characterName.trim());
+	}
+
 	getClientTxtPath(): string {
 		return objectFactory.getStoreService().getGameSetting('clientTxtPath');
 	}

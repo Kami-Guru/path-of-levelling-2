@@ -13,7 +13,8 @@ export class LogWatcherService {
 
 	constructor() {
 		this.newZoneRegex = RegExp('Generating level (.*) area "(.*)" with seed');
-		this.levelUpRegex = RegExp("is now level (.*)");
+		// chat lines dont have " : " after the bracket
+		this.levelUpRegex = RegExp("\\] : (\\S+) \\([^)]+\\) is now level (\\d+)$");
 		// log opening banner or connect to the login server = login or character select
 		this.loginScreenRegex = RegExp("\\*\\*\\*\\*\\* LOG FILE OPENING \\*\\*\\*\\*\\*|\\] Connected to .*\\.login\\.");
 
@@ -200,11 +201,13 @@ export class LogWatcherService {
 		var zoneCode = "";
 		var atLoginScreen: boolean | undefined = undefined;
 
+		const characterName = objectFactory.getSettingsService().getCharacterName().toLowerCase();
+
 		// the log is only read once a second, so take the last zone/level not the first
 		for (const line of buffer.toString().split(/\r?\n/)) {
 			var matches = line.match(this.levelUpRegex);
-			if (matches) {
-				playerLevel = parseInt(matches[1]);
+			if (matches && (!characterName || matches[1].toLowerCase() == characterName)) {
+				playerLevel = parseInt(matches[2]);
 			}
 
 			var matches = line.match(this.newZoneRegex);

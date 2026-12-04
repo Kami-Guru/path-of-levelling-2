@@ -82,6 +82,7 @@ export const UiSettingsZodSchema = z.object({
 export const GameSettingsZodSchema = z.object({
 	version: z.number(),
 	clientTxtPath: z.string(),
+	characterName: z.string(),
 	buildName: z.string(),
 	lastSessionState: LastSessionStateZodSchema,
 	uiSettings: UiSettingsZodSchema,
@@ -94,6 +95,7 @@ export const DefaultPoE1GameSettings = GameSettingsZodSchema.extend({
 	clientTxtPath: z
 		.string()
 		.default("C:/SteamLibrary/steamapps/common/Path of Exile/logs/Client.txt"),
+	characterName: z.string().default(""),
 	buildName: z.string().default("Default"),
 	lastSessionState: LastSessionStateZodSchema.default({
 		zoneCode: "1_1_1",
@@ -114,6 +116,7 @@ export const DefaultPoE2GameSettings = GameSettingsZodSchema.extend({
 	clientTxtPath: z
 		.string()
 		.default("C:/SteamLibrary/steamapps/common/Path of Exile 2/logs/Client.txt"),
+	characterName: z.string().default(""),
 	buildName: z.string().default("Default"),
 	lastSessionState: LastSessionStateZodSchema.default({
 		zoneCode: "G1_1",

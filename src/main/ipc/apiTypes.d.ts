@@ -22,6 +22,8 @@ type channelReturnTypeMapping = {
 
 	getClientPath: string;
 	saveClientPath: boolean;
+	getCharacterName: string;
+	saveCharacterName: string;
 	getIsClientWatcherActive: boolean;
 
 	Hotkeys: HotkeyEvent;
@@ -88,6 +90,7 @@ type channelRequestTypeMapping = {
 	saveFontSize: number;
 
 	saveClientPath: string;
+	saveCharacterName: string;
 
 	postBuildSelected: string;
 	postAddNewBuild: string;

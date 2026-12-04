@@ -59,6 +59,11 @@ export function GeneralSettingsComponent({
             });
     }, []);
 
+    const [characterName, setCharacterName] = useState('');
+    useEffect(() => {
+        window.electron.getCharacterName().then(setCharacterName);
+    }, []);
+
     const getClientPathSaveButtonText = () => {
         if (isClientPathSaveClicked) {
             return 'Saved!';
@@ -92,6 +97,25 @@ export function GeneralSettingsComponent({
                     type="number"
                 />
                 <button onClick={handleSaveFontSize} style={{ marginLeft: 8 }}>
+                    Save
+                </button>
+            </div>
+            <div className="CharacterNameWrapper">
+                <label className="SettingsLabel">
+                    Character name:
+                    <input
+                        className="CharacterNameInput"
+                        value={characterName}
+                        onChange={(e) => setCharacterName(e.target.value)}
+                        placeholder="empty = every level up counts"
+                    />
+                </label>
+                <button
+                    onClick={() =>
+                        window.electron.saveCharacterName(characterName).then(setCharacterName)
+                    }
+                    style={{ marginLeft: 8 }}
+                >
                     Save
                 </button>
             </div>

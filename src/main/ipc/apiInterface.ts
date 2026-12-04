@@ -16,6 +16,8 @@ declare global {
 			getIsClientWatcherActive: () => Promise<boolean>;
 			getClientPath: () => Promise<string>;
 			saveClientPath: (clientTxtPath: string) => Promise<boolean>;
+			getCharacterName: () => Promise<string>;
+			saveCharacterName: (characterName: string) => Promise<string>;
 
 			// Gem Settings
 			getGemSettingsState: () => Promise<GemSettingsDto>;
