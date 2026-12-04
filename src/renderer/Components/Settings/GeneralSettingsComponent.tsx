@@ -13,11 +13,9 @@ export function GeneralSettingsComponent({
     const [isClientPathSaveClicked, setIsClientPathSaveClicked] = useState(false);
     const [isClientWatcherActive, setIsClientWatcherActive] = useState(Boolean);
 
-    // This basically just records keystrokes in the input component so that the text
-    // is actually stored.
     const handleClientPathChange = (event: any) => {
         setClientPath(event.target.value);
-        setIsClientPathSaveClicked(true);
+        setIsClientPathSaveClicked(false);
     };
 
     // Setting up the Font Size inputs
@@ -30,8 +28,10 @@ export function GeneralSettingsComponent({
     const handleSaveFontSize = () => {
         const parsed = parseInt(fontSizeInput, 10);
         if (!isNaN(parsed)) {
-            window.electron.saveFontSize(parsed);
-            setFontSizeFunction(parsed);
+            window.electron.saveFontSize(parsed).then((savedFontSize) => {
+                setFontSizeFunction(savedFontSize);
+                setFontSizeInput(String(savedFontSize));
+            });
         }
     };
 

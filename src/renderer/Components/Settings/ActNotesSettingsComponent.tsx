@@ -230,7 +230,7 @@ export function ActNotesSettingsComponent({ onUnsavedChangesChange }: { onUnsave
                     ))}
                     <option value="__add__">Add build...</option>
                 </select>
-                {!addingBuild && (
+                {!addingBuild && selectedBuild !== "Default" && (
                     <button
                         className="ActNotesSettingsDeleteBuildButton"
                         onClick={handleDeleteBuild}

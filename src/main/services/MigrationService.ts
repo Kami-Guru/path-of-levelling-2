@@ -56,7 +56,8 @@ export class MigrationService {
         const globalSettings = objectFactory.getStoreService().getAllGlobalSettings();
 
         const primaryDisplayHeight = screen.screen.getPrimaryDisplay().workAreaSize.height;
-        const defaultFontSize = Math.ceil(11 * primaryDisplayHeight / 1080);
+        // keep it in the allowed 8-48, else a broken font size would reset all settings
+        const defaultFontSize = Math.min(48, Math.max(8, Math.ceil(11 * primaryDisplayHeight / 1080)));
 
         const dataValidationResult = this.FillWithDefaultsAndStrip(
             GlobalSettingsZodSchema,
@@ -357,7 +358,9 @@ export class MigrationService {
 
         // First check that there are missing settings at all, or any extra keys
         var alreadyValidCheck = schema.safeParse(current);
-        if (alreadyValidCheck.success && Object.keys(alreadyValidCheck.data).length === Object.keys(current).length)
+        // the key count alone misses a missing key when there is also an unknown one
+        const onlyKnownKeys = Object.keys(current).every((key) => key in schema.shape);
+        if (alreadyValidCheck.success && onlyKnownKeys && Object.keys(alreadyValidCheck.data).length === Object.keys(current).length)
             return; // No missing settings or extra keys. yeah returning undefined is yuck, whatever
 
         log.warn("Failed schema validation on Global Settings:",
@@ -367,9 +370,15 @@ export class MigrationService {
 
         // Fill in missing settings with defaults and strip extra keys at the same time.
         // Return result of the safeParse - too hard to automate which store to write to 
-        return schema.safeParse({
-            ...defaults,
-            ...current
-        });
+        const merged: Record<string, unknown> = { ...defaults, ...current };
+        const result = schema.safeParse(merged);
+        if (result.success) return result;
+
+        // reset only the broken keys, not everything
+        for (const issue of result.error.issues) {
+            const key = issue.path[0];
+            if (typeof key === "string" && key in defaults) merged[key] = (defaults as Record<string, unknown>)[key];
+        }
+        return schema.safeParse(merged);
     }
 }

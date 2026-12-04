@@ -98,17 +98,17 @@ async function createWindow() {
 		},
 	});
 
-	// Prevent opening new windows within the app - open in browser instead
-	// eg. links to documentation
+	// open links in the browser, never in the overlay or in a new window (that one gets the preload api)
+	const openInBrowser = (url: string) => {
+		if (url.startsWith("https://")) shell.openExternal(url);
+	};
 	mainWindow.webContents.on("will-navigate", (event, url) => {
-		// Check if the URL is outside our app
-		const currentHost = new URL(mainWindow.webContents.getURL()).host;
-		const requestedHost = new URL(url).host;
-
-		if (requestedHost && requestedHost !== currentHost) {
-			event.preventDefault(); // Prevent default navigation within the app
-			shell.openExternal(url); // Open in external browser
-		}
+		event.preventDefault();
+		openInBrowser(url);
+	});
+	mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+		openInBrowser(url);
+		return { action: "deny" };
 	});
 
 	if (isDev()) {
@@ -246,6 +246,9 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
@@ -253,8 +256,7 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 			objectFactory.getGemTracker().getGemDataDto()
 		);
 
-		// Send the updated state to the Zone Tracker component (zone tracker also cares about
-		// build change)
+		// Send the updated state to the Zone Tracker component
 		ipcWebContentsSend(
 			"zoneUpdatesFromLog",
 			mainWindow.webContents,
@@ -275,11 +277,21 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
 			mainWindow.webContents,
 			objectFactory.getGemTracker().getGemDataDto()
+		);
+
+		// Send the updated state to the Zone Tracker component
+		ipcWebContentsSend(
+			"zoneUpdatesFromLog",
+			mainWindow.webContents,
+			objectFactory.getZoneTracker().getZoneDataDto()
 		);
 
 		// Return the updated state to Gem Tracker Settings component
@@ -296,11 +308,21 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
 			mainWindow.webContents,
 			objectFactory.getGemTracker().getGemDataDto()
+		);
+
+		// Send the updated state to the Zone Tracker component
+		ipcWebContentsSend(
+			"zoneUpdatesFromLog",
+			mainWindow.webContents,
+			objectFactory.getZoneTracker().getZoneDataDto()
 		);
 
 		// Return the updated state to Gem Tracker Settings component

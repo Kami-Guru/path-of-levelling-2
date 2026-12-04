@@ -28,6 +28,7 @@ export class LogWatcherService {
 
 	// The fs.watchFile is the watcher that gets changes from client.txt
 	watchClientTxt(mainWindow: BrowserWindow) {
+		this.stopWatching();
 		log.info("Trying to subscribe to Client.txt");
 		const filePathGuess = objectFactory.getSettingsService().getClientTxtPath();
 
@@ -39,7 +40,7 @@ export class LogWatcherService {
 			// update their client txt path.
 			objectFactory.getStateTracker().logWatcherActive = false;
 
-			if ((e.code = "ENOENT")) {
+			if (e.code === "ENOENT") {
 				//@ts-ignore
 				log.error(
 					`Could not subscribe to client txt changes, wrong client path! ${filePathGuess}`
@@ -128,18 +129,14 @@ export class LogWatcherService {
 					mainWindow.webContents,
 					objectFactory.getGemTracker().getGemDataDto()
 				);
-
-				ipcWebContentsSend(
-					"subscribeToGemUpdates",
-					mainWindow.webContents,
-					objectFactory.getGemTracker().getGemDataDto()
-				);
 			}
 		});
 	}
 
 	stopWatching() {
+		if (!this.watchedFilePath) return;
 		fs.unwatchFile(this.watchedFilePath);
+		this.watchedFilePath = "";
 	}
 
 	readLogTail(filePath: string): Buffer {
