@@ -48,7 +48,7 @@ Potions: Lvl 30, 40, 50
 ACT 4-------------------------------------------------------
 Journey's End           - +2 Passives
 Halls of the Dead       - +5 for each Res or Stat 
-Halls of the Dead       - 5% Increased Max Mana
+Eye of Hinekora         - 5% Increased Max Mana
 Trials of the Ancestors - +2 Passives
 Abandoned Prison        - Life/Mana Flask Recovery
 Arastas - Evening Bell  - 3 Exalted Orbs
