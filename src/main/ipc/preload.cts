@@ -39,6 +39,7 @@ electron.contextBridge.exposeInMainWorld("electron", {
 			callback(args);
 		});
 	},
+	getAppVersion: async () => ipcRendererInvokeGet("getAppVersion"),
 	getFontSize: async () => ipcRendererInvokeGet("getFontSize"),
 	saveFontSize: async (fontSize: number) => ipcRendererInvokePost("saveFontSize", fontSize),
 
@@ -46,6 +47,9 @@ electron.contextBridge.exposeInMainWorld("electron", {
 	getClientPath: async () => ipcRendererInvokeGet("getClientPath"),
 	saveClientPath: async (clientTxtPath: string) =>
 		ipcRendererInvokePost("saveClientPath", clientTxtPath),
+	getCharacterName: async () => ipcRendererInvokeGet("getCharacterName"),
+	saveCharacterName: async (characterName: string) =>
+		ipcRendererInvokePost("saveCharacterName", characterName),
 
 	// Position Settings
 	getFontScalingFactor: async () => ipcRendererInvokeGet("getFontScalingFactor"),
@@ -73,6 +77,10 @@ electron.contextBridge.exposeInMainWorld("electron", {
 		ipcRendererInvokeGet("getGemOverlayPositionSettings"),
 	saveGemOverlayPositionSettings: async (gemSettings) =>
 		ipcRendererInvokePost("saveGemOverlayPositionSettings", gemSettings),
+	getGuideOverlayPositionSettings: async () =>
+		ipcRendererInvokeGet("getGuideOverlayPositionSettings"),
+	saveGuideOverlayPositionSettings: async (guideSettings) =>
+		ipcRendererInvokePost("saveGuideOverlayPositionSettings", guideSettings),
 
 	// Methods for the zone tracker
 	subscribeToZoneNotesUpdates: (callback) => {
@@ -93,6 +101,14 @@ electron.contextBridge.exposeInMainWorld("electron", {
 	},
 	getLayoutImagePaths: async () => ipcRendererInvokeGet("getLayoutImagePaths"),
 
+	// Login/character select
+	subscribeToGameWorldUpdates: (callback) => {
+		return ipcRendererOn("gameWorldUpdates", (_, args) => {
+			callback(args);
+		});
+	},
+	getInGameWorld: async () => ipcRendererInvokeGet("getInGameWorld"),
+
 	// Methods for the level tracker
 	subscribeToLevelUpdates: (callback) => {
 		return ipcRendererOn("subscribeToLevelUpdates", (_, args) => {
@@ -110,6 +126,17 @@ electron.contextBridge.exposeInMainWorld("electron", {
 	getGemState: async () => ipcRendererInvokeGet("getGemState"),
 	postGemLevelSelected: async (gemLevelSelected) =>
 		ipcRendererInvokePost("postGemLevelSelected", gemLevelSelected),
+
+	// Methods for the leveling guide
+	subscribeToGuideUpdates: (callback) => {
+		const listener = (_: unknown, guide: GuideDataDto) => callback(guide);
+		electron.ipcRenderer.on("guideUpdates", listener);
+		return () => electron.ipcRenderer.removeListener("guideUpdates", listener);
+	},
+	getGuideState: async () => ipcRendererInvokeGet("getGuideState"),
+	postGuideStep: async (delta) => ipcRendererInvokePost("postGuideStep", delta),
+	postGuideReset: async () => ipcRendererInvokeGet("postGuideReset"),
+	saveGuidePrefs: async (prefs) => ipcRendererInvokePost("saveGuidePrefs", prefs),
 
 	// Methods for the gem SETTINGS
 	getGemSettingsState: async () => ipcRendererInvokeGet("getGemSettingsState"),

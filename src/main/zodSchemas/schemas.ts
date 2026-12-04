@@ -45,10 +45,13 @@ export type DeepValue<T, Path extends string> = Path extends `${infer K}.${infer
 // --- Type schemas for the GlobalSettings store --- //
 export const ProfileId = z.enum(["poe1", "poe2"]);
 
+// outside 8-48 the overlay and the settings get unusable, 48 still fits the default on 6k screens
+export const FontSizeZodSchema = z.number().int().min(8).max(48);
+
 export const GlobalSettingsZodSchema = z.object({
 	version: z.number().default(1),
 	selectedProfile: z.enum(["poe1", "poe2"]).default("poe2"),
-	fontSize: z.number().default(11)
+	fontSize: FontSizeZodSchema.default(11)
 });
 
 export type GlobalSettings = z.infer<typeof GlobalSettingsZodSchema>;
@@ -76,12 +79,36 @@ export const UiSettingsZodSchema = z.object({
 	gemTrackerPosition: OverlayPositionZodSchema,
 });
 
+// Guide progress and panel position. A top-level game setting on purpose: missing settings are
+// filled per top-level key, a new key nested in uiSettings would reset existing panel positions.
+export const LevelingGuideSettingsZodSchema = z.object({
+	pageIndex: z.number().int().nonnegative(),
+	/** Target zone of the saved page, finds the page again after guide updates */
+	pageTarget: z.string().nullable(),
+	leagueStart: z.boolean(),
+	showOptional: z.boolean(),
+	overlayPosition: OverlayPositionZodSchema,
+});
+
+export const GuidePrefsZodSchema = LevelingGuideSettingsZodSchema.pick({ leagueStart: true, showOptional: true });
+
+const defaultLevelingGuideSettings = {
+	pageIndex: 0,
+	pageTarget: null,
+	leagueStart: true,
+	showOptional: true,
+	// Right of the other default windows, but inside a 1280x800 window (Steam Deck, 1366x768)
+	overlayPosition: { x: 740, y: 24, height: "300px", width: "520px" },
+};
+
 export const GameSettingsZodSchema = z.object({
 	version: z.number(),
 	clientTxtPath: z.string(),
+	characterName: z.string(),
 	buildName: z.string(),
 	lastSessionState: LastSessionStateZodSchema,
 	uiSettings: UiSettingsZodSchema,
+	levelingGuide: LevelingGuideSettingsZodSchema,
 });
 
 // Default settings for each profile
@@ -91,6 +118,7 @@ export const DefaultPoE1GameSettings = GameSettingsZodSchema.extend({
 	clientTxtPath: z
 		.string()
 		.default("C:/SteamLibrary/steamapps/common/Path of Exile/logs/Client.txt"),
+	characterName: z.string().default(""),
 	buildName: z.string().default("Default"),
 	lastSessionState: LastSessionStateZodSchema.default({
 		zoneCode: "1_1_1",
@@ -104,6 +132,7 @@ export const DefaultPoE1GameSettings = GameSettingsZodSchema.extend({
 		levelTrackerPosition: { x: 61, y: 632, height: "19px", width: "335px" },
 		gemTrackerPosition: { x: 0, y: 377, height: "53px", width: "516px" },
 	}),
+	levelingGuide: LevelingGuideSettingsZodSchema.default(defaultLevelingGuideSettings),
 });
 
 export const DefaultPoE2GameSettings = GameSettingsZodSchema.extend({
@@ -111,6 +140,7 @@ export const DefaultPoE2GameSettings = GameSettingsZodSchema.extend({
 	clientTxtPath: z
 		.string()
 		.default("C:/SteamLibrary/steamapps/common/Path of Exile 2/logs/Client.txt"),
+	characterName: z.string().default(""),
 	buildName: z.string().default("Default"),
 	lastSessionState: LastSessionStateZodSchema.default({
 		zoneCode: "G1_1",
@@ -124,6 +154,7 @@ export const DefaultPoE2GameSettings = GameSettingsZodSchema.extend({
 		levelTrackerPosition: { x: 61, y: 632, height: "19px", width: "335px" },
 		gemTrackerPosition: { x: 0, y: 377, height: "53px", width: "516px" },
 	}),
+	levelingGuide: LevelingGuideSettingsZodSchema.default(defaultLevelingGuideSettings),
 });
 
 export type GameSettings = z.infer<typeof GameSettingsZodSchema>;
@@ -215,3 +246,42 @@ export const DefaultZoneNotesZodSchema = z.object({
 });
 
 export type DefaultActAndZoneNotes = z.infer<typeof DefaultZoneNotesZodSchema>;
+
+// --- Leveling Guide (route.json of poe2-campaign-route, see getLevelingGuidePath) --- //
+
+export const GuideSegmentZodSchema = z.discriminatedUnion("kind", [
+	z.object({ kind: z.literal("text"), text: z.string() }),
+	z.object({ kind: z.literal("icon"), icon: z.string() }),
+	z.object({ kind: z.literal("zone"), code: z.string(), name: z.string() }),
+	z.object({ kind: z.literal("quest"), item: z.string() }),
+	z.object({ kind: z.literal("boss"), name: z.string() }),
+]);
+
+/** "leaguestart" steps/pages only show on league start, "twinkrun" ones only on later runs */
+export const GuideVariantZodSchema = z.enum(["all", "leaguestart", "twinkrun"]);
+
+export const GuideStepZodSchema = z.object({
+	segments: z.array(GuideSegmentZodSchema),
+	hints: z.array(z.array(GuideSegmentZodSchema)),
+	optional: z.boolean(),
+	variant: GuideVariantZodSchema,
+});
+
+export const GuidePageZodSchema = z.object({
+	act: z.number().int().nonnegative(),
+	variant: GuideVariantZodSchema,
+	steps: z.array(GuideStepZodSchema),
+});
+
+export const LevelingGuideZodSchema = z.object({
+	schemaVersion: z.literal(1),
+	source: z.object({ name: z.string(), version: z.string(), license: z.string() }),
+	acts: z.array(z.object({ name: z.string() })),
+	pages: z.array(GuidePageZodSchema),
+	/** Keyed by uppercase zone code, e.g. "G1_TOWN" */
+	areas: z.record(z.string(), z.object({ name: z.string() })),
+});
+
+export type GuideStep = z.infer<typeof GuideStepZodSchema>;
+export type GuidePage = z.infer<typeof GuidePageZodSchema>;
+export type LevelingGuide = z.infer<typeof LevelingGuideZodSchema>;

@@ -33,6 +33,11 @@ export function getZoneNotesPath(profileId: ProfileId): string {
 	return path.join(getProfilePath(profileId), "referenceData", "zoneNotes.json");
 }
 
+/** route.json of poe2-campaign-route, updated by npm run update:route. PoE1 has none. */
+export function getLevelingGuidePath(profileId: ProfileId): string {
+	return path.join(getProfilePath(profileId), "referenceData", "levelingGuide.json");
+}
+
 export function getZoneReferenceDataPath(profileId: ProfileId): string {
 	return path.join(getProfilePath(profileId), "referenceData", "zoneReferenceData.json");
 }
@@ -57,24 +62,46 @@ export function getProfilePath(profileId: ProfileId) {
 	return path.join(app.getAppPath(), isDev() ? "." : "..", "src/main/profiles/", profileId);
 }
 
+export function isReadableFile(filePath: string): boolean {
+	try {
+		fs.accessSync(filePath, fs.constants.R_OK);
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+// the steam folder is a library itself, libraryfolders.vdf lists the others
+function getSteamLibraries(): string[] {
+	const steamRoots = process.platform === "win32"
+		? ["C:/Program Files (x86)/Steam"]
+		: [
+			path.join(app.getPath("home"), ".local/share/Steam"),
+			path.join(app.getPath("home"), ".var/app/com.valvesoftware.Steam/.local/share/Steam"), // flatpak
+		];
+
+	return steamRoots.flatMap((steamRoot) => {
+		try {
+			const vdf = fs.readFileSync(path.join(steamRoot, "steamapps", "libraryfolders.vdf"), "utf-8");
+			// steam escapes backslashes in libraryfolders.vdf
+			const libraries = Array.from(vdf.matchAll(/"path"\s+"((?:[^"\\]|\\.)*)"/g), (match) => match[1].replace(/\\\\/g, "\\"));
+			return [steamRoot, ...libraries];
+		} catch {
+			return [steamRoot];
+		}
+	});
+}
+
+export function findClientTxtPathForProfileId(profileId: ProfileId): string | undefined {
+	const profile = getProfile(profileId);
+	// the game folder in steamapps/common has the same name as the game window
+	const libraryGuesses = getSteamLibraries().map((library) =>
+		path.join(library, "steamapps", "common", profile.windowName, "logs", "Client.txt"));
+
+	return [...profile.logFilePathGuesses, ...libraryGuesses].find(isReadableFile);
+}
+
 /** Guesses a few file paths, if none are valid then return default */
 export function guessClientTxtPathForProfileId(profileId: ProfileId): string {
-	const pathGuesses = getProfile(profileId).logFilePathGuesses;
-
-	var foundPath: string | undefined = undefined;
-	for (var pathGuess in pathGuesses) {
-		try {
-			fs.accessSync(pathGuess, fs.constants.R_OK);
-
-			// If we made it here, .access didn't error so we have a valid path.
-			foundPath = pathGuess;
-		} catch {
-			// fs.access threw so that path is invalid, continue guessing
-			continue;
-		}
-
-		if (foundPath) break;
-	}
-
-	return foundPath ?? getProfile(profileId).defaultClientTxtPath;
+	return findClientTxtPathForProfileId(profileId) ?? getProfile(profileId).defaultClientTxtPath;
 }

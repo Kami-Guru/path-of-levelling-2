@@ -6,8 +6,9 @@ import path from 'path';
 import { z } from 'zod';
 import poe1DefaultSettings from '../profiles/poe1/defaultUnversionedSettings.json' with { type: "json" };
 import poe2DefaultSettings from '../profiles/poe2/defaultUnversionedSettings.json' with { type: "json" };
-import { Build, DefaultPoE1GameSettings, DefaultPoE2GameSettings, GameSettingsZodSchema, GlobalSettingsZodSchema } from "../zodSchemas/schemas.js";
-import { getBuildsRootPath, guessClientTxtPathForProfileId } from "../pathResolver.js";
+import { Build, DefaultPoE1GameSettings, DefaultPoE2GameSettings, GameSettingsZodSchema, GlobalSettingsZodSchema, ProfileId } from "../zodSchemas/schemas.js";
+import { findClientTxtPathForProfileId, getBuildsRootPath, guessClientTxtPathForProfileId, isReadableFile } from "../pathResolver.js";
+import { getProfile } from "../profiles/profiles.js";
 import { objectFactory } from "../objectFactory.js";
 
 // Used on startup to migrate any old configuration files to new schemas
@@ -27,6 +28,8 @@ export class MigrationService {
         this.MigrateGlobalSettings();
         this.MigratePoE1GameSettings();
         this.MigratePoE2GameSettings();
+        this.RepairClientTxtPath("poe1", DefaultPoE1GameSettings.parse({}).clientTxtPath);
+        this.RepairClientTxtPath("poe2", DefaultPoE2GameSettings.parse({}).clientTxtPath);
         this.MigrateBuilds();
     }
 
@@ -53,7 +56,8 @@ export class MigrationService {
         const globalSettings = objectFactory.getStoreService().getAllGlobalSettings();
 
         const primaryDisplayHeight = screen.screen.getPrimaryDisplay().workAreaSize.height;
-        const defaultFontSize = Math.ceil(11 * primaryDisplayHeight / 1080);
+        // keep it in the allowed 8-48, else a broken font size would reset all settings
+        const defaultFontSize = Math.min(48, Math.max(8, Math.ceil(11 * primaryDisplayHeight / 1080)));
 
         const dataValidationResult = this.FillWithDefaultsAndStrip(
             GlobalSettingsZodSchema,
@@ -160,6 +164,21 @@ export class MigrationService {
                 objectFactory.getStoreService().setBuildForProfileId("poe2", buildName, buildData);
             }
         }
+    }
+
+    // the default path is a windows one, so on linux it never worked (#20). only replace a default
+    // path, a custom one stays even if its drive is not mounted yet
+    private RepairClientTxtPath(profileId: ProfileId, defaultPath: string) {
+        const storeService = objectFactory.getStoreService();
+        const storedPath = storeService.getGameSettingForProfileId(profileId, 'clientTxtPath');
+        if (storedPath !== defaultPath && storedPath !== getProfile(profileId).defaultClientTxtPath) return;
+        if (isReadableFile(storedPath)) return;
+
+        const foundPath = findClientTxtPathForProfileId(profileId);
+        if (!foundPath) return;
+
+        log.warn(`Replacing default Client.txt path for ${profileId}: ${storedPath} -> ${foundPath}`);
+        storeService.setGameSettingForProfileId(profileId, 'clientTxtPath', foundPath);
     }
 
     // --- Global Settings Migrators --- //
@@ -339,7 +358,9 @@ export class MigrationService {
 
         // First check that there are missing settings at all, or any extra keys
         var alreadyValidCheck = schema.safeParse(current);
-        if (alreadyValidCheck.success && Object.keys(alreadyValidCheck.data).length === Object.keys(current).length)
+        // the key count alone misses a missing key when there is also an unknown one
+        const onlyKnownKeys = Object.keys(current).every((key) => key in schema.shape);
+        if (alreadyValidCheck.success && onlyKnownKeys && Object.keys(alreadyValidCheck.data).length === Object.keys(current).length)
             return; // No missing settings or extra keys. yeah returning undefined is yuck, whatever
 
         log.warn("Failed schema validation on Global Settings:",
@@ -349,9 +370,15 @@ export class MigrationService {
 
         // Fill in missing settings with defaults and strip extra keys at the same time.
         // Return result of the safeParse - too hard to automate which store to write to 
-        return schema.safeParse({
-            ...defaults,
-            ...current
-        });
+        const merged: Record<string, unknown> = { ...defaults, ...current };
+        const result = schema.safeParse(merged);
+        if (result.success) return result;
+
+        // reset only the broken keys, not everything
+        for (const issue of result.error.issues) {
+            const key = issue.path[0];
+            if (typeof key === "string" && key in defaults) merged[key] = (defaults as Record<string, unknown>)[key];
+        }
+        return schema.safeParse(merged);
     }
 }

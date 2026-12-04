@@ -12,7 +12,8 @@
 
 html {
 	height: 100%;
-	overflow: visible;
+	/* no scrollbar when a panel is dragged off screen */
+	overflow: hidden;
 }
 
 body {
@@ -30,8 +31,8 @@ input {
 }
 
 #root {
-	max-width: 9999px;
 	height: 100%;
+	text-align: center;
 }
 
 :root {
@@ -69,6 +70,11 @@ react-draggable {
 }
 
 /* Settings Overlay */
+/* closed settings stay mounted, see SettingsComponent */
+.SettingsClosed {
+	display: none !important;
+}
+
 .SettingsOverlay {
 	position: absolute;
 	width: 100%;
@@ -1217,4 +1223,168 @@ react-draggable {
 .GemSources,
 .GemLinks {
 	background-color: rgb(0, 0, 0, 0);
+}
+
+/* Leveling Guide Overlay */
+.GuideTracker {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	color: white;
+	background-color: rgba(50, 50, 50, 0.7);
+	text-align: start;
+	line-height: 1.4;
+}
+
+.GuideOptions {
+	display: flex;
+	gap: 4px;
+}
+
+.GuideHeader {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 6px 4px 10px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.GuideHeader button {
+	background: #353e54;
+	color: #fff;
+	border: none;
+	border-radius: 2px;
+	min-width: 28px;
+	min-height: 28px;
+	cursor: pointer;
+	font-size: inherit;
+}
+
+.GuideAct {
+	font-weight: bold;
+}
+
+.GuideTarget {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: #7fc8ff;
+}
+
+.GuideProgress {
+	color: #b0b4bc;
+}
+
+.GuideSteps {
+	flex: 1;
+	margin: 0;
+	padding: 0.5em 0.8em 0.5em 2.6em;
+	overflow-y: auto;
+}
+
+.GuideStep + .GuideStep {
+	margin-top: 4px;
+}
+
+.GuideStepOptional,
+.GuideHint {
+	color: #b0b4bc;
+}
+
+.GuideHint {
+	padding-left: 12px;
+	font-size: 0.92em;
+}
+
+.GuideZone {
+	color: #7fc8ff;
+}
+
+.GuideBoss {
+	color: #ff8a80;
+	font-weight: 600;
+}
+
+.GuideQuest {
+	color: #ffd27f;
+}
+
+.GuideNpc {
+	font-weight: 600;
+}
+
+.GuideReward {
+	color: #8fdca4;
+	font-weight: 600;
+}
+
+.GuideBadge {
+	display: inline-block;
+	padding: 0 4px;
+	border-radius: 3px;
+	background: #353e54;
+	font-size: 0.85em;
+	line-height: 1.4;
+}
+
+.ConfirmBackdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.ConfirmDialog {
+	max-width: 420px;
+	/* long build names scroll inside, buttons stay visible */
+	max-height: calc(100vh - 32px);
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	padding: 16px 18px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 8px;
+	background: #1a1d25;
+	color: #e8e6e3;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.ConfirmDialog p {
+	margin: 0 0 14px;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+
+.ConfirmDialogButtons {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.ConfirmDialogButtons button {
+	min-width: 72px;
+	min-height: 32px;
+	padding: 4px 12px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 4px;
+	background: #353e54;
+	color: inherit;
+	font-size: inherit;
+	cursor: pointer;
+}
+
+.ConfirmDialogButtons .ConfirmDialogConfirm {
+	background: #8c2f2b;
+}
+
+.ConfirmDialogButtons button:focus-visible {
+	outline: 2px solid #7fc8ff;
+	outline-offset: 2px;
 }

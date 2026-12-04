@@ -1,0 +1,7066 @@
+{
+	"schemaVersion": 1,
+	"source": {
+		"name": "poe2-campaign-route",
+		"version": "0.1.0",
+		"license": "MIT"
+	},
+	"acts": [
+		{
+			"name": "Act 1"
+		},
+		{
+			"name": "Act 2"
+		},
+		{
+			"name": "Act 3"
+		},
+		{
+			"name": "Act 4"
+		}
+	],
+	"pages": [
+		{
+			"act": 0,
+			"zone": "G1_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "starter weapon in your bag, "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": " respawn by the "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Wounded Man"
+						},
+						{
+							"kind": "text",
+							"text": ": a second weapon"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "The Bloated Miller"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "fight from a corner, drink a flask for his big slam"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_TOWN",
+							"name": "Clearfell Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Renly"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_2",
+							"name": "Clearfell"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "camp chest: "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "boss",
+							"name": "The Devourer"
+						},
+						{
+							"kind": "text",
+							"text": " in "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_3",
+							"name": "Mud Burrow"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						},
+						{
+							"kind": "text",
+							"text": ", later a "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						},
+						{
+							"kind": "text",
+							"text": " from Renly"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Beira"
+						},
+						{
+							"kind": "text",
+							"text": " "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+10% cold res"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "hug the wall: camp, burrow and Beira all lie on the way"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_4",
+							"name": "The Grelwood"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_4",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Areagne"
+						},
+						{
+							"kind": "text",
+							"text": "'s hut: life and mana "
+						},
+						{
+							"kind": "icon",
+							"icon": "flask"
+						},
+						{
+							"kind": "text",
+							"text": ", "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Brambleghast"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": " by the big tree, step into "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_6",
+							"name": "The Grim Tangle"
+						},
+						{
+							"kind": "text",
+							"text": " for its "
+						},
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "the sights sit in a diamond around the tree, mushrooms mean the Grim Tangle is close"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "follow the stream upstream to "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_5",
+							"name": "The Red Vale"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_5",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "click every weapon rack: martial weapon bases"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "activate 3 obelisks, kill "
+						},
+						{
+							"kind": "boss",
+							"name": "The Rust King"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "obelisks hum off-screen; a bump-out near the start means all three are on the centre island"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_TOWN",
+							"name": "Clearfell Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Renly"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "quest",
+							"item": "Runed Spikes"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "check the vendors"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "leaguestart"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_4",
+							"name": "The Grelwood"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_4",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "set the spikes in the tree, break the 3 seals"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_TOWN",
+							"name": "Clearfell Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Una"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_6",
+							"name": "The Grim Tangle"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_6",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "The Rotten Druid"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "his room has a "
+							},
+							{
+								"kind": "icon",
+								"icon": "checkpoint"
+							},
+							{
+								"kind": "text",
+								"text": ", mostly next to the cemetery exit"
+							}
+						]
+					],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Una"
+						},
+						{
+							"kind": "text",
+							"text": " sings the roots away: "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": " respawn to skip the wait"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_7",
+							"name": "Cemetery of the Eternals"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_7",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "take the "
+						},
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": ", hug the wall to find all three gates"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_9",
+							"name": "Tomb of the Consort"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_9",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "haunted treasure: kill the ghost before you open it"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "sarcophagus "
+						},
+						{
+							"kind": "icon",
+							"icon": "ring"
+						},
+						{
+							"kind": "text",
+							"text": ": transmute it right away"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Asinia"
+						},
+						{
+							"kind": "text",
+							"text": " "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "quest",
+							"item": "Key Piece"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_7",
+							"name": "Cemetery of the Eternals"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_7",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_8",
+							"name": "Mausoleum of the Praetor"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "Ctrl+click for a new instance: area level 9, the boss drops ilvl 11"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_8",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Draven"
+						},
+						{
+							"kind": "text",
+							"text": " "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "quest",
+							"item": "Key Piece"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "corner opposite the entrance, big ribs mark the arena"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_7",
+							"name": "Cemetery of the Eternals"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_7",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "open the memorial gate, "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": " respawn: Lachlann spawns at once"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Lachlann"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "stand between him and the centre, his ghost leaves chilled ground"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "take his "
+						},
+						{
+							"kind": "icon",
+							"icon": "ring"
+						},
+						{
+							"kind": "text",
+							"text": ": early identify, costs a cutscene"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "leaguestart"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_11",
+							"name": "Hunting Grounds"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_11",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "step into Freythorn and "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_13_1",
+							"name": "Ogham Farmlands"
+						},
+						{
+							"kind": "text",
+							"text": " for their "
+						},
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "road sign points to the Farmlands, bloody footprints to the Crowbell"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "The Crowbell"
+						},
+						{
+							"kind": "text",
+							"text": " "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+2 weapon set points"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "stun him back into the bell to cut the bell phase short"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": " respawn, enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_12",
+							"name": "Freythorn"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_12",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "clear the small rituals, then the big one: "
+						},
+						{
+							"kind": "boss",
+							"name": "The King in the Mists"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "finished rituals send trails to the next; keep moving, standing still roots you"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+30 spirit"
+						},
+						{
+							"kind": "text",
+							"text": ", "
+						},
+						{
+							"kind": "icon",
+							"icon": "spirit"
+						},
+						{
+							"kind": "text",
+							"text": " gem: right-click it to switch it on"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_13_1",
+							"name": "Ogham Farmlands"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_13_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Una"
+						},
+						{
+							"kind": "text",
+							"text": "'s hut: "
+						},
+						{
+							"kind": "quest",
+							"item": "Una's Lute"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "the hut is behind a barricade of broken carts"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "walk through the crop circle: rare with a "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "follow the road to "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_13_2",
+							"name": "Ogham Village"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "one blockade per layout: go around or Pounce over it"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_13_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "smithy: "
+						},
+						{
+							"kind": "quest",
+							"item": "Smithing Tools"
+						},
+						{
+							"kind": "text",
+							"text": ", the chest has an "
+						},
+						{
+							"kind": "icon",
+							"icon": "artificer"
+						},
+						{
+							"kind": "text",
+							"text": " and a "
+						},
+						{
+							"kind": "icon",
+							"icon": "rune"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "follow the cobbled road; save both for the level 16 weapon"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "The Executioner"
+						},
+						{
+							"kind": "text",
+							"text": ", pull the lever, talk to "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Leitis"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "pull the lever while his loot still drops"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_TOWN",
+							"name": "Clearfell Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "leaguestart"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_14",
+							"name": "The Manor Ramparts"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "twinkrun"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_TOWN",
+			"variant": "leaguestart",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Una"
+						},
+						{
+							"kind": "text",
+							"text": ": lute, "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+2 weapon set points"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Renly"
+						},
+						{
+							"kind": "text",
+							"text": ": tools for the salvage bench, "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Leitis"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "check the vendors, Una sells greater life "
+						},
+						{
+							"kind": "icon",
+							"icon": "flask"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_14",
+							"name": "The Manor Ramparts"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_14",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "gallows rope, click it from below: "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "follow the outer wall to "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_15",
+							"name": "Ogham Manor"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "one way from the start is a dead end"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_15",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "floor 1, outer ring: kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Candlemass"
+						},
+						{
+							"kind": "text",
+							"text": " "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+20 life"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "floor 3: kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Count Geonor"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "roll behind his sword swings, keep him mid-arena; bring cold res"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G1_TOWN",
+							"name": "Clearfell Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 0,
+			"zone": "G1_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Una"
+						},
+						{
+							"kind": "text",
+							"text": ": lute, "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+2 weapon set points"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "twinkrun"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Renly"
+						},
+						{
+							"kind": "text",
+							"text": ": tools for the salvage bench, "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Leitis"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "twinkrun"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "check the vendors"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "leaguestart"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "The Hooded One"
+						},
+						{
+							"kind": "text",
+							"text": ": travel to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_1",
+							"name": "Vastiri Outskirts"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "raider camp chest: first tier 2 "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Rathbreaker"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "go where the spears came from; Pounce onto his peninsula through a scavenger"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_TOWN",
+							"name": "The Ardura Caravan"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Zarka"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						},
+						{
+							"kind": "text",
+							"text": ", talk to "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Asala"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "Ctrl+click the Hooded One to identify everything"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "desert map: "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_10_1",
+							"name": "Mawdun Quarry"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_10_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "artificer"
+						},
+						{
+							"kind": "text",
+							"text": " in one of the two open areas along the wall"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "after each bridge, cross the open area diagonally"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_10_2",
+							"name": "Mawdun Mine"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_10_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "follow the joined rail tracks, kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Rudja"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "icon",
+								"icon": "checkpoint"
+							},
+							{
+								"kind": "text",
+								"text": " respawn instead of riding the lift; bring fire res"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "talk to "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Risu"
+						},
+						{
+							"kind": "text",
+							"text": ", "
+						},
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_TOWN",
+							"name": "The Ardura Caravan"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Risu"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "check the vendors"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "leaguestart"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "desert map: "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_2",
+							"name": "Traitor's Passage"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "bell chest guarded by spiders: "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "always take the stairs up, the blank-wall branch is the exit"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "parchment leads to Balbala: skip her, ascend at 28 with the Deshar Barya"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_3",
+							"name": "The Halani Gates"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_3",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": " respawn at the gate ahead: "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Asala"
+						},
+						{
+							"kind": "text",
+							"text": " appears beside you"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "impaled corpses and the impaler lieutenant drop martial weapons"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Jamanra"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "roll out of the lightning slam, then step back into its centre"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_TOWN",
+							"name": "The Ardura Caravan"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Zarka"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "check the vendors"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "leaguestart"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "desert map: "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_5_1",
+							"name": "Mastodon Badlands"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_5_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "fossil memorial: "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						},
+						{
+							"kind": "text",
+							"text": "; Abyss: Gnawed Jawbone, keep it for pre-map gear"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "hug the outer wall to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_5_2",
+							"name": "The Bone Pits"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_5_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill hyenas for the "
+						},
+						{
+							"kind": "quest",
+							"item": "Sun Clan Relic"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "only hyenas drop it, don't respawn while you hunt it"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Iktab and Ekbab"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "quest",
+							"item": "Mastodon Tusks"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "small green fires light the right path"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_TOWN",
+							"name": "The Ardura Caravan"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Zarka"
+						},
+						{
+							"kind": "text",
+							"text": ": tusks for a "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "desert map: "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_4_1",
+							"name": "Keth"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "after the Bone Pits, Keth is level 23: better gem drops"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_4_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill snakes for the "
+						},
+						{
+							"kind": "quest",
+							"item": "Kabala Clan Relic"
+						},
+						{
+							"kind": "text",
+							"text": ", more snakes = closer"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Kabala"
+						},
+						{
+							"kind": "text",
+							"text": " "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+2 weapon set points"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "against a wall in the first half, by a head-shaped tile with ears"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "chest in a building: magic "
+						},
+						{
+							"kind": "icon",
+							"icon": "amulet"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_4_2",
+							"name": "The Lost City"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "red brick floor marks the exit"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_4_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "tomb: "
+						},
+						{
+							"kind": "icon",
+							"icon": "spirit"
+						},
+						{
+							"kind": "text",
+							"text": " gem; beetle gallery: "
+						},
+						{
+							"kind": "icon",
+							"icon": "jewel"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "the bridge is left or right, the exit is past the second section"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_4_3",
+							"name": "Buried Shrines"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_4_3",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "elemental offering: "
+						},
+						{
+							"kind": "icon",
+							"icon": "ring"
+						},
+						{
+							"kind": "text",
+							"text": " and "
+						},
+						{
+							"kind": "icon",
+							"icon": "rune"
+						},
+						{
+							"kind": "text",
+							"text": " for your lowest res"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Azarian"
+						},
+						{
+							"kind": "text",
+							"text": ", the Water Goddess: "
+						},
+						{
+							"kind": "quest",
+							"item": "Essence of Water"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "walk to the far edge of her bed, Esc twice, then talk"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_TOWN",
+							"name": "The Ardura Caravan"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Zarka"
+						},
+						{
+							"kind": "text",
+							"text": ": essence for a "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "desert map: "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_6",
+							"name": "Valley of the Titans"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_6",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "put both relics on the medallion: "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+1 charm slot"
+						},
+						{
+							"kind": "text",
+							"text": ", pick charges or duration"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "break the seal at the end of each canyon, take the "
+						},
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "one canyon has an essence of enhancement; Abyss: Gnawed Rib"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "go the way the first titan face looks: "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_7",
+							"name": "The Titan Grotto"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_7",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Zalmarath"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "quest",
+							"item": "Flame Ruby"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "stand in his armpit, cold ghosts freeze you fast"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_TOWN",
+							"name": "The Ardura Caravan"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Zarka"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						},
+						{
+							"kind": "text",
+							"text": " and the "
+						},
+						{
+							"kind": "quest",
+							"item": "Horn"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "desert map to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_2",
+							"name": "Traitor's Passage"
+						},
+						{
+							"kind": "text",
+							"text": ", sound the horn there"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "talk to "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Asala"
+						},
+						{
+							"kind": "text",
+							"text": ", desert map: "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_8",
+							"name": "Deshar"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_8",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "artificer"
+						},
+						{
+							"kind": "text",
+							"text": " on the left or right wall near the start"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill the "
+						},
+						{
+							"kind": "boss",
+							"name": "Watchful Twins"
+						},
+						{
+							"kind": "text",
+							"text": " one by one: "
+						},
+						{
+							"kind": "quest",
+							"item": "Djinn Barya"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "green sickly ground marks them, pull them along the outer wall"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "find the "
+						},
+						{
+							"kind": "quest",
+							"item": "Final Letter"
+						},
+						{
+							"kind": "text",
+							"text": " at the foot of a building"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "lanterns and the road lead to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_9_1",
+							"name": "Path of Mourning"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_9_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "urn with four rare chests: "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Pounce over the floor gaps, the Spires are in line with the start"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_9_2",
+							"name": "The Spires of Deshar"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_9_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Sisters of Garukhan shrine: "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+10% lightning res"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Tor Gul"
+						},
+						{
+							"kind": "text",
+							"text": ": never stand in the flame breath"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_TOWN",
+							"name": "The Ardura Caravan"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Shambrin"
+						},
+						{
+							"kind": "text",
+							"text": ": letter, "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+2 weapon set points"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Zarka"
+						},
+						{
+							"kind": "text",
+							"text": " with the Barya, desert map: "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_13",
+							"name": "Trial of the Sekhemas"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_13",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "rooms: keys, then chalice, then hourglass; click every blue chest"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "ascendancy points 1 and 2"
+						},
+						{
+							"kind": "text",
+							"text": ", keep the relics for Act 3"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_TOWN",
+							"name": "The Ardura Caravan"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "check the vendors"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "leaguestart"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "desert map: "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_12",
+							"name": "The Dreadnought"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "be level 28 to 29 for Jamanra"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_12",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Jamanra"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "Raise Shield or roll through his big attack"
+							}
+						],
+						[
+							{
+								"kind": "text",
+								"text": "two magic packs at one "
+							},
+							{
+								"kind": "icon",
+								"icon": "checkpoint"
+							},
+							{
+								"kind": "text",
+								"text": ": respawn there if you are under 28"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "talk to "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Asala"
+						},
+						{
+							"kind": "text",
+							"text": ", "
+						},
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G2_TOWN",
+							"name": "The Ardura Caravan"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 1,
+			"zone": "G2_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "The Hooded One"
+						},
+						{
+							"kind": "text",
+							"text": ", then exit to character select: skips the walk"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Asala"
+						},
+						{
+							"kind": "text",
+							"text": ": travel to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_1",
+							"name": "Sandswept Marsh"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Rootdredge"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Azak campfire basket, two rares guard it: "
+						},
+						{
+							"kind": "icon",
+							"icon": "jeweller"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "go through the middle, the exit is on the edge, mostly over a bridge"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_TOWN",
+							"name": "Ziggurat Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "click "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Oswald"
+						},
+						{
+							"kind": "text",
+							"text": ", exit to character select: skips his walk"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_3",
+							"name": "Jungle Ruins"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_3",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "camp chest: rare gloves"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Mighty Silverfist"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+2 weapon set points"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "badly placed? "
+							},
+							{
+								"kind": "icon",
+								"icon": "checkpoint"
+							},
+							{
+								"kind": "text",
+								"text": " respawn resets him"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "follow the snakes on the ground to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_4",
+							"name": "The Venom Crypts"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_4",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "find the corpse: "
+						},
+						{
+							"kind": "quest",
+							"item": "Venom Vial"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "sarcophagi: "
+							},
+							{
+								"kind": "icon",
+								"icon": "support"
+							},
+							{
+								"kind": "text",
+								"text": "; Abyss: Gnawed Collarbone"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "leave by the corpse exit to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_3",
+							"name": "Jungle Ruins"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_3",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_2_1",
+							"name": "Infested Barrens"
+						},
+						{
+							"kind": "text",
+							"text": ", it is close to the crypts exit"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_2_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "camp chest: rare boots"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "head to where the sand turns to jungle, the camp NPC marks the Wetlands"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_5",
+							"name": "Chimeral Wetlands"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_5",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "take the "
+						},
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": ", "
+						},
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_TOWN",
+							"name": "Ziggurat Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Servi"
+						},
+						{
+							"kind": "text",
+							"text": ": vial, "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "pick stun threshold, ailment threshold or mana regen"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "the pick is permanent"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_5",
+							"name": "Chimeral Wetlands"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_5",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "step into "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_10_AIRLOCK",
+							"name": "Temple of Chaos"
+						},
+						{
+							"kind": "text",
+							"text": " for its "
+						},
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Xyclucian"
+						},
+						{
+							"kind": "text",
+							"text": " "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "quest",
+							"item": "Inscribed Ultimatum"
+						},
+						{
+							"kind": "text",
+							"text": ", "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "he jumps on pillars: hit the pillar to knock him off"
+							}
+						],
+						[
+							{
+								"kind": "text",
+								"text": "exit mostly on the left edge, the world map shows the Machinarium side"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_6_1",
+							"name": "Jiquani's Machinarium"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_6_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "get a "
+						},
+						{
+							"kind": "quest",
+							"item": "Soul Core"
+						},
+						{
+							"kind": "text",
+							"text": " for the altar, two more for the locked exit"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "cores are lost on respawn, death or leaving"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Blackjaw, mostly near the exit: "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+10% fire res"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_6_2",
+							"name": "Jiquani's Sanctum"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_6_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "find two "
+						},
+						{
+							"kind": "quest",
+							"item": "Soul Cores"
+						},
+						{
+							"kind": "text",
+							"text": " for the two generators"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "before you pick one up, "
+							},
+							{
+								"kind": "icon",
+								"icon": "checkpoint"
+							},
+							{
+								"kind": "text",
+								"text": " respawn near a generator to fish for a closer core"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Zicoatl"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "quest",
+							"item": "Large Soul Core"
+						},
+						{
+							"kind": "text",
+							"text": ", "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_3",
+							"name": "Jungle Ruins"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_3",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "put the core into the stone altar"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_2_2",
+							"name": "The Matlan Waterways"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_2_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "walk over the plates, take the "
+						},
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": ", pull the lever at the far end"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "lieutenant near a "
+							},
+							{
+								"kind": "icon",
+								"icon": "checkpoint"
+							},
+							{
+								"kind": "text",
+								"text": ": caster weapon; Servi's son: rare belt"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": " travel back to the "
+						},
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": ", enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_7",
+							"name": "The Azak Bog"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_7",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "light the braziers: fire res and rarity for the zone"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Ignagduk"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+30 spirit"
+						},
+						{
+							"kind": "text",
+							"text": ", "
+						},
+						{
+							"kind": "icon",
+							"icon": "spirit"
+						},
+						{
+							"kind": "text",
+							"text": " gem"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "up and left, up and right when mirrored; the arena is at the top"
+							}
+						],
+						[
+							{
+								"kind": "text",
+								"text": "behind on level? clear the brazier packs, "
+							},
+							{
+								"kind": "icon",
+								"icon": "checkpoint"
+							},
+							{
+								"kind": "text",
+								"text": " respawn, repeat"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_TOWN",
+							"name": "Ziggurat Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Servi"
+						},
+						{
+							"kind": "text",
+							"text": ": spear for an "
+						},
+						{
+							"kind": "icon",
+							"icon": "artificer"
+						},
+						{
+							"kind": "text",
+							"text": " and a "
+						},
+						{
+							"kind": "icon",
+							"icon": "charm"
+						},
+						{
+							"kind": "text",
+							"text": ", take Thawing if you have none"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_10_AIRLOCK",
+							"name": "Temple of Chaos"
+						},
+						{
+							"kind": "text",
+							"text": " for the Trial of Chaos"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_10_AIRLOCK",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Trial of Chaos: "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "ascendancy points 3 and 4"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "killing rares lowers the timer, click the altar before you leave"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_TOWN",
+							"name": "Ziggurat Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "check the vendors"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "leaguestart"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "go down to "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Alva"
+						},
+						{
+							"kind": "text",
+							"text": ", enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_8",
+							"name": "The Drowned City"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_8",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "follow the road: bottom path, straight right, up when forced"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "door rooms: rare chests; four idols sell for 10 to 20k gold"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_9",
+							"name": "The Molten Vault"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_9",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Frost Cores open the stone altars: "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						},
+						{
+							"kind": "text",
+							"text": ", rare "
+						},
+						{
+							"kind": "icon",
+							"icon": "ring"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "cores are lost on respawn, death or leaving"
+							}
+						]
+					],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Mektul"
+						},
+						{
+							"kind": "text",
+							"text": ": kite him away from his molten gold"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_8",
+							"name": "The Drowned City"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_8",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_11",
+							"name": "Apex of Filth"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_11",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "The Queen of Filth"
+						},
+						{
+							"kind": "text",
+							"text": " at the far end"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "be in melee range when she rolls in, or she rolls at you"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "three mushrooms to the cauldron: flask quality"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_TOWN",
+							"name": "Ziggurat Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Oswald"
+						},
+						{
+							"kind": "text",
+							"text": ": reforge bench"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "check the vendors"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "leaguestart"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_8",
+							"name": "The Drowned City"
+						},
+						{
+							"kind": "text",
+							"text": ", then the door to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_12",
+							"name": "Temple of Kopec"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_12",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "floor 1: stairs mostly in the far corner past the sun; floor 2: Pounce over the crack"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Ketzuli"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "skill"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " on Alva's first line to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_TOWN",
+							"name": "Ziggurat Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Alva"
+						},
+						{
+							"kind": "text",
+							"text": ": through the gateway, take the stairs to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_14",
+							"name": "Utzaal"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_14",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill every Vaal Goliath for the "
+						},
+						{
+							"kind": "quest",
+							"item": "Sacrificial Heart"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "only goliaths drop it; plan b is the second half of Aggorat"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Viper Napuatzi"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "take the road right when it splits, else down; Pounce in wolf form into the arena"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_16",
+							"name": "Aggorat"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_16",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "stab the heart at the altar on an alcove edge: "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+2 weapon set points"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "follow the red canal to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_17",
+							"name": "The Black Chambers"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_17",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Doryani"
+						},
+						{
+							"kind": "text",
+							"text": ": bring lightning res, run circles in phase 2"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "three mazes joined by bridges, he is across from the entrance"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G3_TOWN",
+							"name": "Ziggurat Encampment"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 2,
+			"zone": "G3_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Doryani"
+						},
+						{
+							"kind": "text",
+							"text": ", exit to character select right after the cutscene: skips the sleep"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Alva"
+						},
+						{
+							"kind": "text",
+							"text": ": sail to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_TOWN",
+							"name": "Kingsmarch"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "talk to "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Tujen"
+						},
+						{
+							"kind": "text",
+							"text": " and "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Ange"
+						},
+						{
+							"kind": "text",
+							"text": " now, or the gambler and currency exchange never show up"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Rog"
+						},
+						{
+							"kind": "text",
+							"text": ": boat charter"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "Act 4 has a −30% res penalty"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "rare vendors: Arastas for caster and jewellery, Ngakanu for weapons"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "leaguestart"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Ctrl+click "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Makoru"
+						},
+						{
+							"kind": "text",
+							"text": ", sail to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_2_1",
+							"name": "Kedge Bay"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_2_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "lieutenant: "
+						},
+						{
+							"kind": "icon",
+							"icon": "alchemy"
+						},
+						{
+							"kind": "text",
+							"text": "; wrecked ship: rare chest"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "hug the coastline to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_2_2",
+							"name": "Journey's End"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_2_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "take the "
+						},
+						{
+							"kind": "icon",
+							"icon": "waypoint"
+						},
+						{
+							"kind": "text",
+							"text": ", talk to "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Tujen"
+						},
+						{
+							"kind": "text",
+							"text": ", kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Captain Hartlin"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_TOWN",
+							"name": "Kingsmarch"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Dannig"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "quest",
+							"item": "Verisium Spikes"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_2_2",
+							"name": "Journey's End"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_2_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "free the prisoner, kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Omniphobia"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "the loot boat blows up when your character says so"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_TOWN",
+							"name": "Kingsmarch"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Tujen"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+2 weapon set points"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "sail to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_5_1",
+							"name": "Abandoned Prison"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_5_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill necromancers on the way: "
+						},
+						{
+							"kind": "quest",
+							"item": "Chapel Key"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "lost on respawn, dropped when you leave"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "chapel statue: "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "pick 30% life or mana flask recovery"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "outer edge to the chapel, then the inner edge to the exit"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_5_2",
+							"name": "Solitary Confinement"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_5_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "follow the wall where the waves crash, Pounce through the bars"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "The Prisoner"
+						},
+						{
+							"kind": "text",
+							"text": ": fire a ballista at 50% and 25% life"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "free "
+							},
+							{
+								"kind": "icon",
+								"icon": "npc"
+							},
+							{
+								"kind": "text",
+								"text": "Matiki"
+							},
+							{
+								"kind": "text",
+								"text": " if he is held here"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Return to ship: sail to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_7",
+							"name": "Shrike Island"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_7",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "counter-clockwise spiral, a "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": " by a cave is a shrine"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "find the boss, "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": " respawn to the shrine, take it, then fight"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "free "
+							},
+							{
+								"kind": "icon",
+								"icon": "npc"
+							},
+							{
+								"kind": "text",
+								"text": "Matiki"
+							},
+							{
+								"kind": "text",
+								"text": " if he is held here"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Return to ship: sail to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_1_1",
+							"name": "Isle of Kin"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_1_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Sulphite spire: speed and lightning damage, lasts through respawns"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "The Blind Beast"
+						},
+						{
+							"kind": "text",
+							"text": ": greater blank "
+						},
+						{
+							"kind": "icon",
+							"icon": "rune"
+						},
+						{
+							"kind": "text",
+							"text": " for Dannig"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "three small cages mark the boss side, the big cage the exit side"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "fossil: "
+						},
+						{
+							"kind": "icon",
+							"icon": "jeweller"
+						},
+						{
+							"kind": "text",
+							"text": "; beast pen lieutenant: tier 4 "
+						},
+						{
+							"kind": "icon",
+							"icon": "support"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_1_2",
+							"name": "Volcanic Warrens"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_1_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "follow the lava upstream, kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Krutog"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "free "
+							},
+							{
+								"kind": "icon",
+								"icon": "npc"
+							},
+							{
+								"kind": "text",
+								"text": "Matiki"
+							},
+							{
+								"kind": "text",
+								"text": " if he is held here"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Magma Twins: the golem you kill last sets the "
+						},
+						{
+							"kind": "icon",
+							"icon": "ring"
+						},
+						{
+							"kind": "text",
+							"text": ", fire for a ruby, lightning for a topaz"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Return to ship: sail to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_3_1",
+							"name": "Whakapanu Island"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_3_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "The Great White"
+						},
+						{
+							"kind": "text",
+							"text": " in the north: "
+						},
+						{
+							"kind": "quest",
+							"item": "Shark Fin"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "rare crab: tier 4 "
+							},
+							{
+								"kind": "icon",
+								"icon": "support"
+							},
+							{
+								"kind": "text",
+								"text": ", one chance, it never comes back"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "coral leads to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_3_2",
+							"name": "Singing Caverns"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_3_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Beckoning Clam on the outer wall: "
+						},
+						{
+							"kind": "quest",
+							"item": "Humming Pearl"
+						},
+						{
+							"kind": "text",
+							"text": " for Rog, all-res "
+						},
+						{
+							"kind": "icon",
+							"icon": "amulet"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Diamora"
+						},
+						{
+							"kind": "text",
+							"text": " in the deepest section, talk to "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Matiki"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "statues line the way to the arena"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Return to ship: sail to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_11_1A",
+							"name": "Ngakanu"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_11_1A",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Kaimana"
+						},
+						{
+							"kind": "text",
+							"text": ": fin, "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "pick Kaom's or Rakiata's lesson"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "sail to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_4_1",
+							"name": "Eye of Hinekora"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_4_1",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Matiki"
+						},
+						{
+							"kind": "text",
+							"text": ", the well, survive three tests"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "behind the waterfall between tests 2 and 3: a level 12 gem"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Silent Hall, outer wall after the third test: "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+5% max mana"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_4_2",
+							"name": "Halls of the Dead"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_4_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "three totem tests: "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "pick +5 attribute or +5% res, three times"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "text",
+								"text": "outer wall to the totems, inner wall to Yama"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Yama the White"
+						},
+						{
+							"kind": "text",
+							"text": ": "
+						},
+						{
+							"kind": "quest",
+							"item": "Silver Coin"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_4_3",
+							"name": "Trial of the Ancestors"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_4_3",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Navali"
+						},
+						{
+							"kind": "text",
+							"text": ": coin for the Tattoo of Hinekora, "
+						},
+						{
+							"kind": "icon",
+							"icon": "reward"
+						},
+						{
+							"kind": "text",
+							"text": "+2 weapon set points"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "sail to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_8B",
+							"name": "Arastas"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_8B",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "talk to "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "The Hooded One"
+						},
+						{
+							"kind": "text",
+							"text": " and "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Makoru"
+						},
+						{
+							"kind": "text",
+							"text": " first"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill the whole pack by the church before any respawn, or you are trapped again"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "two bells in a line: cliff bell 3 "
+						},
+						{
+							"kind": "icon",
+							"icon": "exalted"
+						},
+						{
+							"kind": "text",
+							"text": ", inner bell 3 "
+						},
+						{
+							"kind": "icon",
+							"icon": "regal"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Torvian"
+						},
+						{
+							"kind": "text",
+							"text": ": bait his rocks into the three buffing casters"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "enter "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_10",
+							"name": "The Excavation"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_10",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "rectangle, square, rectangle: the exit is opposite the entrance"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Benedictus"
+						}
+					],
+					"hints": [
+						[
+							{
+								"kind": "icon",
+								"icon": "checkpoint"
+							},
+							{
+								"kind": "text",
+								"text": " respawn only before the fight"
+							}
+						]
+					],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "wait for \"speak to the Hooded One\", then "
+						},
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_TOWN",
+							"name": "Kingsmarch"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "check the vendors"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "leaguestart"
+				},
+				{
+					"segments": [
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Rhodri"
+						},
+						{
+							"kind": "text",
+							"text": ": sail to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_11_1B",
+							"name": "Ngakanu"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_11_1B",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "Abyss: its Abyssal Depths can be re-entered as a gear farm"
+						}
+					],
+					"hints": [],
+					"optional": true,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "hug the outer wall to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_11_2",
+							"name": "Heart of the Tribe"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_11_2",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "always go uphill, a "
+						},
+						{
+							"kind": "icon",
+							"icon": "checkpoint"
+						},
+						{
+							"kind": "text",
+							"text": " in the middle means the wrong way"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "kill "
+						},
+						{
+							"kind": "boss",
+							"name": "Tavakai"
+						},
+						{
+							"kind": "text",
+							"text": ": stand on him, hug the edge for the sun blast"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "talk to "
+						},
+						{
+							"kind": "icon",
+							"icon": "npc"
+						},
+						{
+							"kind": "text",
+							"text": "Tavakai"
+						},
+						{
+							"kind": "text",
+							"text": ", "
+						},
+						{
+							"kind": "icon",
+							"icon": "portal"
+						},
+						{
+							"kind": "text",
+							"text": " to "
+						},
+						{
+							"kind": "zone",
+							"code": "G4_TOWN",
+							"name": "Kingsmarch"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		},
+		{
+			"act": 3,
+			"zone": "G4_TOWN",
+			"variant": "all",
+			"steps": [
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "end of Act 4: Act 5 and 6 of 1.0 are not in the route yet"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				},
+				{
+					"segments": [
+						{
+							"kind": "text",
+							"text": "help add them: github.com/Celteron/poe2-campaign-route"
+						}
+					],
+					"hints": [],
+					"optional": false,
+					"variant": "all"
+				}
+			]
+		}
+	],
+	"areas": {
+		"G1_1": {
+			"name": "The Riverbank",
+			"areaLevel": 1,
+			"recommendedLevel": {
+				"min": 1,
+				"max": 1,
+				"label": "1"
+			}
+		},
+		"G1_TOWN": {
+			"name": "Clearfell Encampment"
+		},
+		"G1_2": {
+			"name": "Clearfell",
+			"areaLevel": 2,
+			"recommendedLevel": {
+				"min": 1,
+				"max": 2,
+				"label": "1–2"
+			}
+		},
+		"G1_3": {
+			"name": "Mud Burrow",
+			"areaLevel": 3,
+			"recommendedLevel": {
+				"min": 1,
+				"max": 3,
+				"label": "1–3"
+			}
+		},
+		"G1_4": {
+			"name": "The Grelwood",
+			"areaLevel": 4,
+			"recommendedLevel": {
+				"min": 1,
+				"max": 4,
+				"label": "1–4"
+			}
+		},
+		"G1_5": {
+			"name": "The Red Vale",
+			"areaLevel": 5,
+			"recommendedLevel": {
+				"min": 2,
+				"max": 5,
+				"label": "2–5"
+			}
+		},
+		"G1_6": {
+			"name": "The Grim Tangle",
+			"areaLevel": 6,
+			"recommendedLevel": {
+				"min": 3,
+				"max": 6,
+				"label": "3–6"
+			}
+		},
+		"G1_7": {
+			"name": "Cemetery of the Eternals",
+			"areaLevel": 7,
+			"recommendedLevel": {
+				"min": 4,
+				"max": 7,
+				"label": "4–7"
+			}
+		},
+		"G1_9": {
+			"name": "Tomb of the Consort",
+			"areaLevel": 8,
+			"recommendedLevel": {
+				"min": 5,
+				"max": 8,
+				"label": "5–8"
+			}
+		},
+		"G1_8": {
+			"name": "Mausoleum of the Praetor",
+			"areaLevel": 8,
+			"recommendedLevel": {
+				"min": 5,
+				"max": 8,
+				"label": "5–8"
+			}
+		},
+		"G1_11": {
+			"name": "Hunting Grounds",
+			"areaLevel": 10,
+			"recommendedLevel": {
+				"min": 7,
+				"max": 10,
+				"label": "7–10"
+			}
+		},
+		"G1_12": {
+			"name": "Freythorn",
+			"areaLevel": 11,
+			"recommendedLevel": {
+				"min": 8,
+				"max": 11,
+				"label": "8–11"
+			}
+		},
+		"G1_13_1": {
+			"name": "Ogham Farmlands",
+			"areaLevel": 12,
+			"recommendedLevel": {
+				"min": 9,
+				"max": 12,
+				"label": "9–12"
+			}
+		},
+		"G1_13_2": {
+			"name": "Ogham Village",
+			"areaLevel": 13,
+			"recommendedLevel": {
+				"min": 10,
+				"max": 13,
+				"label": "10–13"
+			}
+		},
+		"G1_14": {
+			"name": "The Manor Ramparts",
+			"areaLevel": 14,
+			"recommendedLevel": {
+				"min": 11,
+				"max": 14,
+				"label": "11–14"
+			}
+		},
+		"G1_15": {
+			"name": "Ogham Manor",
+			"areaLevel": 15,
+			"recommendedLevel": {
+				"min": 12,
+				"max": 15,
+				"label": "12–15"
+			}
+		},
+		"G2_1": {
+			"name": "Vastiri Outskirts",
+			"areaLevel": 16,
+			"recommendedLevel": {
+				"min": 13,
+				"max": 16,
+				"label": "13–16"
+			}
+		},
+		"G2_TOWN": {
+			"name": "The Ardura Caravan"
+		},
+		"G2_10_1": {
+			"name": "Mawdun Quarry",
+			"areaLevel": 17,
+			"recommendedLevel": {
+				"min": 14,
+				"max": 17,
+				"label": "14–17"
+			}
+		},
+		"G2_10_2": {
+			"name": "Mawdun Mine",
+			"areaLevel": 18,
+			"recommendedLevel": {
+				"min": 15,
+				"max": 18,
+				"label": "15–18"
+			}
+		},
+		"G2_2": {
+			"name": "Traitor's Passage",
+			"areaLevel": 19,
+			"recommendedLevel": {
+				"min": 16,
+				"max": 19,
+				"label": "16–19"
+			}
+		},
+		"G2_3": {
+			"name": "The Halani Gates",
+			"areaLevel": 20,
+			"recommendedLevel": {
+				"min": 16,
+				"max": 20,
+				"label": "16–20"
+			}
+		},
+		"G2_5_1": {
+			"name": "Mastodon Badlands",
+			"areaLevel": 21,
+			"recommendedLevel": {
+				"min": 17,
+				"max": 21,
+				"label": "17–21"
+			}
+		},
+		"G2_5_2": {
+			"name": "The Bone Pits",
+			"areaLevel": 22,
+			"recommendedLevel": {
+				"min": 18,
+				"max": 22,
+				"label": "18–22"
+			}
+		},
+		"G2_4_1": {
+			"name": "Keth",
+			"areaLevel": 23,
+			"recommendedLevel": {
+				"min": 19,
+				"max": 23,
+				"label": "19–23"
+			}
+		},
+		"G2_4_2": {
+			"name": "The Lost City",
+			"areaLevel": 22,
+			"recommendedLevel": {
+				"min": 18,
+				"max": 22,
+				"label": "18–22"
+			}
+		},
+		"G2_4_3": {
+			"name": "Buried Shrines",
+			"areaLevel": 23,
+			"recommendedLevel": {
+				"min": 19,
+				"max": 23,
+				"label": "19–23"
+			}
+		},
+		"G2_6": {
+			"name": "Valley of the Titans",
+			"areaLevel": 21,
+			"recommendedLevel": {
+				"min": 17,
+				"max": 21,
+				"label": "17–21"
+			}
+		},
+		"G2_7": {
+			"name": "The Titan Grotto",
+			"areaLevel": 22,
+			"recommendedLevel": {
+				"min": 18,
+				"max": 22,
+				"label": "18–22"
+			}
+		},
+		"G2_8": {
+			"name": "Deshar",
+			"areaLevel": 28,
+			"recommendedLevel": {
+				"min": 24,
+				"max": 28,
+				"label": "24–28"
+			}
+		},
+		"G2_13": {
+			"name": "Trial of the Sekhemas",
+			"areaLevel": 28,
+			"recommendedLevel": {
+				"min": 24,
+				"max": 28,
+				"label": "24–28"
+			}
+		},
+		"G2_9_1": {
+			"name": "Path of Mourning",
+			"areaLevel": 29,
+			"recommendedLevel": {
+				"min": 25,
+				"max": 29,
+				"label": "25–29"
+			}
+		},
+		"G2_9_2": {
+			"name": "The Spires of Deshar",
+			"areaLevel": 30,
+			"recommendedLevel": {
+				"min": 26,
+				"max": 30,
+				"label": "26–30"
+			}
+		},
+		"G2_12": {
+			"name": "The Dreadnought",
+			"areaLevel": 31,
+			"recommendedLevel": {
+				"min": 27,
+				"max": 31,
+				"label": "27–31"
+			}
+		},
+		"G3_1": {
+			"name": "Sandswept Marsh",
+			"areaLevel": 33,
+			"recommendedLevel": {
+				"min": 29,
+				"max": 33,
+				"label": "29–33"
+			}
+		},
+		"G3_TOWN": {
+			"name": "Ziggurat Encampment"
+		},
+		"G3_3": {
+			"name": "Jungle Ruins",
+			"areaLevel": 34,
+			"recommendedLevel": {
+				"min": 30,
+				"max": 34,
+				"label": "30–34"
+			}
+		},
+		"G3_4": {
+			"name": "The Venom Crypts",
+			"areaLevel": 35,
+			"recommendedLevel": {
+				"min": 31,
+				"max": 35,
+				"label": "31–35"
+			}
+		},
+		"G3_2_1": {
+			"name": "Infested Barrens",
+			"areaLevel": 35,
+			"recommendedLevel": {
+				"min": 31,
+				"max": 35,
+				"label": "31–35"
+			}
+		},
+		"G3_5": {
+			"name": "Chimeral Wetlands",
+			"areaLevel": 36,
+			"recommendedLevel": {
+				"min": 32,
+				"max": 36,
+				"label": "32–36"
+			}
+		},
+		"G3_10_AIRLOCK": {
+			"name": "Temple of Chaos",
+			"areaLevel": 38,
+			"recommendedLevel": {
+				"min": 33,
+				"max": 38,
+				"label": "33–38"
+			}
+		},
+		"G3_6_1": {
+			"name": "Jiquani's Machinarium",
+			"areaLevel": 37,
+			"recommendedLevel": {
+				"min": 32,
+				"max": 37,
+				"label": "32–37"
+			}
+		},
+		"G3_6_2": {
+			"name": "Jiquani's Sanctum",
+			"areaLevel": 38,
+			"recommendedLevel": {
+				"min": 33,
+				"max": 38,
+				"label": "33–38"
+			}
+		},
+		"G3_2_2": {
+			"name": "The Matlan Waterways",
+			"areaLevel": 39,
+			"recommendedLevel": {
+				"min": 34,
+				"max": 39,
+				"label": "34–39"
+			}
+		},
+		"G3_7": {
+			"name": "The Azak Bog",
+			"areaLevel": 40,
+			"recommendedLevel": {
+				"min": 35,
+				"max": 40,
+				"label": "35–40"
+			}
+		},
+		"G3_8": {
+			"name": "The Drowned City",
+			"areaLevel": 40,
+			"recommendedLevel": {
+				"min": 35,
+				"max": 40,
+				"label": "35–40"
+			}
+		},
+		"G3_9": {
+			"name": "The Molten Vault",
+			"areaLevel": 41,
+			"recommendedLevel": {
+				"min": 36,
+				"max": 41,
+				"label": "36–41"
+			}
+		},
+		"G3_11": {
+			"name": "Apex of Filth",
+			"areaLevel": 41,
+			"recommendedLevel": {
+				"min": 36,
+				"max": 41,
+				"label": "36–41"
+			}
+		},
+		"G3_12": {
+			"name": "Temple of Kopec",
+			"areaLevel": 42,
+			"recommendedLevel": {
+				"min": 37,
+				"max": 42,
+				"label": "37–42"
+			}
+		},
+		"G3_14": {
+			"name": "Utzaal",
+			"areaLevel": 43,
+			"recommendedLevel": {
+				"min": 38,
+				"max": 43,
+				"label": "38–43"
+			}
+		},
+		"G3_16": {
+			"name": "Aggorat",
+			"areaLevel": 44,
+			"recommendedLevel": {
+				"min": 39,
+				"max": 44,
+				"label": "39–44"
+			}
+		},
+		"G3_17": {
+			"name": "The Black Chambers",
+			"areaLevel": 45,
+			"recommendedLevel": {
+				"min": 40,
+				"max": 45,
+				"label": "40–45"
+			}
+		},
+		"G4_TOWN": {
+			"name": "Kingsmarch"
+		},
+		"G4_2_1": {
+			"name": "Kedge Bay",
+			"areaLevel": 46,
+			"recommendedLevel": {
+				"min": 41,
+				"max": 46,
+				"label": "41–46"
+			}
+		},
+		"G4_2_2": {
+			"name": "Journey's End",
+			"areaLevel": 47,
+			"recommendedLevel": {
+				"min": 42,
+				"max": 47,
+				"label": "42–47"
+			}
+		},
+		"G4_5_1": {
+			"name": "Abandoned Prison",
+			"areaLevel": 46,
+			"recommendedLevel": {
+				"min": 41,
+				"max": 46,
+				"label": "41–46"
+			}
+		},
+		"G4_5_2": {
+			"name": "Solitary Confinement",
+			"areaLevel": 47,
+			"recommendedLevel": {
+				"min": 42,
+				"max": 47,
+				"label": "42–47"
+			}
+		},
+		"G4_7": {
+			"name": "Shrike Island",
+			"areaLevel": 46,
+			"recommendedLevel": {
+				"min": 41,
+				"max": 46,
+				"label": "41–46"
+			}
+		},
+		"G4_1_1": {
+			"name": "Isle of Kin",
+			"areaLevel": 46,
+			"recommendedLevel": {
+				"min": 41,
+				"max": 46,
+				"label": "41–46"
+			}
+		},
+		"G4_1_2": {
+			"name": "Volcanic Warrens",
+			"areaLevel": 47,
+			"recommendedLevel": {
+				"min": 42,
+				"max": 47,
+				"label": "42–47"
+			}
+		},
+		"G4_3_1": {
+			"name": "Whakapanu Island",
+			"areaLevel": 46,
+			"recommendedLevel": {
+				"min": 41,
+				"max": 46,
+				"label": "41–46"
+			}
+		},
+		"G4_3_2": {
+			"name": "Singing Caverns",
+			"areaLevel": 47,
+			"recommendedLevel": {
+				"min": 42,
+				"max": 47,
+				"label": "42–47"
+			}
+		},
+		"G4_11_1A": {
+			"name": "Ngakanu"
+		},
+		"G4_4_1": {
+			"name": "Eye of Hinekora",
+			"areaLevel": 46,
+			"recommendedLevel": {
+				"min": 41,
+				"max": 46,
+				"label": "41–46"
+			}
+		},
+		"G4_4_2": {
+			"name": "Halls of the Dead",
+			"areaLevel": 47,
+			"recommendedLevel": {
+				"min": 42,
+				"max": 47,
+				"label": "42–47"
+			}
+		},
+		"G4_4_3": {
+			"name": "Trial of the Ancestors",
+			"areaLevel": 51,
+			"recommendedLevel": {
+				"min": 46,
+				"max": 51,
+				"label": "46–51"
+			}
+		},
+		"G4_8B": {
+			"name": "Arastas",
+			"areaLevel": 52,
+			"recommendedLevel": {
+				"min": 47,
+				"max": 52,
+				"label": "47–52"
+			}
+		},
+		"G4_10": {
+			"name": "The Excavation",
+			"areaLevel": 52,
+			"recommendedLevel": {
+				"min": 47,
+				"max": 52,
+				"label": "47–52"
+			}
+		},
+		"G4_11_1B": {
+			"name": "Ngakanu",
+			"areaLevel": 53,
+			"recommendedLevel": {
+				"min": 48,
+				"max": 53,
+				"label": "48–53"
+			}
+		},
+		"G4_11_2": {
+			"name": "Heart of the Tribe",
+			"areaLevel": 53,
+			"recommendedLevel": {
+				"min": 48,
+				"max": 53,
+				"label": "48–53"
+			}
+		}
+	}
+}

@@ -8,14 +8,17 @@ declare global {
 		electron: {
 			// --- SETTINGS --- //
 			subscribeToHotkeys: (callback: (hotkeyEvent: HotkeyEvent) => void) => void;
+			getAppVersion: () => Promise<string>;
 			getFontScalingFactor: () => Promise<number>;
 			getFontSize: () => Promise<number>;
-			saveFontSize: (fontSize: number) => void;
+			saveFontSize: (fontSize: number) => Promise<number>;
 
 			// Client.txt tracking
 			getIsClientWatcherActive: () => Promise<boolean>;
 			getClientPath: () => Promise<string>;
 			saveClientPath: (clientTxtPath: string) => Promise<boolean>;
+			getCharacterName: () => Promise<string>;
+			saveCharacterName: (characterName: string) => Promise<string>;
 
 			// Gem Settings
 			getGemSettingsState: () => Promise<GemSettingsDto>;
@@ -63,6 +66,8 @@ declare global {
 			saveLevelOverlayPositionSettings: (overlayPosition: OverlayPosition) => void;
 			getGemOverlayPositionSettings: () => Promise<OverlayPosition>;
 			saveGemOverlayPositionSettings: (overlayPosition: OverlayPosition) => void;
+			getGuideOverlayPositionSettings: () => Promise<OverlayPosition>;
+			saveGuideOverlayPositionSettings: (overlayPosition: OverlayPosition) => void;
 
 			/// --- TRACKERS --- //
 			// Zone Tracker
@@ -74,6 +79,10 @@ declare global {
 			subscribeToZoneLayoutImageUpdates: (callback: (paths: string[]) => void) => void;
 			getLayoutImagePaths: () => Promise<string[]>;
 
+			// Login/character select
+			subscribeToGameWorldUpdates: (callback: (inGameWorld: boolean) => void) => void;
+			getInGameWorld: () => Promise<boolean>;
+
 			// Level Tracker
 			subscribeToLevelUpdates: (callback: (levelDataDto: LevelDataDto) => void) => void;
 			getLevelState: () => Promise<LevelDataDto>;
@@ -82,6 +91,14 @@ declare global {
 			subscribeToGemUpdates: (callback: (gemDataDto: GemDataDto) => void) => void;
 			getGemState: () => Promise<GemDataDto>;
 			postGemLevelSelected: (gemLevelSelected: number) => Promise<GemDataDto>;
+
+			// Leveling Guide
+			/** Returns a function that removes the listener again */
+			subscribeToGuideUpdates: (callback: (guide: GuideDataDto) => void) => () => void;
+			getGuideState: () => Promise<GuideDataDto>;
+			postGuideStep: (delta: 1 | -1) => Promise<GuideDataDto>;
+			postGuideReset: () => Promise<GuideDataDto>;
+			saveGuidePrefs: (prefs: GuidePrefsRequest) => Promise<GuideDataDto>;
 		};
 	}
 }

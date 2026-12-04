@@ -17,11 +17,13 @@ import { getDesktopIconPath, getPreloadPath, getUIPath, isDev } from "./pathReso
 import { objectFactory } from "./objectFactory.js";
 import { getProfile } from "./profiles/profiles.js";
 import { ipcMainHandle, ipcWebContentsSend } from "./ipc/ipcWrappers.js";
+import { GuidePrefsZodSchema } from "./zodSchemas/schemas.js";
 
 // Only allow one instance of the app
 if (!app.requestSingleInstanceLock()) {
 	log.info("Another instance of the app is already running, quitting this one.");
-	app.quit();
+	// app.quit is async, the 2nd instance still got to whenReady and made a window
+	app.exit(0);
 }
 
 export function getAutoUpdater(): AppUpdater {
@@ -97,17 +99,17 @@ async function createWindow() {
 		},
 	});
 
-	// Prevent opening new windows within the app - open in browser instead
-	// eg. links to documentation
+	// open links in the browser, never in the overlay or in a new window (that one gets the preload api)
+	const openInBrowser = (url: string) => {
+		if (url.startsWith("https://")) shell.openExternal(url);
+	};
 	mainWindow.webContents.on("will-navigate", (event, url) => {
-		// Check if the URL is outside our app
-		const currentHost = new URL(mainWindow.webContents.getURL()).host;
-		const requestedHost = new URL(url).host;
-
-		if (requestedHost && requestedHost !== currentHost) {
-			event.preventDefault(); // Prevent default navigation within the app
-			shell.openExternal(url); // Open in external browser
-		}
+		event.preventDefault();
+		openInBrowser(url);
+	});
+	mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+		openInBrowser(url);
+		return { action: "deny" };
 	});
 
 	if (isDev()) {
@@ -146,6 +148,10 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		return height / 1080; // return a scaling factor to scale up text with resolution
 	});
 
+	ipcMainHandle("getAppVersion", async () => {
+		return app.getVersion();
+	});
+
 	ipcMainHandle("getFontSize", async (_) => {
 		return objectFactory.getSettingsService().getFontSize();
 	});
@@ -165,6 +171,15 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 			.getSettingsService()
 			.saveClientTxtPath(clientTxtPath, mainWindow, logWatcher);
 		return result;
+	});
+
+	ipcMainHandle("getCharacterName", async () => {
+		return objectFactory.getSettingsService().getCharacterName();
+	});
+
+	ipcMainHandle("saveCharacterName", async (_, characterName) => {
+		objectFactory.getSettingsService().saveCharacterName(characterName);
+		return objectFactory.getSettingsService().getCharacterName();
 	});
 
 	ipcMainHandle("getIsClientWatcherActive", async (_) => {
@@ -217,9 +232,30 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		return objectFactory.getZoneTracker().zoneImageFilePaths;
 	});
 
+	ipcMainHandle("getInGameWorld", async () => objectFactory.getStateTracker().inGameWorld);
+
 	// Handle events from the level tracker
 	ipcMainHandle("getLevelState", async (_, args) => {
 		return objectFactory.getLevelTracker().getLevelDataDto();
+	});
+
+	// Handle events from the leveling guide
+	ipcMainHandle("getGuideState", async () => objectFactory.getGuideTracker().getGuideView());
+
+	ipcMainHandle("postGuideStep", async (_, delta) => {
+		objectFactory.getGuideTracker().step(delta);
+		return objectFactory.getGuideTracker().getGuideView();
+	});
+
+	ipcMainHandle("postGuideReset", async () => {
+		objectFactory.getGuideTracker().reset();
+		return objectFactory.getGuideTracker().getGuideView();
+	});
+
+	ipcMainHandle("saveGuidePrefs", async (_, prefs) => {
+		const validPrefs = GuidePrefsZodSchema.safeParse(prefs);
+		if (validPrefs.success) objectFactory.getGuideTracker().savePrefs(validPrefs.data);
+		return objectFactory.getGuideTracker().getGuideView();
 	});
 
 	// Handle events from the gem tracker
@@ -243,6 +279,9 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
@@ -250,8 +289,7 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 			objectFactory.getGemTracker().getGemDataDto()
 		);
 
-		// Send the updated state to the Zone Tracker component (zone tracker also cares about
-		// build change)
+		// Send the updated state to the Zone Tracker component
 		ipcWebContentsSend(
 			"zoneUpdatesFromLog",
 			mainWindow.webContents,
@@ -272,11 +310,21 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
 			mainWindow.webContents,
 			objectFactory.getGemTracker().getGemDataDto()
+		);
+
+		// Send the updated state to the Zone Tracker component
+		ipcWebContentsSend(
+			"zoneUpdatesFromLog",
+			mainWindow.webContents,
+			objectFactory.getZoneTracker().getZoneDataDto()
 		);
 
 		// Return the updated state to Gem Tracker Settings component
@@ -293,11 +341,21 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
 			mainWindow.webContents,
 			objectFactory.getGemTracker().getGemDataDto()
+		);
+
+		// Send the updated state to the Zone Tracker component
+		ipcWebContentsSend(
+			"zoneUpdatesFromLog",
+			mainWindow.webContents,
+			objectFactory.getZoneTracker().getZoneDataDto()
 		);
 
 		// Return the updated state to Gem Tracker Settings component
@@ -669,6 +727,14 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 	ipcMainHandle("saveGemOverlayPositionSettings", async (_, gemSettings) => {
 		objectFactory.getSettingsService().saveGemOverlayPositionSettings(gemSettings);
 	});
+
+	ipcMainHandle("getGuideOverlayPositionSettings", async () => {
+		return objectFactory.getSettingsService().getGuideOverlayPositionSettings();
+	});
+
+	ipcMainHandle("saveGuideOverlayPositionSettings", async (_, guideSettings) => {
+		objectFactory.getSettingsService().saveGuideOverlayPositionSettings(guideSettings);
+	});
 }
 
 function registerGlobalHotkeys(mainWindow: BrowserWindow) {
@@ -682,8 +748,14 @@ function registerGlobalHotkeys(mainWindow: BrowserWindow) {
 			value: objectFactory.getStateTracker().settingsOpen,
 		});
 
-		// Enable clicks on overlay
-		mainWindow.setIgnoreMouseEvents(!objectFactory.getStateTracker().settingsOpen);
+		// let the overlay lib know who gets focus, otherwise it stays on top of other apps
+		if (mainWindow.isVisible()) {
+			if (objectFactory.getStateTracker().settingsOpen) OverlayController.activateOverlay();
+			else OverlayController.focusTarget();
+		} else {
+			// game not attached, focusing would show the overlay on its own
+			mainWindow.setIgnoreMouseEvents(!objectFactory.getStateTracker().settingsOpen);
+		}
 	});
 	//Show/hide zone notes - default shown
 	globalShortcut.register("Ctrl+Alt+z", () => {
@@ -724,6 +796,34 @@ function registerGlobalHotkeys(mainWindow: BrowserWindow) {
 			hotkey: "ToggleGemTracker",
 			value: objectFactory.getStateTracker().gemTrackerOpen,
 		});
+	});
+	//Show/hide leveling guide - default shown, PoE2 only
+	globalShortcut.register("Ctrl+Alt+j", () => {
+		if (!objectFactory.getGuideTracker().isAvailable()) return;
+		objectFactory.getStateTracker().guideOpen = !objectFactory.getStateTracker().guideOpen;
+
+		ipcWebContentsSend("Hotkeys", mainWindow.webContents, {
+			hotkey: "ToggleGuide",
+			value: objectFactory.getStateTracker().guideOpen,
+		});
+	});
+	//Leveling guide next/previous page
+	const stepGuide = (delta: 1 | -1) => {
+		objectFactory.getGuideTracker().step(delta);
+		ipcWebContentsSend("guideUpdates", mainWindow.webContents, objectFactory.getGuideTracker().getGuideView());
+	};
+	globalShortcut.register("Ctrl+Alt+n", () => stepGuide(1));
+	globalShortcut.register("Ctrl+Alt+b", () => stepGuide(-1));
+	//Show/hide all trackers - hides all if all are shown, otherwise shows all
+	globalShortcut.register("Ctrl+Alt+a", () => {
+		const state = objectFactory.getStateTracker();
+		// without a guide (PoE1) its hidden flag must not count
+		const guideOpen = state.guideOpen || !objectFactory.getGuideTracker().isAvailable();
+		const open = !(state.zoneNotesOpen && state.layoutImagesOpen && state.levelTrackerOpen && state.gemTrackerOpen && guideOpen);
+		state.zoneNotesOpen = state.layoutImagesOpen = state.levelTrackerOpen = state.gemTrackerOpen = state.guideOpen = open;
+
+		for (const hotkey of ["ToggleZoneNotes", "ToggleLayoutImages", "ToggleLevelTracker", "ToggleGemTracker", "ToggleGuide"] as const)
+			ipcWebContentsSend("Hotkeys", mainWindow.webContents, { hotkey, value: open });
 	});
 }
 
