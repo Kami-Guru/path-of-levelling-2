@@ -1023,7 +1023,6 @@ react-draggable {
 	outline-offset: 2px;
 }
 
-/* Above the tracker overlays, which can be moved under it */
 .SettingsWindow {
 	z-index: 20;
 }
@@ -1067,7 +1066,6 @@ react-draggable {
 	align-self: center;
 }
 
-/* Keeps text readable over a bright game scene */
 .ZoneNotes,
 .LevelTracker,
 .GemTracker {
