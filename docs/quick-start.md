@@ -12,10 +12,12 @@ Start Path of Exile 2 and Path of Levelling 2 to display the overlay; at your fi
 If you are on Linux, make sure to do the [Additional Linux Setup Steps](/index#additional-linux-setup-steps)
 :::
 
-Hit `Ctrl+Alt+S` to make the overlay interactible, then hover over a window to reveal and click the 'Drag/Resize' button in the top right, and drag/resize windows to wherever you want. Here you can also click the Act dropdown then Zone dropdown to select a zone, but it will automatically update as you change zones. I have my overlay set up like this, don't worry, the font size is configurable!
+Hit `Ctrl+Alt+S` to make the overlay interactible, then hover over a window to reveal and click the 'Move/Resize' button in the top right, and drag/resize windows to wherever you want. Here you can also click the Act dropdown then Zone dropdown to select a zone, but it will automatically update as you change zones. I have my overlay set up like this, don't worry, the font size is configurable!
 ![Configured Overlay Example](/images/quick-start/configured-overlay-in-game-example.png)
 
 The settings menu also display hotkeys that show or hide individual windows, so you can display only the information you need. 
+
+If you play in a party, put your character name in the General settings. Then only your own level ups change the level and the gem setups, not those of your party or lines in chat.
 
 The settings menu also has a text box for the path to the game's Client.txt - this file is read by the overlay to keep track of which zone you're in, as well as player and monster level for the gem setups and EXP overlay. If there is an error saying the path is incorrect, you can find the correct path by going to your steam game installation folder, then from there the path on Windows should be:
 
