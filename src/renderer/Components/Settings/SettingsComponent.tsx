@@ -108,7 +108,7 @@ export function SettingsComponent({
 
 	return (
 		<Rnd
-			className={shown ? undefined : 'SettingsClosed'}
+			className={shown ? 'SettingsWindow' : 'SettingsWindow SettingsClosed'}
 			size={{ width: rndState.width, height: rndState.height }}
 			position={{ x: rndState.x, y: rndState.y }}
 			onDragStop={(e, d) => handleDrag(e, d)}

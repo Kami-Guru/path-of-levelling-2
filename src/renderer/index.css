@@ -30,7 +30,13 @@ input {
 	font-weight: inherit;
 }
 
+/* White text stays above 4.5:1 on the backgrounds, the text colour on the dark panels */
 #root {
+	--danger-text: #ff8a80;
+	--danger-bg: #b3261e;
+	--danger-bg-hover: #8c1d17;
+	--ok-bg: #2e6b3c;
+	--accent: #7fc8ff;
 	height: 100%;
 	text-align: center;
 }
@@ -76,6 +82,7 @@ react-draggable {
 }
 
 .SettingsOverlay {
+	--settings-banner-height: max(40px, 2.4em);
 	position: absolute;
 	width: 100%;
 	height: 100%;
@@ -97,7 +104,7 @@ react-draggable {
 	top: 0;
 	left: 0;
 	width: 100%;
-	height: 40px;
+	height: var(--settings-banner-height);
 	background: #23293a;
 	color: #fff;
 	/* font-size: 20px; */
@@ -113,10 +120,11 @@ react-draggable {
 
 /* Settings Sidebar */
 .SettingsSidebar {
+	overflow-y: auto;
 	position: absolute;
-	top: 40px;
+	top: var(--settings-banner-height);
 	width: 130px;
-	height: calc(100% - 40px);
+	height: calc(100% - var(--settings-banner-height));
 	background: transparent;
 
 	padding-top: 5px;
@@ -138,7 +146,7 @@ react-draggable {
 }
 
 .SidebarTab h3 {
-	line-height: 70%;
+	line-height: 1.1;
 }
 
 .SidebarTab.Active {
@@ -160,7 +168,7 @@ react-draggable {
 	position: absolute;
 	top: 0;
 	right: 16px;
-	height: 40px;
+	height: var(--settings-banner-height);
 	background: none;
 	box-shadow: none;
 	display: flex;
@@ -179,7 +187,7 @@ react-draggable {
 	cursor: pointer;
 	font-size: inherit;
 	/*14px*/
-	height: 28px;
+	min-height: 28px;
 	align-self: center;
 }
 
@@ -187,10 +195,10 @@ react-draggable {
 .SettingsPageContent {
 	position: absolute;
 	background: #23293a;
-	top: 40px;
+	top: var(--settings-banner-height);
 	left: 120px;
 	width: calc(100% - 120px);
-	height: calc(100% - 40px);
+	height: calc(100% - var(--settings-banner-height));
 	overflow-y: auto;
 	overflow-x: hidden;
 }
@@ -237,7 +245,7 @@ react-draggable {
 }
 
 .ClientWatcherNotActiveWarning {
-	color: red;
+	color: var(--danger-text);
 }
 
 /* Gem Settings Page Content */
@@ -271,7 +279,6 @@ react-draggable {
 	padding: 6px 12px;
 	font-size: inherit;
 	/*font-size: 16px;*/
-	outline: none;
 	transition: border-color 0.2s;
 	margin-left: 0px;
 	margin-bottom: 0px;
@@ -295,7 +302,7 @@ react-draggable {
 }
 
 .GemSettingsDeleteBuildButton {
-	background: #d9534f;
+	background: var(--danger-bg);
 	color: #fff;
 	border: none;
 	border-radius: 4px;
@@ -313,7 +320,7 @@ react-draggable {
 }
 
 .GemSettingsDeleteBuildButton:hover {
-	background: #b52a1a;
+	background: var(--danger-bg-hover);
 }
 
 .GemSettingsBlocksContainer {
@@ -365,7 +372,7 @@ react-draggable {
 	border: none;
 	border-radius: 50%;
 	width: 28px;
-	height: 28px;
+	min-height: 28px;
 	/* font-size: 18px; */
 	font-weight: bold;
 	cursor: pointer;
@@ -380,7 +387,7 @@ react-draggable {
 }
 
 .GemSettingsRemoveBlockButton:hover {
-	background: #d9534f;
+	background: var(--danger-bg);
 	color: #fff;
 }
 
@@ -418,7 +425,6 @@ react-draggable {
 	border-radius: 4px;
 	padding: 6px 12px;
 	/* font-size: 16px; */
-	outline: none;
 	transition: border-color 0.2s;
 	margin-left: 0px;
 	margin-bottom: 0px;
@@ -438,7 +444,7 @@ react-draggable {
 	left: 0;
 	bottom: 0;
 	width: 100%;
-	height: 48px;
+	min-height: 48px;
 	background: #23293a;
 	border-top: 2px solid #222;
 	display: flex;
@@ -492,7 +498,6 @@ react-draggable {
 	padding: 6px 12px;
 	font-size: inherit;
 	/*font-size: 16px;*/
-	outline: none;
 	transition: border-color 0.2s;
 	margin-left: 0px;
 	margin-bottom: 0px;
@@ -516,7 +521,7 @@ react-draggable {
 }
 
 .ActNotesSettingsDeleteBuildButton {
-	background: #d9534f;
+	background: var(--danger-bg);
 	color: #fff;
 	border: none;
 	border-radius: 4px;
@@ -566,7 +571,7 @@ react-draggable {
 }
 
 .ActNotesSettingsDeleteBuildButton:hover {
-	background: #b52a1a;
+	background: var(--danger-bg-hover);
 }
 
 .ActNotesSettingsBlocksContainer {
@@ -599,7 +604,7 @@ react-draggable {
 	right: 72px;
 	color: #fff;
 	border: none;
-	height: 28px;
+	min-height: 28px;
 	font-weight: bold;
 	cursor: pointer;
 	transition: background 0.2s, opacity 0.2s;
@@ -619,7 +624,7 @@ react-draggable {
 }
 
 .ActNotesSettingsLockButton--unlocked:hover:not(:disabled) {
-	background: #4f9a5f;
+	background: var(--ok-bg);
 }
 
 .ActNotesSettingsLockButton--locked {
@@ -644,7 +649,7 @@ react-draggable {
 	color: #fff;
 	border: none;
 	width: 56px;
-	height: 28px;
+	min-height: 28px;
 	/* font-size: 18px; */
 	font-weight: bold;
 	cursor: pointer;
@@ -659,7 +664,7 @@ react-draggable {
 }
 
 .ActNotesSettingsResetActButton:hover {
-	background: #d9534f;
+	background: var(--danger-bg);
 	color: #fff;
 }
 
@@ -687,7 +692,6 @@ react-draggable {
 	border-radius: 4px;
 	padding: 6px 12px;
 	/* font-size: 16px; */
-	outline: none;
 	transition: border-color 0.2s;
 	margin-left: 0px;
 	margin-bottom: 0px;
@@ -707,7 +711,7 @@ react-draggable {
 	left: 0;
 	bottom: 0;
 	width: 100%;
-	height: 48px;
+	min-height: 48px;
 	background: #23293a;
 	border-top: 2px solid #222;
 	display: flex;
@@ -761,7 +765,6 @@ react-draggable {
 	padding: 6px 12px;
 	font-size: inherit;
 	/*font-size: 16px;*/
-	outline: none;
 	transition: border-color 0.2s;
 	margin-left: 0px;
 	margin-bottom: 0px;
@@ -785,7 +788,7 @@ react-draggable {
 }
 
 .ZoneNotesSettingsDeleteBuildButton {
-	background: #d9534f;
+	background: var(--danger-bg);
 	color: #fff;
 	border: none;
 	border-radius: 4px;
@@ -803,7 +806,7 @@ react-draggable {
 }
 
 .ZoneNotesSettingsDeleteBuildButton:hover {
-	background: #b52a1a;
+	background: var(--danger-bg-hover);
 }
 
 .ZoneNotesSettingsCopyRow {
@@ -868,7 +871,7 @@ react-draggable {
 	right: 72px;
 	color: #fff;
 	border: none;
-	height: 28px;
+	min-height: 28px;
 	font-weight: bold;
 	cursor: pointer;
 	transition: background 0.2s, opacity 0.2s;
@@ -888,7 +891,7 @@ react-draggable {
 }
 
 .ZoneNotesSettingsLockButton--unlocked:hover:not(:disabled) {
-	background: #4f9a5f;
+	background: var(--ok-bg);
 }
 
 .ZoneNotesSettingsLockButton--locked {
@@ -913,7 +916,7 @@ react-draggable {
 	color: #fff;
 	border: none;
 	width: 56px;
-	height: 28px;
+	min-height: 28px;
 	/* font-size: 18px; */
 	font-weight: bold;
 	cursor: pointer;
@@ -928,7 +931,7 @@ react-draggable {
 }
 
 .ZoneNotesSettingsResetZoneButton:hover {
-	background: #d9534f;
+	background: var(--danger-bg);
 	color: #fff;
 }
 
@@ -956,7 +959,6 @@ react-draggable {
 	border-radius: 4px;
 	padding: 6px 12px;
 	/* font-size: 16px; */
-	outline: none;
 	transition: border-color 0.2s;
 	margin-left: 0px;
 	margin-bottom: 0px;
@@ -976,7 +978,7 @@ react-draggable {
 	left: 0;
 	bottom: 0;
 	width: 100%;
-	height: 48px;
+	min-height: 48px;
 	background: #23293a;
 	border-top: 2px solid #222;
 	display: flex;
@@ -1013,7 +1015,17 @@ react-draggable {
 	color: #b3e3ff;
 	text-decoration-thickness: 2px;
 	text-decoration: underline;
-	outline: none;
+}
+
+/* Keyboard focus stays visible everywhere, also where a control drops its own outline */
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+/* Above the tracker overlays, which can be moved under it */
+.SettingsWindow {
+	z-index: 20;
 }
 
 /* Tracker Overlays ------------------- */
@@ -1051,8 +1063,15 @@ react-draggable {
 	cursor: pointer;
 	font-size: inherit;
 	/* font-size: 14px; */
-	height: 28px;
+	min-height: 28px;
 	align-self: center;
+}
+
+/* Keeps text readable over a bright game scene */
+.ZoneNotes,
+.LevelTracker,
+.GemTracker {
+	text-shadow: 0 1px 2px rgb(0 0 0 / 0.7);
 }
 
 /* Zone Notes Overlay */
