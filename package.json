@@ -25,7 +25,8 @@
 		"postinstall": "patch-package",
 		"docs:dev": "VITE_APP_VERSION=$(npm pkg get version | sed 's/\"//g') vitepress dev docs",
 		"docs:build": "VITE_APP_VERSION=$(npm pkg get version | sed 's/\"//g') vitepress build docs",
-		"docs:preview": "VITE_APP_VERSION=$(npm pkg get version | sed 's/\"//g') vitepress preview docs"
+		"docs:preview": "VITE_APP_VERSION=$(npm pkg get version | sed 's/\"//g') vitepress preview docs",
+		"update:route": "node scripts/updateCampaignRoute.mjs"
 	},
 	"dependencies": {
 		"electron-log": "^5.3.3",
