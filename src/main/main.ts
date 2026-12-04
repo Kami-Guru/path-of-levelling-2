@@ -147,6 +147,10 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		return height / 1080; // return a scaling factor to scale up text with resolution
 	});
 
+	ipcMainHandle("getAppVersion", async () => {
+		return app.getVersion();
+	});
+
 	ipcMainHandle("getFontSize", async (_) => {
 		return objectFactory.getSettingsService().getFontSize();
 	});

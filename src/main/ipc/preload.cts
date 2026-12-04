@@ -39,6 +39,7 @@ electron.contextBridge.exposeInMainWorld("electron", {
 			callback(args);
 		});
 	},
+	getAppVersion: async () => ipcRendererInvokeGet("getAppVersion"),
 	getFontSize: async () => ipcRendererInvokeGet("getFontSize"),
 	saveFontSize: async (fontSize: number) => ipcRendererInvokePost("saveFontSize", fontSize),
 
