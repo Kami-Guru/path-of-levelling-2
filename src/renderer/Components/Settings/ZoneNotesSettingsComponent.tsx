@@ -42,6 +42,7 @@ export function ZoneNotesSettingsComponent({ onUnsavedChangesChange }: { onUnsav
 
     const [editableZoneNotes, setEditableZoneNotes] = useState<ZoneNote[]>([]);
     const [savedZoneNotes, setSavedZoneNotes] = useState<ZoneNote[]>([]);
+    const typing = useRef(false);
     const confirm = useConfirm();
     const confirmDiscard = useConfirmDiscardUnsavedChanges();
     const hasUnsavedChanges = useUnsavedChanges(savedZoneNotes, editableZoneNotes, onUnsavedChangesChange);
@@ -179,6 +180,7 @@ export function ZoneNotesSettingsComponent({ onUnsavedChangesChange }: { onUnsav
                 notes: value
             }));
 
+        typing.current = true;
         setEditableZoneNotes(newNotes);
         setTimeout(() => autoResize(zoneCode), 0); // Wait for DOM update
     };
@@ -210,6 +212,10 @@ export function ZoneNotesSettingsComponent({ onUnsavedChangesChange }: { onUnsav
     };
 
     useEffect(() => {
+        if (typing.current) {
+            typing.current = false;
+            return;
+        }
         editableZoneNotes.forEach((zoneNote) => autoResize(zoneNote.zoneCode));
     }, [editableZoneNotes]);
 

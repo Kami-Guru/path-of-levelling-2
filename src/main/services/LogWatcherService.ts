@@ -108,13 +108,15 @@ export class LogWatcherService {
 				);
 			}
 
-			// We always update the zone layout images, even if the zone wasn't found, the images 
-			// should still be cleared in saveZoneFromCode, so here we're just updating the UI
-			ipcWebContentsSend(
-				"zoneLayoutImageUpdates",
-				mainWindow.webContents,
-				objectFactory.getZoneTracker().zoneImageFilePaths
-			);
+			// We update the zone layout images on every zone change, even if the zone wasn't found, the
+			// images should still be cleared in saveZoneFromCode, so here we're just updating the UI
+			if (data.zoneCode != "") {
+				ipcWebContentsSend(
+					"zoneLayoutImageUpdates",
+					mainWindow.webContents,
+					objectFactory.getZoneTracker().zoneImageFilePaths
+				);
+			}
 
 			if (shouldUpdateLevelTracker) {
 				ipcWebContentsSend(
@@ -162,9 +164,7 @@ export class LogWatcherService {
 		}
 
 		// Figure out size of the buffer
-		var newFileSize: number = fs.statSync(
-			objectFactory.getSettingsService().getClientTxtPath()
-		).size;
+		var newFileSize: number = current.size;
 		var sizeDiff: number = newFileSize - this.previousFileSize;
 
 		//If we get a negative difference, the file was reset, so we read the whole
@@ -177,10 +177,7 @@ export class LogWatcherService {
 		var buffer = Buffer.alloc(sizeDiff);
 
 		//read the file and save our place
-		var fileDescriptor = fs.openSync(
-			objectFactory.getSettingsService().getClientTxtPath(),
-			"r"
-		);
+		var fileDescriptor = fs.openSync(this.watchedFilePath, "r");
 		fs.readSync(fileDescriptor, buffer, 0, sizeDiff, this.previousFileSize);
 		fs.closeSync(fileDescriptor);
 
