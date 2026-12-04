@@ -128,7 +128,6 @@ electron.contextBridge.exposeInMainWorld("electron", {
 		ipcRendererInvokePost("postGemLevelSelected", gemLevelSelected),
 
 	// Methods for the leveling guide
-	// the guide panel unmounts when hidden, so its listener has to go with it
 	subscribeToGuideUpdates: (callback) => {
 		const listener = (_: unknown, guide: GuideDataDto) => callback(guide);
 		electron.ipcRenderer.on("guideUpdates", listener);

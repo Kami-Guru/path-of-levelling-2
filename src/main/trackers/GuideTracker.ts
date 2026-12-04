@@ -17,7 +17,6 @@ import { LevelingGuide } from "../zodSchemas/schemas.js";
 
 export type GuideDto = GuideView;
 
-/** Holds the guide progress and persists it; the guide logic lives in levelingGuide.ts */
 export class GuideTracker {
 	private guide: LevelingGuide | null;
 	private pageIndex = 0;
@@ -53,7 +52,6 @@ export class GuideTracker {
 		return guideView(this.guide, this.pageIndex, this.prefs);
 	}
 
-	/** Returns true if the guide page changed */
 	onZoneEntered(zoneCode: string): boolean {
 		if (!this.guide) return false;
 		return this.setPage(advanceOnZoneEntered(this.guide, this.pageIndex, zoneCode, this.prefs.leagueStart));

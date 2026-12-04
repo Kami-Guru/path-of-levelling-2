@@ -9,7 +9,6 @@ export interface GuidePrefs {
 	showOptional: boolean;
 }
 
-/** Validates guide data at the edge; broken data disables the guide instead of crashing */
 export function parseLevelingGuide(json: unknown): LevelingGuide | null {
 	const result = LevelingGuideZodSchema.safeParse(json);
 	return result.success ? result.data : null;
@@ -40,7 +39,6 @@ export function pageTarget(page: GuidePage, leagueStart: boolean): string | null
 	return target;
 }
 
-/** Next/previous page that applies to the run type, clamped to the guide */
 export function stepPage(guide: LevelingGuide, pageIndex: number, delta: 1 | -1, leagueStart: boolean): number {
 	// delta arrives via IPC; anything else would loop forever or skip pages
 	if (delta !== 1 && delta !== -1) return pageIndex;
@@ -50,7 +48,6 @@ export function stepPage(guide: LevelingGuide, pageIndex: number, delta: 1 | -1,
 	return pageIndex;
 }
 
-/** Entering the current page's target zone advances one page, any other zone changes nothing */
 export function advanceOnZoneEntered(
 	guide: LevelingGuide,
 	pageIndex: number,
@@ -81,7 +78,6 @@ export function restorePageIndex(guide: LevelingGuide, saved: unknown, leagueSta
 	return candidates[0]?.index ?? clamped;
 }
 
-/** What the guide overlay shows; steps are already filtered so the renderer stays simple */
 export interface GuideView extends GuidePrefs {
 	enabled: boolean;
 	pageIndex: number;
