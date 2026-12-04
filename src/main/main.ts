@@ -17,6 +17,7 @@ import { getDesktopIconPath, getPreloadPath, getUIPath, isDev } from "./pathReso
 import { objectFactory } from "./objectFactory.js";
 import { getProfile } from "./profiles/profiles.js";
 import { ipcMainHandle, ipcWebContentsSend } from "./ipc/ipcWrappers.js";
+import { GuidePrefsZodSchema } from "./zodSchemas/schemas.js";
 
 // Only allow one instance of the app
 if (!app.requestSingleInstanceLock()) {
@@ -236,6 +237,25 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 	// Handle events from the level tracker
 	ipcMainHandle("getLevelState", async (_, args) => {
 		return objectFactory.getLevelTracker().getLevelDataDto();
+	});
+
+	// Handle events from the leveling guide
+	ipcMainHandle("getGuideState", async () => objectFactory.getGuideTracker().getGuideView());
+
+	ipcMainHandle("postGuideStep", async (_, delta) => {
+		objectFactory.getGuideTracker().step(delta);
+		return objectFactory.getGuideTracker().getGuideView();
+	});
+
+	ipcMainHandle("postGuideReset", async () => {
+		objectFactory.getGuideTracker().reset();
+		return objectFactory.getGuideTracker().getGuideView();
+	});
+
+	ipcMainHandle("saveGuidePrefs", async (_, prefs) => {
+		const validPrefs = GuidePrefsZodSchema.safeParse(prefs);
+		if (validPrefs.success) objectFactory.getGuideTracker().savePrefs(validPrefs.data);
+		return objectFactory.getGuideTracker().getGuideView();
 	});
 
 	// Handle events from the gem tracker
@@ -707,6 +727,14 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 	ipcMainHandle("saveGemOverlayPositionSettings", async (_, gemSettings) => {
 		objectFactory.getSettingsService().saveGemOverlayPositionSettings(gemSettings);
 	});
+
+	ipcMainHandle("getGuideOverlayPositionSettings", async () => {
+		return objectFactory.getSettingsService().getGuideOverlayPositionSettings();
+	});
+
+	ipcMainHandle("saveGuideOverlayPositionSettings", async (_, guideSettings) => {
+		objectFactory.getSettingsService().saveGuideOverlayPositionSettings(guideSettings);
+	});
 }
 
 function registerGlobalHotkeys(mainWindow: BrowserWindow) {
@@ -769,13 +797,32 @@ function registerGlobalHotkeys(mainWindow: BrowserWindow) {
 			value: objectFactory.getStateTracker().gemTrackerOpen,
 		});
 	});
+	//Show/hide leveling guide - default shown, PoE2 only
+	globalShortcut.register("Ctrl+Alt+j", () => {
+		if (!objectFactory.getGuideTracker().isAvailable()) return;
+		objectFactory.getStateTracker().guideOpen = !objectFactory.getStateTracker().guideOpen;
+
+		ipcWebContentsSend("Hotkeys", mainWindow.webContents, {
+			hotkey: "ToggleGuide",
+			value: objectFactory.getStateTracker().guideOpen,
+		});
+	});
+	//Leveling guide next/previous page
+	const stepGuide = (delta: 1 | -1) => {
+		objectFactory.getGuideTracker().step(delta);
+		ipcWebContentsSend("guideUpdates", mainWindow.webContents, objectFactory.getGuideTracker().getGuideView());
+	};
+	globalShortcut.register("Ctrl+Alt+n", () => stepGuide(1));
+	globalShortcut.register("Ctrl+Alt+b", () => stepGuide(-1));
 	//Show/hide all trackers - hides all if all are shown, otherwise shows all
 	globalShortcut.register("Ctrl+Alt+a", () => {
 		const state = objectFactory.getStateTracker();
-		const open = !(state.zoneNotesOpen && state.layoutImagesOpen && state.levelTrackerOpen && state.gemTrackerOpen);
-		state.zoneNotesOpen = state.layoutImagesOpen = state.levelTrackerOpen = state.gemTrackerOpen = open;
+		// without a guide (PoE1) its hidden flag must not count
+		const guideOpen = state.guideOpen || !objectFactory.getGuideTracker().isAvailable();
+		const open = !(state.zoneNotesOpen && state.layoutImagesOpen && state.levelTrackerOpen && state.gemTrackerOpen && guideOpen);
+		state.zoneNotesOpen = state.layoutImagesOpen = state.levelTrackerOpen = state.gemTrackerOpen = state.guideOpen = open;
 
-		for (const hotkey of ["ToggleZoneNotes", "ToggleLayoutImages", "ToggleLevelTracker", "ToggleGemTracker"] as const)
+		for (const hotkey of ["ToggleZoneNotes", "ToggleLayoutImages", "ToggleLevelTracker", "ToggleGemTracker", "ToggleGuide"] as const)
 			ipcWebContentsSend("Hotkeys", mainWindow.webContents, { hotkey, value: open });
 	});
 }

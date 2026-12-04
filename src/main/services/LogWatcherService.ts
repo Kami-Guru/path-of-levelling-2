@@ -94,6 +94,11 @@ export class LogWatcherService {
 				objectFactory.getGemTracker().setGemSetupFromPlayerLevel(data.playerLevel);
 			}
 
+			// the guide checks every zone, also towns the zone tracker does not know
+			if (data.zoneCode != "" && objectFactory.getGuideTracker().onZoneEntered(data.zoneCode)) {
+				ipcWebContentsSend("guideUpdates", mainWindow.webContents, objectFactory.getGuideTracker().getGuideView());
+			}
+
 			//send data to the renderer
 			if (data.atLoginScreen !== undefined) {
 				objectFactory.getStateTracker().inGameWorld = !data.atLoginScreen;

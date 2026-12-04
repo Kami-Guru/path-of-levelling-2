@@ -33,6 +33,11 @@ export function getZoneNotesPath(profileId: ProfileId): string {
 	return path.join(getProfilePath(profileId), "referenceData", "zoneNotes.json");
 }
 
+/** route.json of poe2-campaign-route, updated by npm run update:route. PoE1 has none. */
+export function getLevelingGuidePath(profileId: ProfileId): string {
+	return path.join(getProfilePath(profileId), "referenceData", "levelingGuide.json");
+}
+
 export function getZoneReferenceDataPath(profileId: ProfileId): string {
 	return path.join(getProfilePath(profileId), "referenceData", "zoneReferenceData.json");
 }

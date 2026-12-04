@@ -77,6 +77,10 @@ electron.contextBridge.exposeInMainWorld("electron", {
 		ipcRendererInvokeGet("getGemOverlayPositionSettings"),
 	saveGemOverlayPositionSettings: async (gemSettings) =>
 		ipcRendererInvokePost("saveGemOverlayPositionSettings", gemSettings),
+	getGuideOverlayPositionSettings: async () =>
+		ipcRendererInvokeGet("getGuideOverlayPositionSettings"),
+	saveGuideOverlayPositionSettings: async (guideSettings) =>
+		ipcRendererInvokePost("saveGuideOverlayPositionSettings", guideSettings),
 
 	// Methods for the zone tracker
 	subscribeToZoneNotesUpdates: (callback) => {
@@ -122,6 +126,18 @@ electron.contextBridge.exposeInMainWorld("electron", {
 	getGemState: async () => ipcRendererInvokeGet("getGemState"),
 	postGemLevelSelected: async (gemLevelSelected) =>
 		ipcRendererInvokePost("postGemLevelSelected", gemLevelSelected),
+
+	// Methods for the leveling guide
+	// the guide panel unmounts when hidden, so its listener has to go with it
+	subscribeToGuideUpdates: (callback) => {
+		const listener = (_: unknown, guide: GuideDataDto) => callback(guide);
+		electron.ipcRenderer.on("guideUpdates", listener);
+		return () => electron.ipcRenderer.removeListener("guideUpdates", listener);
+	},
+	getGuideState: async () => ipcRendererInvokeGet("getGuideState"),
+	postGuideStep: async (delta) => ipcRendererInvokePost("postGuideStep", delta),
+	postGuideReset: async () => ipcRendererInvokeGet("postGuideReset"),
+	saveGuidePrefs: async (prefs) => ipcRendererInvokePost("saveGuidePrefs", prefs),
 
 	// Methods for the gem SETTINGS
 	getGemSettingsState: async () => ipcRendererInvokeGet("getGemSettingsState"),

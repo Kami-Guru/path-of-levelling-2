@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ConfirmProvider } from "./Components/ConfirmDialog";
 import { GemTrackerComponent } from "./Components/GemTrackerComponent";
+import { GuideTrackerComponent } from "./Components/GuideTrackerComponent";
 import { LevelTrackerComponent } from "./Components/LevelTrackerComponent";
 import { SettingsComponent } from "./Components/Settings/SettingsComponent";
 import { ZoneNotesComponent } from "./Components/ZoneTracker/ZoneNotesComponent";
@@ -12,6 +13,7 @@ function App() {
 	const [layoutImagesActive, setLayoutImagesActive] = useState(true);
 	const [levelTrackerActive, setLevelTrackerActive] = useState(true);
 	const [gemTrackerActive, setGemTrackerActive] = useState(true);
+	const [guideActive, setGuideActive] = useState(true);
 
 	const [fontSize, setFontSize] = useState(11);
 	// hidden until main knows, so nothing flashes up at login
@@ -35,6 +37,9 @@ function App() {
 					break;
 				case "ToggleGemTracker":
 					setGemTrackerActive(hotkeyEvent.value);
+					break;
+				case "ToggleGuide":
+					setGuideActive(hotkeyEvent.value);
 					break;
 				default:
 					console.log("Unrecognised hotkey!", hotkeyEvent.hotkey);
@@ -80,6 +85,12 @@ function App() {
 			/>
 			{conditionalRenderLevelTracker()}
 			{conditionalRenderGemTracker()}
+			{/* the restart question needs the overlay to be clickable, which it is while settings are open */}
+			{guideActive && (
+				<ConfirmProvider active={settingsActive}>
+					<GuideTrackerComponent />
+				</ConfirmProvider>
+			)}
 		</div>
 	);
 }

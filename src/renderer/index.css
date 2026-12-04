@@ -1225,6 +1225,112 @@ react-draggable {
 	background-color: rgb(0, 0, 0, 0);
 }
 
+/* Leveling Guide Overlay */
+.GuideTracker {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	color: white;
+	background-color: rgba(50, 50, 50, 0.7);
+	text-align: start;
+	line-height: 1.4;
+}
+
+.GuideOptions {
+	display: flex;
+	gap: 4px;
+}
+
+.GuideHeader {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 6px 4px 10px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.GuideHeader button {
+	background: #353e54;
+	color: #fff;
+	border: none;
+	border-radius: 2px;
+	min-width: 28px;
+	min-height: 28px;
+	cursor: pointer;
+	font-size: inherit;
+}
+
+.GuideAct {
+	font-weight: bold;
+}
+
+.GuideTarget {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: #7fc8ff;
+}
+
+.GuideProgress {
+	color: #b0b4bc;
+}
+
+.GuideSteps {
+	flex: 1;
+	margin: 0;
+	padding: 0.5em 0.8em 0.5em 2.6em;
+	overflow-y: auto;
+}
+
+.GuideStep + .GuideStep {
+	margin-top: 4px;
+}
+
+.GuideStepOptional,
+.GuideHint {
+	color: #b0b4bc;
+}
+
+.GuideHint {
+	padding-left: 12px;
+	font-size: 0.92em;
+}
+
+.GuideZone {
+	color: #7fc8ff;
+}
+
+.GuideBoss {
+	color: #ff8a80;
+	font-weight: 600;
+}
+
+.GuideQuest {
+	color: #ffd27f;
+}
+
+.GuideNpc {
+	font-weight: 600;
+}
+
+.GuideReward {
+	color: #8fdca4;
+	font-weight: 600;
+}
+
+.GuideBadge {
+	display: inline-block;
+	padding: 0 4px;
+	border-radius: 3px;
+	background: #353e54;
+	font-size: 0.85em;
+	line-height: 1.4;
+}
+
 .ConfirmBackdrop {
 	position: fixed;
 	inset: 0;

@@ -94,4 +94,12 @@ export class SettingsService {
 	saveGemOverlayPositionSettings(newSettings: OverlayPosition) {
 		objectFactory.getStoreService().setGameSetting('uiSettings.gemTrackerPosition', newSettings);
 	}
+
+	getGuideOverlayPositionSettings(): OverlayPosition {
+		return objectFactory.getStoreService().getGameSetting('levelingGuide.overlayPosition');
+	}
+
+	saveGuideOverlayPositionSettings(newSettings: OverlayPosition) {
+		objectFactory.getStoreService().setGameSetting('levelingGuide.overlayPosition', newSettings);
+	}
 }

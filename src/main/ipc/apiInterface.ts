@@ -66,6 +66,8 @@ declare global {
 			saveLevelOverlayPositionSettings: (overlayPosition: OverlayPosition) => void;
 			getGemOverlayPositionSettings: () => Promise<OverlayPosition>;
 			saveGemOverlayPositionSettings: (overlayPosition: OverlayPosition) => void;
+			getGuideOverlayPositionSettings: () => Promise<OverlayPosition>;
+			saveGuideOverlayPositionSettings: (overlayPosition: OverlayPosition) => void;
 
 			/// --- TRACKERS --- //
 			// Zone Tracker
@@ -89,6 +91,14 @@ declare global {
 			subscribeToGemUpdates: (callback: (gemDataDto: GemDataDto) => void) => void;
 			getGemState: () => Promise<GemDataDto>;
 			postGemLevelSelected: (gemLevelSelected: number) => Promise<GemDataDto>;
+
+			// Leveling Guide
+			/** Returns a function that removes the listener again */
+			subscribeToGuideUpdates: (callback: (guide: GuideDataDto) => void) => () => void;
+			getGuideState: () => Promise<GuideDataDto>;
+			postGuideStep: (delta: 1 | -1) => Promise<GuideDataDto>;
+			postGuideReset: () => Promise<GuideDataDto>;
+			saveGuidePrefs: (prefs: GuidePrefsRequest) => Promise<GuideDataDto>;
 		};
 	}
 }

@@ -15,6 +15,8 @@ type channelReturnTypeMapping = {
 	saveLevelOverlayPositionSettings: void;
 	getGemOverlayPositionSettings: OverlayPosition;
 	saveGemOverlayPositionSettings: void;
+	getGuideOverlayPositionSettings: OverlayPosition;
+	saveGuideOverlayPositionSettings: void;
 
 	getAppVersion: string;
 	getFontScalingFactor: number;
@@ -76,6 +78,13 @@ type channelReturnTypeMapping = {
 	subscribeToGemUpdates: GemDataDto;
 	getGemState: GemDataDto;
 	postGemLevelSelected: GemDataDto;
+
+	// Leveling Guide
+	guideUpdates: GuideDataDto;
+	getGuideState: GuideDataDto;
+	postGuideStep: GuideDataDto;
+	postGuideReset: GuideDataDto;
+	saveGuidePrefs: GuideDataDto;
 };
 
 /** Mapping from channel name to request type sent from Renderer->Main */
@@ -87,6 +96,7 @@ type channelRequestTypeMapping = {
 	saveLayoutImagesOverlayPositionSettings: OverlayPosition;
 	saveLevelOverlayPositionSettings: OverlayPosition;
 	saveGemOverlayPositionSettings: OverlayPosition;
+	saveGuideOverlayPositionSettings: OverlayPosition;
 
 	saveFontSize: number;
 
@@ -119,6 +129,10 @@ type channelRequestTypeMapping = {
 
 	// Gem Tracker
 	postGemLevelSelected: number;
+
+	// Leveling Guide
+	postGuideStep: 1 | -1;
+	saveGuidePrefs: GuidePrefsRequest;
 };
 
 // --- Settings --- //
@@ -128,7 +142,8 @@ type HotkeyEvent = {
 	| "ToggleZoneNotes"
 	| "ToggleLayoutImages"
 	| "ToggleLevelTracker"
-	| "ToggleGemTracker";
+	| "ToggleGemTracker"
+	| "ToggleGuide";
 	value: boolean;
 };
 
@@ -203,3 +218,6 @@ type GemDataDto = {
 	gemSetupLevel: number;
 	gemLinks: string[];
 };
+
+type GuideDataDto = import("../levelingGuide.js").GuideView;
+type GuidePrefsRequest = import("../levelingGuide.js").GuidePrefs;
