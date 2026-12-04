@@ -1,4 +1,5 @@
 import Store from "electron-store";
+import { openStore } from "./openStore.js";
 import { Build, BuildStore, DeepValue, GameSettings, GlobalSettings, NestedKeys, ProfileId } from "../zodSchemas/schemas.js";
 import log from "electron-log";
 
@@ -14,7 +15,7 @@ export class StoreService {
     private buildsStore: Store<BuildStore>;
 
     constructor() {
-        this.globalSettingsStore = new Store<GlobalSettings>({
+        this.globalSettingsStore = openStore<GlobalSettings>({
             name: "globalSettings"
         });
 
@@ -41,13 +42,13 @@ export class StoreService {
     }
 
     private getGameSettingsStoreForProfileId(profileId: ProfileId): Store<GameSettings> {
-        return new Store<GameSettings>({
+        return openStore<GameSettings>({
             name: `${profileId}-gameSettings`
         });
     }
 
     private getBuildsStoreForProfileId(profileId: ProfileId): Store<BuildStore> {
-        return new Store<BuildStore>({
+        return openStore<BuildStore>({
             name: `${profileId}-builds`
         });
     }
@@ -103,7 +104,8 @@ export class StoreService {
         if (!this.buildsStore) throw new Error("Profile not initialized");
 
         const allBuilds = this.buildsStore.get("builds") as BuildStore["builds"];
-        return allBuilds[buildName];
+        // hasOwn, else a build named "constructor" or "toString" finds the Object internals
+        return Object.hasOwn(allBuilds, buildName) ? allBuilds[buildName] : undefined;
     }
 
     setBuild(buildName: string, build: Build): void {
@@ -146,7 +148,7 @@ export class StoreService {
     getBuildForProfileId(profileId: ProfileId, buildName: string): Build | undefined {
         const buildsStore = this.getBuildsStoreForProfileId(profileId);
         const allBuilds = buildsStore.get("builds") as BuildStore["builds"];
-        return allBuilds === undefined ? undefined : allBuilds[buildName];
+        return allBuilds !== undefined && Object.hasOwn(allBuilds, buildName) ? allBuilds[buildName] : undefined;
     }
 
     /** WARNING - you probably don't want this method! It has very limited use cases! */

@@ -1,6 +1,6 @@
 import { BrowserWindow } from 'electron';
 import { LogWatcherService } from './LogWatcherService.js';
-import { OverlayPosition, UiSettings } from '../zodSchemas/schemas.js';
+import { FontSizeZodSchema, OverlayPosition, UiSettings } from '../zodSchemas/schemas.js';
 import { objectFactory } from '../objectFactory.js';
 
 export class SettingsService {
@@ -14,7 +14,16 @@ export class SettingsService {
 	}
 
 	saveFontSize(fontSize: number) {
+		if (!FontSizeZodSchema.safeParse(fontSize).success) return;
 		objectFactory.getStoreService().setGlobalSetting('fontSize', fontSize);
+	}
+
+	getCharacterName(): string {
+		return objectFactory.getStoreService().getGameSetting('characterName');
+	}
+
+	saveCharacterName(characterName: string) {
+		objectFactory.getStoreService().setGameSetting('characterName', characterName.trim());
 	}
 
 	getClientTxtPath(): string {
@@ -26,14 +35,13 @@ export class SettingsService {
 		mainWindow: BrowserWindow,
 		logWatcher: LogWatcherService
 	): boolean {
+		// same path: keep the watcher, a restart would skip the new lines
+		const unchanged = newPath === this.getClientTxtPath() && objectFactory.getStateTracker().logWatcherActive;
+		if (unchanged) return true;
+
 		objectFactory.getStoreService().setGameSetting('clientTxtPath', newPath);
 
-		// Attempt to subscribe to the log watcher again.
-		//TODO there is a case here when someone has a valid path, changes it, then their
-		//TODO app still works until they log in next time. IDK what to do about that
-		if (!objectFactory.getStateTracker().logWatcherActive) {
-			logWatcher.watchClientTxt(mainWindow);
-		}
+		logWatcher.watchClientTxt(mainWindow);
 
 		//Return the result
 		return objectFactory.getStateTracker().logWatcherActive;

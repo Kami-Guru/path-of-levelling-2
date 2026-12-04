@@ -13,11 +13,9 @@ export function GeneralSettingsComponent({
     const [isClientPathSaveClicked, setIsClientPathSaveClicked] = useState(false);
     const [isClientWatcherActive, setIsClientWatcherActive] = useState(Boolean);
 
-    // This basically just records keystrokes in the input component so that the text
-    // is actually stored.
     const handleClientPathChange = (event: any) => {
         setClientPath(event.target.value);
-        setIsClientPathSaveClicked(true);
+        setIsClientPathSaveClicked(false);
     };
 
     // Setting up the Font Size inputs
@@ -30,8 +28,10 @@ export function GeneralSettingsComponent({
     const handleSaveFontSize = () => {
         const parsed = parseInt(fontSizeInput, 10);
         if (!isNaN(parsed)) {
-            window.electron.saveFontSize(parsed);
-            setFontSizeFunction(parsed);
+            window.electron.saveFontSize(parsed).then((savedFontSize) => {
+                setFontSizeFunction(savedFontSize);
+                setFontSizeInput(String(savedFontSize));
+            });
         }
     };
 
@@ -57,6 +57,11 @@ export function GeneralSettingsComponent({
             .then((isClientWatcherActive: boolean) => {
                 setIsClientWatcherActive(isClientWatcherActive);
             });
+    }, []);
+
+    const [characterName, setCharacterName] = useState('');
+    useEffect(() => {
+        window.electron.getCharacterName().then(setCharacterName);
     }, []);
 
     const getClientPathSaveButtonText = () => {
@@ -95,6 +100,25 @@ export function GeneralSettingsComponent({
                     Save
                 </button>
             </div>
+            <div className="CharacterNameWrapper">
+                <label className="SettingsLabel">
+                    Character name:
+                    <input
+                        className="CharacterNameInput"
+                        value={characterName}
+                        onChange={(e) => setCharacterName(e.target.value)}
+                        placeholder="empty = every level up counts"
+                    />
+                </label>
+                <button
+                    onClick={() =>
+                        window.electron.saveCharacterName(characterName).then(setCharacterName)
+                    }
+                    style={{ marginLeft: 8 }}
+                >
+                    Save
+                </button>
+            </div>
             <div className="HotkeysWrapper">
                 <h3>Hotkeys</h3>
                 <div className="HotkeysRow">
@@ -103,6 +127,7 @@ export function GeneralSettingsComponent({
                     <p>Show/hide layout images: Ctrl+Alt+i</p>
                     <p>Show/hide level tracker: Ctrl+Alt+l</p>
                     <p>Show/hide gem tracker: Ctrl+Alt+g</p>
+                    <p>Show/hide all trackers: Ctrl+Alt+a</p>
                 </div>
             </div>
             <div className="ClientPathUpdaterWrapper">

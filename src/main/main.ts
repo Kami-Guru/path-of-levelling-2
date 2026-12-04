@@ -21,7 +21,8 @@ import { ipcMainHandle, ipcWebContentsSend } from "./ipc/ipcWrappers.js";
 // Only allow one instance of the app
 if (!app.requestSingleInstanceLock()) {
 	log.info("Another instance of the app is already running, quitting this one.");
-	app.quit();
+	// app.quit is async, the 2nd instance still got to whenReady and made a window
+	app.exit(0);
 }
 
 export function getAutoUpdater(): AppUpdater {
@@ -97,17 +98,17 @@ async function createWindow() {
 		},
 	});
 
-	// Prevent opening new windows within the app - open in browser instead
-	// eg. links to documentation
+	// open links in the browser, never in the overlay or in a new window (that one gets the preload api)
+	const openInBrowser = (url: string) => {
+		if (url.startsWith("https://")) shell.openExternal(url);
+	};
 	mainWindow.webContents.on("will-navigate", (event, url) => {
-		// Check if the URL is outside our app
-		const currentHost = new URL(mainWindow.webContents.getURL()).host;
-		const requestedHost = new URL(url).host;
-
-		if (requestedHost && requestedHost !== currentHost) {
-			event.preventDefault(); // Prevent default navigation within the app
-			shell.openExternal(url); // Open in external browser
-		}
+		event.preventDefault();
+		openInBrowser(url);
+	});
+	mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+		openInBrowser(url);
+		return { action: "deny" };
 	});
 
 	if (isDev()) {
@@ -146,6 +147,10 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		return height / 1080; // return a scaling factor to scale up text with resolution
 	});
 
+	ipcMainHandle("getAppVersion", async () => {
+		return app.getVersion();
+	});
+
 	ipcMainHandle("getFontSize", async (_) => {
 		return objectFactory.getSettingsService().getFontSize();
 	});
@@ -165,6 +170,15 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 			.getSettingsService()
 			.saveClientTxtPath(clientTxtPath, mainWindow, logWatcher);
 		return result;
+	});
+
+	ipcMainHandle("getCharacterName", async () => {
+		return objectFactory.getSettingsService().getCharacterName();
+	});
+
+	ipcMainHandle("saveCharacterName", async (_, characterName) => {
+		objectFactory.getSettingsService().saveCharacterName(characterName);
+		return objectFactory.getSettingsService().getCharacterName();
 	});
 
 	ipcMainHandle("getIsClientWatcherActive", async (_) => {
@@ -217,6 +231,8 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		return objectFactory.getZoneTracker().zoneImageFilePaths;
 	});
 
+	ipcMainHandle("getInGameWorld", async () => objectFactory.getStateTracker().inGameWorld);
+
 	// Handle events from the level tracker
 	ipcMainHandle("getLevelState", async (_, args) => {
 		return objectFactory.getLevelTracker().getLevelDataDto();
@@ -243,6 +259,9 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
@@ -250,8 +269,7 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 			objectFactory.getGemTracker().getGemDataDto()
 		);
 
-		// Send the updated state to the Zone Tracker component (zone tracker also cares about
-		// build change)
+		// Send the updated state to the Zone Tracker component
 		ipcWebContentsSend(
 			"zoneUpdatesFromLog",
 			mainWindow.webContents,
@@ -272,11 +290,21 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
 			mainWindow.webContents,
 			objectFactory.getGemTracker().getGemDataDto()
+		);
+
+		// Send the updated state to the Zone Tracker component
+		ipcWebContentsSend(
+			"zoneUpdatesFromLog",
+			mainWindow.webContents,
+			objectFactory.getZoneTracker().getZoneDataDto()
 		);
 
 		// Return the updated state to Gem Tracker Settings component
@@ -293,11 +321,21 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		objectFactory.getGemTracker()
 			.setGemSetupFromPlayerLevel(objectFactory.getLevelTracker().playerLevel);
 
+		objectFactory.getZoneTracker().loadActNotes();
+		objectFactory.getZoneTracker().loadZoneNotes();
+
 		// Send the updated state to the Gem Tracker component
 		ipcWebContentsSend(
 			"subscribeToGemUpdates",
 			mainWindow.webContents,
 			objectFactory.getGemTracker().getGemDataDto()
+		);
+
+		// Send the updated state to the Zone Tracker component
+		ipcWebContentsSend(
+			"zoneUpdatesFromLog",
+			mainWindow.webContents,
+			objectFactory.getZoneTracker().getZoneDataDto()
 		);
 
 		// Return the updated state to Gem Tracker Settings component
@@ -682,8 +720,14 @@ function registerGlobalHotkeys(mainWindow: BrowserWindow) {
 			value: objectFactory.getStateTracker().settingsOpen,
 		});
 
-		// Enable clicks on overlay
-		mainWindow.setIgnoreMouseEvents(!objectFactory.getStateTracker().settingsOpen);
+		// let the overlay lib know who gets focus, otherwise it stays on top of other apps
+		if (mainWindow.isVisible()) {
+			if (objectFactory.getStateTracker().settingsOpen) OverlayController.activateOverlay();
+			else OverlayController.focusTarget();
+		} else {
+			// game not attached, focusing would show the overlay on its own
+			mainWindow.setIgnoreMouseEvents(!objectFactory.getStateTracker().settingsOpen);
+		}
 	});
 	//Show/hide zone notes - default shown
 	globalShortcut.register("Ctrl+Alt+z", () => {
@@ -724,6 +768,15 @@ function registerGlobalHotkeys(mainWindow: BrowserWindow) {
 			hotkey: "ToggleGemTracker",
 			value: objectFactory.getStateTracker().gemTrackerOpen,
 		});
+	});
+	//Show/hide all trackers - hides all if all are shown, otherwise shows all
+	globalShortcut.register("Ctrl+Alt+a", () => {
+		const state = objectFactory.getStateTracker();
+		const open = !(state.zoneNotesOpen && state.layoutImagesOpen && state.levelTrackerOpen && state.gemTrackerOpen);
+		state.zoneNotesOpen = state.layoutImagesOpen = state.levelTrackerOpen = state.gemTrackerOpen = open;
+
+		for (const hotkey of ["ToggleZoneNotes", "ToggleLayoutImages", "ToggleLevelTracker", "ToggleGemTracker"] as const)
+			ipcWebContentsSend("Hotkeys", mainWindow.webContents, { hotkey, value: open });
 	});
 }
 

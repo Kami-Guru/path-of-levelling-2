@@ -39,6 +39,7 @@ electron.contextBridge.exposeInMainWorld("electron", {
 			callback(args);
 		});
 	},
+	getAppVersion: async () => ipcRendererInvokeGet("getAppVersion"),
 	getFontSize: async () => ipcRendererInvokeGet("getFontSize"),
 	saveFontSize: async (fontSize: number) => ipcRendererInvokePost("saveFontSize", fontSize),
 
@@ -46,6 +47,9 @@ electron.contextBridge.exposeInMainWorld("electron", {
 	getClientPath: async () => ipcRendererInvokeGet("getClientPath"),
 	saveClientPath: async (clientTxtPath: string) =>
 		ipcRendererInvokePost("saveClientPath", clientTxtPath),
+	getCharacterName: async () => ipcRendererInvokeGet("getCharacterName"),
+	saveCharacterName: async (characterName: string) =>
+		ipcRendererInvokePost("saveCharacterName", characterName),
 
 	// Position Settings
 	getFontScalingFactor: async () => ipcRendererInvokeGet("getFontScalingFactor"),
@@ -92,6 +96,14 @@ electron.contextBridge.exposeInMainWorld("electron", {
 		});
 	},
 	getLayoutImagePaths: async () => ipcRendererInvokeGet("getLayoutImagePaths"),
+
+	// Login/character select
+	subscribeToGameWorldUpdates: (callback) => {
+		return ipcRendererOn("gameWorldUpdates", (_, args) => {
+			callback(args);
+		});
+	},
+	getInGameWorld: async () => ipcRendererInvokeGet("getInGameWorld"),
 
 	// Methods for the level tracker
 	subscribeToLevelUpdates: (callback) => {

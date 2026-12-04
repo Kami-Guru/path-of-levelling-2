@@ -10,15 +10,18 @@ Feature List:
  - Display Act and Zone notes that automatically update when changing zone
  - Display Gem Setups that automatically update when levelling up
  - Display Level Diff, the difference between player level and monster level, and EXP modifier, which updates when levelling up and when changing zone
+     - Optional character name, so level ups of party members or chat lines dont change your level
  - Builds:
      - Customisable per-build Act and Zone notes
          - Ability to copy Act and Zone notes from another build
      - Customisable per-build Gem Setups at different level breakpoints
  - Misc:
-     - Hotkeys to show/hide any part of the overlay
+     - Hotkeys to show/hide any part of the overlay, Ctrl+Alt+A shows/hides all of it
+     - Overlay hides itself on the login and character select screen
      - Fully resizable/movable overlay elements
      - Adjustable font sizing
-  
+     - Windows and Linux (Steam, also Flatpak Steam, Client.txt is found in every Steam library). On Wayland desktops start it with `--ozone-platform=x11`, else the overlay is not click-through
+
 ## To-Do:
 Backlog:
  - Show diff between gem setups (e.g. Green for new gems, Blue for upgrades, Red for removed)
@@ -28,27 +31,30 @@ Backlog:
 
  - Bug: Input textboxes are wonky (any wrapped lines cause a variety of display issues)
  - Bug: Gem Setups Tracker is adding an extra empty line at the bottom, for whatever reason
-
-In Progress:
- - Bug URGENT: Changing page on the settings screen will wipe any unsaved changes without warning
  - Bug: Adding a new build will copy all the changes from the previous build in the UI but not actually save them. New build should be added with no changes from Default build.
 
 Recently Completed:
+ - Settings dont lose unsaved changes anymore when changing page, build or closing them (#24)
+ - Linux: Client.txt path, single instance, hotkey to show/hide everything (#21, #22, #23)
+ - A lot of smaller bug fixes, see #25
  - Update some zones I forgot about in 0.4 (Clearfell, Mud Burrow)
  - Another pass on some of the more egregiously-sized images (Sisters of Garukhan tile image lmao)
- - Add a PR that adds notes from the recent [0.5 Campaign Streamlining teaser](https://www.youtube.com/watch?v=miL0Ms-VwGI)
-     - Will merge this & publish a release ~72 hours before launch
-
-
 
 Canned:
  - ~~An overlay which shows a screenshot of a passive skill tree (presumably from POB), with many potential screenshots~~
      - The in-game builds added in 0.5 are just better
  - ~~Custom Hotkeys~~
      - This is not really possible in Electron, any pre-registered system shortcuts (e.g. Ctrl+C) will result in the hotkey not working at all. There is a small set of available hotkeys
-     - Could potentially have hotkeys that are Ctrl+Alt+[Custom Key], but whatever that's low prio 
+     - Could potentially have hotkeys that are Ctrl+Alt+[Custom Key], but whatever that's low prio
 
-## Support: 
+## Development
+```
+npm ci
+npm run dev
+```
+`npm run build` builds the app, `npm run lint` runs eslint.
+
+## Support:
 If you would like to support my work, you can buy me a coffee at https://ko-fi.com/kamiguru
 
 Also XTheFarmerX is bald

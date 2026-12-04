@@ -197,9 +197,9 @@ export class ZoneTracker {
 	CopyActNotesFromBuild(buildName: string, buildToCopyName: string) {
 		const buildToCopy = objectFactory.getStoreService().getBuild(buildToCopyName);
 
-		const actNotesToCopy = buildToCopy?.actNotes ?? [];
+		if (!buildToCopy) return;
 
-		this.saveActNotes(buildName, actNotesToCopy);
+		this.saveActNotes(buildName, buildToCopy.actNotes);
 	}
 
 	saveZoneNotes(buildName: string, newZoneNotes: Array<ZoneNote>) {
@@ -239,47 +239,20 @@ export class ZoneTracker {
 	CopyZoneNotesFromBuild(buildName: string, buildToCopyName: string) {
 		const buildToCopy = objectFactory.getStoreService().getBuild(buildToCopyName);
 
-		const zoneNotesToCopy = buildToCopy?.zoneNotes ?? [];
+		if (!buildToCopy) return;
 
-		this.saveZoneNotes(buildName, zoneNotesToCopy);
+		this.saveZoneNotes(buildName, buildToCopy.zoneNotes);
 	}
 
-	// Remove the user's act note from the saved custom Act Notes
+	// only returns the default, saving the page removes the custom note
 	resetActNoteForAct(actName: string): ActNote {
-		const currentBuildName = objectFactory.getSettingsService().getBuildName();
-		const currentBuild = objectFactory.getStoreService().getBuild(currentBuildName);
-
-		// If there is no build selected, idk, we have other problems just send the default note
-		if (!currentBuild)
-			return this.defaultActAndZoneNotes.actNotes
-				.find(defaultActNote => defaultActNote.actName == actName)!;
-
-		objectFactory.getStoreService().setBuild(currentBuildName, {
-			...currentBuild,
-			actNotes: currentBuild.actNotes.filter(existingActNote => existingActNote.actName !== actName),
-		});
-
 		return this.defaultActAndZoneNotes.actNotes
 			.find(defaultActNote => defaultActNote.actName == actName)!;
 	}
 
-	// Remove the user's zone note from the saved array of custom Zone Notes
 	resetZoneNoteForZone(zoneCode: string): ZoneNote {
-		const currentBuildName = objectFactory.getSettingsService().getBuildName();
-		const currentBuild = objectFactory.getStoreService().getBuild(currentBuildName);
-		const defaultZoneNote = this.defaultActAndZoneNotes.zoneNotes
+		return this.defaultActAndZoneNotes.zoneNotes
 			.find(defaultZoneNote => defaultZoneNote.zoneCode == zoneCode)!;
-
-		// If there is no build selected, idk, we have other problems just send the default note
-		if (!currentBuild)
-			return defaultZoneNote;
-
-		objectFactory.getStoreService().setBuild(currentBuildName, {
-			...currentBuild,
-			zoneNotes: currentBuild.zoneNotes.filter(existingZoneNote => existingZoneNote.zoneCode !== zoneCode),
-		});
-
-		return defaultZoneNote;
 	}
 
 	// This is called when someone selects an act in the dropdown in the UI
@@ -388,27 +361,9 @@ export class ZoneTracker {
 	}
 
 	setZoneNotes() {
-		var actNotes = this.allActNotes.find((actNotes) => {
-			return actNotes.actName == this.actName;
-		});
-
-		if (actNotes == null) {
-			return;
-		}
-
-		this.actNotes = actNotes.notes;
-
-		var zoneNotes = this.allZoneNotes.find((zoneNote) => {
-			return zoneNote.zoneCode == this.zoneCode;
-		});
-
-		// This basically gives users the option to not set notes for a zone
-		// Dont know why they would but as a side effect missing notes don't cause error popups
-		if (zoneNotes == null) {
-			return;
-		}
-
-		this.zoneNotes = zoneNotes.notes;
+		// no notes here, dont keep showing the old ones
+		this.actNotes = this.allActNotes.find((actNote) => actNote.actName == this.actName)?.notes ?? "";
+		this.zoneNotes = this.allZoneNotes.find((zoneNote) => zoneNote.zoneCode == this.zoneCode)?.notes ?? "";
 	}
 
 	// Returns a boolean representing whether or not zone layout image paths were changed.
@@ -421,9 +376,9 @@ export class ZoneTracker {
 		log.info("Trying to get zone image paths for zone code", zoneCode);
 		const directories = fs.readdirSync(getZoneLayoutImagesAbsolutePath());
 
-		// Note we HAVE to use find since G1_1 also matches G1_15
+		// G1_1 would also match G1_15
 		const requiredDirectory = directories.find((directory) => {
-			return directory.includes(zoneCode);
+			return directory.split(" ")[0] === zoneCode;
 		});
 
 		// If we couldn't find layout images, clear the file paths (i.e. clear the layout images).

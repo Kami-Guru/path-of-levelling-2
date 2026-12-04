@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { GemSetup } from "../../../main/zodSchemas/schemas";
+import { useConfirm, useConfirmDiscardUnsavedChanges, useUnsavedChanges } from "./unsavedChanges";
 
-export function GemSettingsComponent() {
+export function GemSettingsComponent({ onUnsavedChangesChange }: { onUnsavedChangesChange?: (hasUnsavedChanges: boolean) => void }) {
 	const [selectedBuild, setSelectedBuild] = useState("");
 	const [allBuildNames, setAllBuildNames] = useState<string[]>([]);
 	const [addingBuild, setAddingBuild] = useState(false);
@@ -9,6 +10,9 @@ export function GemSettingsComponent() {
 
 	const [allGemSetups, setallGemSetups] = useState<GemSetup[]>([]);
 	const [editableGemSetups, setEditableGemSetups] = useState<GemSetup[]>([]);
+	const confirm = useConfirm();
+	const confirmDiscard = useConfirmDiscardUnsavedChanges();
+	const hasUnsavedChanges = useUnsavedChanges(allGemSetups, editableGemSetups, onUnsavedChangesChange);
 
 	// Get initial state for gem dropdown
 	useEffect(() => {
@@ -29,15 +33,16 @@ export function GemSettingsComponent() {
 		});
 	}, []);
 
-	const handleBuildDropdownSelection = (event: React.ChangeEvent<HTMLSelectElement>) => { 
+	const handleBuildDropdownSelection = async (event: React.ChangeEvent<HTMLSelectElement>) => {
 		const value = event.target.value;
+		if (!(await confirmDiscard(hasUnsavedChanges))) return;
 		if (value === "__add__") {
 			setAddingBuild(true);
 			setNewBuildName("");
 		} else {
 			setAddingBuild(false);
 			// Post the change to main process and get back the new build selected
-			window.electron.postBuildSelected(event.target.value).then((response) => {
+			window.electron.postBuildSelected(value).then((response) => {
 				setSelectedBuild(response.buildName);
 				setAllBuildNames(response.allBuildNames);
 				setallGemSetups(response.allGemSetups);
@@ -89,10 +94,10 @@ export function GemSettingsComponent() {
 		});
 	};
 
-	const handleDeleteBuild = () => {
+	const handleDeleteBuild = async () => {
 		if (
 			selectedBuild &&
-			window.confirm(`Are you sure you want to delete build "${selectedBuild}"?`)
+			(await confirm(`Delete build "${selectedBuild}"? This cannot be undone.`, "Delete"))
 		) {
 			window.electron.postDeleteBuild(selectedBuild).then((response) => {
 				setSelectedBuild(response.buildName);
@@ -143,7 +148,7 @@ export function GemSettingsComponent() {
 					))}
 					<option value="__add__">Add build...</option>
 				</select>
-				{!addingBuild && (
+				{!addingBuild && selectedBuild !== "Default" && (
 					<button
 						className="GemSettingsDeleteBuildButton"
 						onClick={handleDeleteBuild}

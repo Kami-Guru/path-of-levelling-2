@@ -9,8 +9,7 @@
 		"src/main/profiles/poe1/referenceData/**",
 		"src/main/profiles/poe2/referenceData/**",
 		"src/main/profiles/poe1/defaultUnversionedSettings.json",
-		"src/main/profiles/poe2/defaultUnversionedSettings.json",
-		"src/renderer/assets/**"
+		"src/main/profiles/poe2/defaultUnversionedSettings.json"
 	],
 	"asarUnpack": ["**/*.node"],
 	"win": {

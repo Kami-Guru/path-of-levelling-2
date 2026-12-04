@@ -1,4 +1,4 @@
-import Store from "electron-store";
+import { openStore } from "./openStore.js";
 import log from "electron-log";
 import screen from "electron";
 import fs from 'fs';
@@ -6,8 +6,9 @@ import path from 'path';
 import { z } from 'zod';
 import poe1DefaultSettings from '../profiles/poe1/defaultUnversionedSettings.json' with { type: "json" };
 import poe2DefaultSettings from '../profiles/poe2/defaultUnversionedSettings.json' with { type: "json" };
-import { Build, DefaultPoE1GameSettings, DefaultPoE2GameSettings, GameSettingsZodSchema, GlobalSettingsZodSchema } from "../zodSchemas/schemas.js";
-import { getBuildsRootPath, guessClientTxtPathForProfileId } from "../pathResolver.js";
+import { Build, DefaultPoE1GameSettings, DefaultPoE2GameSettings, GameSettingsZodSchema, GlobalSettingsZodSchema, ProfileId } from "../zodSchemas/schemas.js";
+import { findClientTxtPathForProfileId, getBuildsRootPath, guessClientTxtPathForProfileId, isReadableFile } from "../pathResolver.js";
+import { getProfile } from "../profiles/profiles.js";
 import { objectFactory } from "../objectFactory.js";
 
 // Used on startup to migrate any old configuration files to new schemas
@@ -27,6 +28,8 @@ export class MigrationService {
         this.MigrateGlobalSettings();
         this.MigratePoE1GameSettings();
         this.MigratePoE2GameSettings();
+        this.RepairClientTxtPath("poe1", DefaultPoE1GameSettings.parse({}).clientTxtPath);
+        this.RepairClientTxtPath("poe2", DefaultPoE2GameSettings.parse({}).clientTxtPath);
         this.MigrateBuilds();
     }
 
@@ -53,9 +56,10 @@ export class MigrationService {
         const globalSettings = objectFactory.getStoreService().getAllGlobalSettings();
 
         const primaryDisplayHeight = screen.screen.getPrimaryDisplay().workAreaSize.height;
-        const defaultFontSize = Math.ceil(11 * primaryDisplayHeight / 1080);
+        // keep it in the allowed 8-48, else a broken font size would reset all settings
+        const defaultFontSize = Math.min(48, Math.max(8, Math.ceil(11 * primaryDisplayHeight / 1080)));
 
-        const dataValidationResult = this.FillWithDefaultsAndStrip(
+        const dataValidationResult = this.FillWithDefaults(
             GlobalSettingsZodSchema,
             { ...GlobalSettingsZodSchema.parse({}), fontSize: defaultFontSize },
             globalSettings
@@ -64,7 +68,7 @@ export class MigrationService {
         if (!dataValidationResult) return; // No changes required
 
         if (dataValidationResult.success) {
-            log.warn("Stripping unknown keys and filling missing Global Settings with defaults");
+            log.warn("Filling missing Global Settings with defaults");
             objectFactory.getStoreService().setAllGlobalSettings(dataValidationResult.data);
             return;
         } else {
@@ -79,7 +83,7 @@ export class MigrationService {
         // --- Fill missing settings with defaults from zod schema --- //
         const poe1GameSettings = objectFactory.getStoreService().getAllGameSettingsForProfileId("poe1");
 
-        const dataValidationResult = this.FillWithDefaultsAndStrip(
+        const dataValidationResult = this.FillWithDefaults(
             GameSettingsZodSchema,
             DefaultPoE1GameSettings.parse({}),
             poe1GameSettings
@@ -88,7 +92,7 @@ export class MigrationService {
         if (!dataValidationResult) return; // No changes required
 
         // If the dataValidationResult.success is true, the data just needed to be filled with
-        // defaults and/or stripped of extra keys. If false, the data was too broken to fix.
+        // defaults. If false, the data was too broken to fix.
         if (dataValidationResult.success) {
             log.warn("Filling missing PoE1 Game Settings with defaults");
             objectFactory.getStoreService().setAllGameSettingsForProfileId("poe1", dataValidationResult.data);
@@ -104,7 +108,7 @@ export class MigrationService {
         // --- Fill missing settings with defaults from zod schema --- //
         const poe2GameSettings = objectFactory.getStoreService().getAllGameSettingsForProfileId("poe2");
 
-        const dataValidationResult = this.FillWithDefaultsAndStrip(
+        const dataValidationResult = this.FillWithDefaults(
             GameSettingsZodSchema,
             DefaultPoE2GameSettings.parse({}),
             poe2GameSettings
@@ -162,9 +166,24 @@ export class MigrationService {
         }
     }
 
+    // the default path is a windows one, so on linux it never worked (#20). only replace a default
+    // path, a custom one stays even if its drive is not mounted yet
+    private RepairClientTxtPath(profileId: ProfileId, defaultPath: string) {
+        const storeService = objectFactory.getStoreService();
+        const storedPath = storeService.getGameSettingForProfileId(profileId, 'clientTxtPath');
+        if (storedPath !== defaultPath && storedPath !== getProfile(profileId).defaultClientTxtPath) return;
+        if (isReadableFile(storedPath)) return;
+
+        const foundPath = findClientTxtPathForProfileId(profileId);
+        if (!foundPath) return;
+
+        log.warn(`Replacing default Client.txt path for ${profileId}: ${storedPath} -> ${foundPath}`);
+        storeService.setGameSettingForProfileId(profileId, 'clientTxtPath', foundPath);
+    }
+
     // --- Global Settings Migrators --- //
     private MigrateGlobalSettingsUnversionedToV1() {
-        const oldSettingsStore = new Store(); // opens /~userData~/config.json
+        const oldSettingsStore = openStore(); // opens /~userData~/config.json
         const oldData = oldSettingsStore.store;
 
         // If there are no old settings, no migration required.
@@ -179,14 +198,14 @@ export class MigrationService {
 
         // Originally this app only supported poe2 and had one settings file - now there is a global
         // settings file and a settings file for poe1 and poe2.
-        const globalSettingsStore = new Store({
+        const globalSettingsStore = openStore({
             name: "globalSettings"
         });
         globalSettingsStore.set('version', 1);
         globalSettingsStore.set('selectedProfile', "poe2");
 
         // poe2 settings we can pull from the old file
-        const poe2SettingsStore = new Store({ name: "poe2-gameSettings" });
+        const poe2SettingsStore = openStore({ name: "poe2-gameSettings" });
 
         poe2SettingsStore.set('version', 1);
         poe2SettingsStore.set('clientTxtPath', oldSettingsStore.get('clientTxtPath') ?? poe2DefaultSettings.clientTxtPath);
@@ -195,7 +214,7 @@ export class MigrationService {
         poe2SettingsStore.set('uiSettings', oldSettingsStore.get('uiSettings') ?? poe2DefaultSettings.uiSettings);
 
         // poe1 settings we just fill with defaults
-        const poe1SettingsStore = new Store({ name: "poe1-gameSettings" });
+        const poe1SettingsStore = openStore({ name: "poe1-gameSettings" });
 
         poe1SettingsStore.set('version', 1);
         // For clientTxtPath we try to make a few guesses before falling back to the default
@@ -210,7 +229,7 @@ export class MigrationService {
 
     // --- Builds Migrators --- //
     private MigrateBuildStoresUnversionedToV1() {
-        const oldBuildStore = new Store({
+        const oldBuildStore = openStore({
             name: "builds",
             accessPropertiesByDotNotation: false // So ppl can use . in build names (eg 3.27 LA)
         });
@@ -227,7 +246,7 @@ export class MigrationService {
         // }
         // So we have to iterate through all the properties in the store and map those into the new
         // builds dict
-        const poe2newBuildStore = new Store({
+        const poe2newBuildStore = openStore({
             name: "poe2-builds",
             accessPropertiesByDotNotation: false
         });
@@ -244,7 +263,7 @@ export class MigrationService {
         poe2newBuildStore.set('builds', migratedBuilds);
 
         // There was never a poe1 builds store, so we just create an empty one
-        const poe1newBuildStore = new Store({
+        const poe1newBuildStore = openStore({
             name: "poe1-builds",
             accessPropertiesByDotNotation: false
         });
@@ -260,7 +279,7 @@ export class MigrationService {
         // 1. Change "version": 1 -> "version": 2
         // 2. Add lockNoteOption: "lockedCannotUnlock" to each act note
         // 3. Add zoneNotes: [] to each build
-        const poe2NewBuildStore = new Store({
+        const poe2NewBuildStore = openStore({
             name: "poe2-builds",
             accessPropertiesByDotNotation: false
         });
@@ -268,7 +287,7 @@ export class MigrationService {
         // Only migrate if we're on version 1
         if (poe2NewBuildStore.get('version') == 1) {
             // Backup
-            const poe2BackupBuildStore = new Store({
+            const poe2BackupBuildStore = openStore({
                 name: "poe2-builds-v1-backup",
                 defaults: poe2NewBuildStore.store,
                 accessPropertiesByDotNotation: false
@@ -295,14 +314,14 @@ export class MigrationService {
             poe2NewBuildStore.set('builds', poe2MigratedBuilds);
         };
 
-        const poe1NewBuildStore = new Store({
+        const poe1NewBuildStore = openStore({
             name: "poe1-builds",
             accessPropertiesByDotNotation: false
         });
 
         if (poe1NewBuildStore.get('version') == 1) {
             // Backup
-            const poe1BackupBuildStore = new Store({
+            const poe1BackupBuildStore = openStore({
                 name: "poe1-builds-v1-backup",
                 defaults: poe1NewBuildStore.store,
                 accessPropertiesByDotNotation: false
@@ -331,27 +350,35 @@ export class MigrationService {
 
     }
 
-    /** Checks existing settings, trims extra keys and fills defaults.
+    /** Checks existing settings and fills defaults, keys it doesnt know stay.
      * Returns undefined if no changes are required.
      */
-    private FillWithDefaultsAndStrip<T extends z.ZodObject<any>>(schema: T, defaults: z.infer<T>, current: object)
+    private FillWithDefaults<T extends z.ZodObject<any>>(schema: T, defaults: z.infer<T>, current: object)
         : z.ZodSafeParseResult<z.infer<T>> | undefined {
 
-        // First check that there are missing settings at all, or any extra keys
+        // First check that there are missing settings at all
         var alreadyValidCheck = schema.safeParse(current);
-        if (alreadyValidCheck.success && Object.keys(alreadyValidCheck.data).length === Object.keys(current).length)
-            return; // No missing settings or extra keys. yeah returning undefined is yuck, whatever
+        const hasAllKeys = Object.keys(schema.shape).every((key) => key in current);
+        if (alreadyValidCheck.success && hasAllKeys)
+            return; // No missing settings. yeah returning undefined is yuck, whatever
 
         log.warn("Failed schema validation on Global Settings:",
             alreadyValidCheck.error === undefined
-                ? "Unrecognised keys!"
+                ? "Missing keys!"
                 : z.treeifyError(alreadyValidCheck.error));
 
-        // Fill in missing settings with defaults and strip extra keys at the same time.
+        // Fill in missing settings with defaults, keep keys we dont know, another version of the app may use them.
         // Return result of the safeParse - too hard to automate which store to write to 
-        return schema.safeParse({
-            ...defaults,
-            ...current
-        });
+        const merged: Record<string, unknown> = { ...defaults, ...current };
+        const keepingUnknownKeys = schema.loose() as unknown as T;
+        const result = keepingUnknownKeys.safeParse(merged);
+        if (result.success) return result;
+
+        // reset only the broken keys, not everything
+        for (const issue of result.error.issues) {
+            const key = issue.path[0];
+            if (typeof key === "string" && key in defaults) merged[key] = (defaults as Record<string, unknown>)[key];
+        }
+        return keepingUnknownKeys.safeParse(merged);
     }
 }
