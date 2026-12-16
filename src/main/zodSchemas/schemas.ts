@@ -45,14 +45,20 @@ export type DeepValue<T, Path extends string> = Path extends `${infer K}.${infer
 // --- Type schemas for the GlobalSettings store --- //
 export const ProfileId = z.enum(["poe1", "poe2"]);
 
+// Language of the built-in Act/Zone notes and zone names. Internal keys (act names such as
+// "Act 1" and zone codes such as "G1_1") stay in English so builds work in every language.
+export const LanguageZodSchema = z.enum(["en", "pt-BR"]);
+
 export const GlobalSettingsZodSchema = z.object({
 	version: z.number().default(1),
 	selectedProfile: z.enum(["poe1", "poe2"]).default("poe2"),
-	fontSize: z.number().default(11)
+	fontSize: z.number().default(11),
+	language: LanguageZodSchema.default("en")
 });
 
 export type GlobalSettings = z.infer<typeof GlobalSettingsZodSchema>;
 export type ProfileId = z.infer<typeof ProfileId>;
+export type Language = z.infer<typeof LanguageZodSchema>;
 
 // --- Type schemas for the GameSettings store --- //
 export const LastSessionStateZodSchema = z.object({

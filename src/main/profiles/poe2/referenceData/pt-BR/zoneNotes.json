@@ -1,0 +1,445 @@
+{
+	"actNotes": [
+		{
+			"lockNoteOption": "unlocked",
+			"actName": "Act 1",
+			"notes": "Clearfell        - Beira          - 10% Res. a Frio\nCampos de Caça   - O Sinorvo      - 2 Pontos Passivos\nFreythorn - O Rei nas Brumas - 30 Espírito + Gema Esp. Nv4\nGlebas de Ogham  - Alaúde de Una  - 2 Pontos Passivos\nMansão de Ogham  - Candelário     - +20 de Vida\n\nCtrl+Alt+S abre as configurações e move/redimensiona\n\nAo subir de nível, olhe o vendedor:\nBotas de velocidade - máx. 10% neste ato\nArma nova\nPoções: Nv 4, 10, 16, 23\nAs notas de ato e área têm esta largura--------------------"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"actName": "Act 2",
+			"notes": "Estreito da Traidora - Balbala        - Ascendência\nKeth                 - Kabala         - 2 Pontos Passivos\nVale dos Titãs       - Votos Antigos  - Escolha\nDeshar           - Carta de Despedida - 2 Pontos Passivos\nTorres de Deshar - Irmãs de Garukhan - 10% Res. a Raio\n\nAo subir de nível, olhe o vendedor:\nBotas de velocidade - máx. 15% neste ato\nArma nova\nPoções: Nv 23, 30, 40"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"actName": "Act 3",
+			"notes": "Pântano das Areias - Fogueira Orok   - Orbe Joalheiro Menor\nRuínas da Selva - Punho de Prata   - 2 Pontos Passivos\nCriptas Venenosas - Tônico Venenoso - Escolha\nCharco Azak   - Ignagduk - 30 Espírito / Gema Esp. Nv10\nMaquinário de Jiquani - Bocarra Negra - +10% Res. a Fogo\nAggorat     - Sacrifício de Sangue - 2 Pontos Passivos\n\nAo subir de nível, olhe o vendedor:\nBotas de velocidade - máx. 20% neste ato\nArma nova\nPoções: Nv 30, 40, 50"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"actName": "Act 4",
+			"notes": "Fim da Jornada          - +2 Passivos\nSalão dos Mortos        - +5 em cada Res. ou Atributo\nSalão dos Mortos        - 5% de Mana Máx. aumentada\nProvação dos Ancestrais - +2 Passivos\nPrisão Abandonada   - Recuperação de Frasco Vida/Mana\nArastas - Sino da Tarde - 3 Orbes Exaltados\n\nOlho de Hinekora quando você libertar Matiki\nBaía Ancoreta > Whakapanu > Prisão > Arastas > Ngakanu\nIlha dos Peneireiros/Ilha da Família (talvez opcional)\n\nAo subir de nível, olhe o vendedor:\nBotas de velocidade - máx. 25% neste ato\nPoções: Nv 40, 50, 60"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"actName": "Interludes",
+			"notes": "Sem notas de área para os Interlúdios :( troque a área\npara ver o bônus que cada Interlúdio dá e escolha\na sua própria ordem\n\nCompletar todos os Interlúdios dá +2 Passivos\n\nAo subir de nível, olhe o vendedor:\nBotas de velocidade - máx. 25% nos Interlúdios\nPoções param no nível exigido 60\n\n(notas da versão 0.5; os Interlúdios mudaram depois)"
+		}
+	],
+	"zoneNotes": [
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_1",
+			"zoneName": "Margem do Rio",
+			"notes": "Mate o chefe (Hillock) e Saída > Cidade\n\nObrigado por usar o Path Of Levelling 2!\n(notas traduzidas para PT-BR)"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_2",
+			"zoneName": "Clearfell",
+			"notes": "[Opcional] O chefe do Buraco de Lama dá Gema de Hab. Nv2\n+ Gema de Suporte Nv1\n\nO minimapa mostra um caminho acinzentado até o Buraco\nde Lama se você não usa terreno transparente\n\nSe entrar para cima/esquerda e logo vir uma ponte, Beira\ne a saída ficam do seu lado, o Buraco de Lama do outro\nSenão, entrar para cima/esquerda = só uma ponte, e tudo\nde interessante fica do outro lado dela\n\nSe entrar para cima/direita, pode estar tudo em qualquer\nlugar, boa sorte\n\nSaída > Grelwood"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_3",
+			"zoneName": "Buraco de Lama",
+			"notes": "Área pulável; O Devorador dá Gema de Hab. Nv2 + Suporte\nNv1 de recompensa da missão\n\nO chefe fica reto à esquerda/direita/cima/baixo da\nentrada"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_4",
+			"zoneName": "Grelwood",
+			"notes": "Quatro locais, sempre em formato de losango\n\nSe achar O Emaranhado Cruel ou O Vale Vermelho, entre e\npegue o Ponto de Rota antes de voltar\n\n1) O Emaranhado Cruel - entre e pegue o Ponto de Rota\n2) Árvore das Almas + Ponto de Rota\n3) O Sarça-espectral - Gema de Habilidade Nv1\n4) Cabana de Areagne - poções opcionais + Gema Hab. Nv1\n\nSaída > O Vale Vermelho, geralmente no mesmo canto do\nSarça-espectral"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_5",
+			"zoneName": "O Vale Vermelho",
+			"notes": "Geralmente em espiral; siga a área no sentido horário ou\nanti-horário com a parede logo fora da tela\n\nPreste atenção na música quando um altar estiver perto\n\nUm altar pode aparecer aleatoriamente no meio da área\n\nMate o chefe, Portal > Cidade, depois\nPonto de Rota > O Emaranhado Cruel"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_6",
+			"zoneName": "O Emaranhado Cruel",
+			"notes": "Vá mais ou menos para cima e para a esquerda\n\nO mapa pode vir invertido na vertical: se você começar\nno norte, vá para o sul\n\n[Opcional] Ervig, o Druida Apodrecido dá Gema de\nSuporte Nv1\n\nSaída > O Cemitério dos Eternos"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_7",
+			"zoneName": "O Cemitério dos Eternos",
+			"notes": "O mapa pode vir girado\nSiga a parede pela área e pegue os dois Pontos de\nControle primeiro\nAs saídas costumam ficar em lados opostos da área\n\nUma cova na borda da área pode ter um Anel de Ferro\n\nPonto de Controle > Mausoléu do Pretor\n\nNa segunda vez aqui: Ponto de Controle > A Tumba da\nConsorte"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_8",
+			"zoneName": "Mausoléu do Pretor",
+			"notes": "Trace uma linha da saída passando pelo bloco do meio da\nárea: o chefe costuma estar nessa direção\n\nSe você entrar por baixo, o chefe pode estar à direita\ndo centro\n\nMate o chefe, Saída > O Cemitério dos Eternos\nDepois Ponto de Controle > A Tumba da Consorte"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_9",
+			"zoneName": "A Tumba da Consorte",
+			"notes": "O chefe costuma ficar no canto norte da área ou no meio\n\nSiga os corredores pelo centro da área\n\nPortal > Cidade, Ponto de Rota > O Cemitério dos Eternos\npara o chefe"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_11",
+			"zoneName": "Campos de Caça",
+			"notes": "Siga a borda da área no sentido horário\n\nMate O Sinorvo para 2 Pontos Passivos. Se achar um poço\ngigante, o chefe está perto\n\nSe achar as Glebas de Ogham ou Freythorn, entre, pegue o\nPonto de Rota e volte\n\nSaída > Freythorn, ou Portal > Cidade e depois Ponto de\nRota, se já o tiver\n\nNa segunda vez aqui: Saída/Portal > Glebas de Ogham"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_12",
+			"zoneName": "Freythorn",
+			"notes": "Esse mapa é bagunçado, boa sorte.\n\nSe achar o ritual final sem os outros 3, há fogos-fátuos\nque apontam a direção dos rituais que faltam\n\nMate O Rei nas Brumas e depois Portal > Cidade\nDepois Ponto de Rota > Campos de Caça e\nSaída > Glebas de Ogham"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_13_1",
+			"zoneName": "Glebas de Ogham",
+			"notes": "Geralmente vá para baixo e para a esquerda; a saída fica\nsempre na parede oposta à entrada\n\nA última imagem do mapa é o bloco do Alaúde de Una. O\nitem da missão fica sempre do outro lado das caravanas\nquebradas\n\nSaída > Vilarejo de Ogham"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_13_2",
+			"zoneName": "Vilarejo de Ogham",
+			"notes": "Siga a borda da área para o norte\n\nSe achar o chefe antes das Ferramentas de Forja (do\nRenly), use o Ponto de Controle até a entrada e siga a\nparede para o sul\n\nMate O Carrasco e depois Saída > As Muralhas da Mansão"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_14",
+			"zoneName": "As Muralhas da Mansão",
+			"notes": "O mapa pode vir invertido na vertical! Geralmente vá no\nsentido horário\n\n[Opcional] A forca na parede norte tem Gema de Suporte\nNv1 (parede sul se o mapa estiver invertido)"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G1_15",
+			"zoneName": "Mansão de Ogham",
+			"notes": "Cada andar tem uma ponte mais ou menos no meio; ache-a\nprimeiro\n\nPrimeiro andar: geralmente para cima e para a direita\n\nSegundo e terceiro andares: vá na direção oposta à do\nandar anterior\n\nSaída > Ato 2!"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_1",
+			"zoneName": "Arredores de Vastiri",
+			"notes": "O mapa pode vir invertido; o chefe fica embaixo/esquerda\nou embaixo/direita, mais ou menos em forma de Z\n\nFique na ponta do penhasco do Rompe-fortes para fugir\ndas lanças\n\nMate o Rompe-fortes, Portal até o início e Saída > Cidade\nNa Cidade, Caravana > Os Portões Halani; não precisa\nfalar com a Sekhema, só pegue o ! na cabeça dela e\nSaída > Cidade\n\nNa Cidade, Caravana > Pedreira Mawdun"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_10_1",
+			"zoneName": "Pedreira Mawdun",
+			"notes": "Mais ou menos em forma de Z. Na dúvida, siga uma parede\n\nSaída > Mina Mawdun"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_10_2",
+			"zoneName": "Mina Mawdun",
+			"notes": "O chefe costuma ficar reto ao norte da entrada\n\nRECOMENDO Res. a Fogo, o chefe bate forte. Cuidado com\nas minas\n\nSaída > Estreito da Traidora"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_2",
+			"zoneName": "Estreito da Traidora",
+			"notes": "Se achar o item de lore Decreto de Aprisionamento, siga\nas páginas na parede até a Balbala; a saída fica na\noutra direção\n\nAs Seis Irmãs indicam que você está no caminho certo.\nPodem aparecer bem cedo; há uma imagem do mapa para isso\n\nSaída > Os Portões Halani"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_3",
+			"zoneName": "Os Portões Halani",
+			"notes": "Vá para o canto oposto à entrada\n\nRECOMENDO Res. a Raio, Talismã de Topázio\n\nNa Cidade, Caravana > Keth"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_4_1",
+			"zoneName": "Keth",
+			"notes": "Siga a parede no sentido horário.\nSe achar a saída antes do chefe, Ponto de Controle >\n    entrada e siga a parede no sentido anti-horário\nSe achar a saída antes do chefe DE NOVO, Ponto de\n    Controle > entrada e tente os outros dois pontos da\n    imagem do mapa\nPerto do chefe há um bloco em forma de cabeça, parece um\nprédio redondo enterrado\n\nO XP aqui é ótimo\n\nSaída > A Cidade Perdida"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_4_2",
+			"zoneName": "A Cidade Perdida",
+			"notes": "A área tem formato de losango, com pontes nos cantos\n\nA primeira ponte fica na ponta esquerda ou direita do\nprimeiro \"retângulo\"\n\n[Opcional] Há um sarcófago com Gema de Hab. Nv6/7\n\nSaída > Santuários Enterrados"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_4_3",
+			"zoneName": "Santuários Enterrados",
+			"notes": "A área são dois retângulos ligados por pontes\n\nA direção da ponte diz onde está o chefe:\nSul - Norte: o chefe está reto para cima\nNorte - Sul: o chefe está reto para a esquerda\n\nO bloco do chefe tem uma ponte em V virada a nordeste\n\n[Opcional] O evento Oferenda Elemental dá um anel mágico\ncom res. a frio/fogo/raio\n\nMate o chefe, Portal > Cidade e Caravana > Sertão dos\nMastodontes"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_5_1",
+			"zoneName": "Sertão dos Mastodontes",
+			"notes": "Siga a parede oposta ao Ponto de Rota\n\nO Abismo desta área dá a Mandíbula (mod de arma)\nA Efígie desta área dá Gema de Suporte Nv1\n\nSaída > Passagem Obscurecida\n\nNa segunda vez aqui: Saída > Os Fossos de Ossos"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "Abyss_Intro",
+			"zoneName": "Passagem Obscurecida",
+			"notes": "O Poço das Almas fica sempre em cima/esquerda\n\nSaída > O Poço das Almas\nDepois Ponto de Rota > Sertão dos Mastodontes"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_5_2",
+			"zoneName": "Os Fossos de Ossos",
+			"notes": "O arco de ossos perto da entrada aponta direto para o\nchefe\n\nMate o chefe, Portal > Cidade e Caravana > Vale dos\nTitãs"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_6",
+			"zoneName": "Vale dos Titãs",
+			"notes": "Siga a parede em qualquer direção para achar os selos e\no bônus permanente; o terceiro selo pode estar no meio\nda área\n\nSaída > A Gruta do Titã"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_7",
+			"zoneName": "A Gruta do Titã",
+			"notes": "A área é um retângulo; siga a direção da ponte da\nentrada para chegar ao lado oposto\nO chefe fica numa ponte longa e reta, parecida com a da\nentrada\n\nGeralmente fique na posição 12h na primeira fase e 3h\nna segunda\n\nMate o chefe, Portal > Cidade, use A Trombeta de Vastiri\nna ponta norte da Caravana\nDepois Caravana > Deshar"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_8",
+			"zoneName": "Deshar",
+			"notes": "O item da missão fica do lado de fora de um dos prédios\n\nA saída fica na borda mais distante da segunda área com\nprédios\n\nSaída > Caminho do Luto"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_9_1",
+			"zoneName": "Caminho do Luto",
+			"notes": "Área imprevisível; tente ir para o canto oposto à\nentrada\n\nTambém dá para tentar o método 3-3-3: direita por três\npontes, cima/direita por três pontes, baixo/direita por\ntrês pontes, repita"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_9_2",
+			"zoneName": "As Torres de Deshar",
+			"notes": "Não esqueça as Irmãs de Garukhan!!!\nAs Irmãs ficam num bloco em forma de G; ache por\neliminação\n\nMate Tor Gul, Portal > Cidade e Caravana > Couraçado"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_12_1",
+			"zoneName": "Couraçado",
+			"notes": "Paciência: os inimigos pulam atrás de você, é fácil ser\ncercado\n\nVá mais ou menos para cima/esquerda"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G2_12_2",
+			"zoneName": "Vanguarda do Couraçado",
+			"notes": "Paciência: os inimigos pulam atrás de você, é fácil ser\ncercado\n\nRECOMENDO Res. a Raio\n\nVá mais ou menos para cima/esquerda"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_1",
+			"zoneName": "Pântano das Areias",
+			"notes": "Na parte do brejo, mate o Dragaraiz para Gema de Hab.\nNv9; geralmente fica no meio\n\nNa parte da grama, a Fogueira Azak fica ao norte ou ao\nsul da saída e dá Orbe do Joalheiro Menor\n\nSaída > Cidade e depois Saída > Ruínas da Selva"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_3",
+			"zoneName": "Ruínas da Selva",
+			"notes": "Três locais principais:\n1) Terras Infestadas - parede oposta à entrada\n2) As Criptas Venenosas - num de 9 lugares em grade\n3) Punho de Prata - geralmente no terço de cima da\n    área, às vezes no meio\n\nSe achar As Criptas Venenosas, entre, pegue o Ponto de\nRota e volte\n\nPassos:\n1. Siga a parede de baixo para achar 2) ou 3)\n2. Do lado oposto, Ponto de Controle até o início e siga\n    a parede no outro sentido para achar 1)\n3. Se achou os 3 locais, Saída > Terras Infestadas\n4. Senão, varra a área de um lado a outro começando\n    pelo terço de cima/esquerda do mapa\n\n[Opcional] Cova na selva com um cinto\n[Opcional] Acampamento Problemático com um vendedor\n\nSaída > Terras Infestadas"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_2_1",
+			"zoneName": "Terras Infestadas",
+			"notes": "Todos os locais ficam nas bordas: siga a parede para\npegar todos os Pontos de Controle e o Ponto de Rota\ndas Hidrovias de Matlan\n\nSaída > O Charco Azak\n\nNa segunda vez aqui: Saída > Pantanal Quimérico\n\nNa terceira vez aqui: Saída > As Hidrovias de Matlan"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_7",
+			"zoneName": "O Charco Azak",
+			"notes": "O chefe costuma ficar no quarto de cima/direita da área\n\nMate o chefe, Portal > Cidade, Ponto de Rota > Terras\nInfestadas e Ponto de Controle > Pantanal Quimérico"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_4",
+			"zoneName": "As Criptas Venenosas",
+			"notes": "Se você nascer na borda da área, o cadáver fica sempre\nno meio; siga a parede oposta à entrada\n\nSe o cadáver não estiver no meio, pode estar em qualquer\ncanto, boa sorte"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_5",
+			"zoneName": "Pantanal Quimérico",
+			"notes": "Siga a parede para a direita\n\nO Maquinário de Jiquani sempre fica virado à esquerda\n(parede da direita)\nO Templo do Caos sempre fica virado para baixo (parede\nde cima)\n\nPegue os Pontos de Rota do Templo do Caos e do\nMaquinário de Jiquani e Saída > Maquinário de Jiquani"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_6_1",
+			"zoneName": "Maquinário de Jiquani",
+			"notes": "Se usa filtro de loot, preste atenção no som: o item da\nmissão faz barulho antes de você conseguir vê-lo\n\nA Bocarra Negra fica na ponta esquerda ou direita da área\n\nSaída > Santuário de Jiquani"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_6_2",
+			"zoneName": "Santuário de Jiquani",
+			"notes": "Para o segundo gerador, renasça no Ponto de Controle e\nande um pouco; repita até o núcleo de alma aparecer perto\n\nPonto de Controle até o início da área para o chefe\n\nMate o chefe, Portal > Cidade, Ponto de Rota > Terras\nInfestadas e Saída > As Hidrovias de Matlan"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_2_2",
+			"zoneName": "As Hidrovias de Matlan",
+			"notes": "RECOMENDO Res. a Fogo e paciência\n\nAche a alavanca, Portal > Cidade e Saída > A Cidade\nSubmersa"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_8",
+			"zoneName": "A Cidade Submersa",
+			"notes": "Não esqueça o Ponto de Rota no começo!\n\nVá para cima/direita até bater numa parede, depois\nbaixo/direita até uma área grande com Ponto de Controle.\nIsso é uma emboscada\nSaia da emboscada, vire baixo/direita e depois\ncima/direita para a saída\n\nSe vir O Cofre Derretido, entre para pegar o Ponto de\nRota, mas você só precisa do 3-para-1 no endgame; deixe\nessa área para depois\n\nSaída > Ápice da Imundície"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_9",
+			"zoneName": "O Cofre Derretido",
+			"notes": "Melhor deixar para depois da Campanha, fica mais rápido\n\nVá para cima/esquerda até puxar a alavanca para cruzar a\nlava\nVá para cima/direita, cruze pontes e entre nas portas\nquando travar\nUma hora você bate numa parede; vá baixo/direita para o\nchefe"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_11",
+			"zoneName": "Ápice da Imundície",
+			"notes": "A área avança mais ou menos para cima/direita ou\ncima/esquerda\nNa metade há um arco grande; depois dele vire à esquerda,\ndepois à direita e siga até o fim da área\nSe o chefe não estiver lá, vire à direita de novo e\ncontinue procurando nesse fim da área\n\nMeus olhos :(\nMate o chefe, Portal > Cidade\nDepois desça a escadaria grande de novo para\nSaída > Templo de Kopec"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_12",
+			"zoneName": "Templo de Kopec",
+			"notes": "Cada andar é um triângulo e a saída fica num canto\n\nA porta só aparece no minimapa quando você está bem\nperto; não desista cedo demais\n\nO segundo andar tem um buraco intransponível; a sala do\nchefe fica do outro lado dele"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_14",
+			"zoneName": "Utzaal",
+			"notes": "Utzaal tem o mesmo mapa da Cidade Submersa\n\nSiga o caminho dos blocos grandes; o chefe fica no mesmo\nlugar da emboscada da Cidade Submersa\n\nVá para cima/direita até bater numa parede, depois\nbaixo/direita até a sala do chefe\nDepois do chefe, vire baixo/direita e depois\ncima/direita para a saída\n\nSaída > Aggorat"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_16",
+			"zoneName": "Aggorat",
+			"notes": "Ache a área gigante com o altar e os inimigos rezando;\npasse pelo arco para a segunda metade da área\n\nNa segunda metade, faça o coração sacrificial para\n2 Pontos Passivos\n\nA saída para As Câmaras Sombrias fica na diagonal da área\ndo altar\nSaída > As Câmaras Sombrias"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G3_17",
+			"zoneName": "As Câmaras Sombrias",
+			"notes": "Vá para a esquerda ou direita até cruzar a primeira ponte\n\nContinue na mesma direção depois da ponte para achar o\nPonto de Controle com a segunda ponte\n\nSiga as pontes que saem da água\n\nMate o Doryani!"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_1_1",
+			"zoneName": "Ilha da Família",
+			"notes": "Vá na direção oposta ao cais\nQuando bater numa parede, siga-a\nSaída > Galerias Vulcânicas"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_1_2",
+			"zoneName": "Galerias Vulcânicas",
+			"notes": "Área longa e cheia de curvas; o chefe fica bem no fim\nMate o chefe, Portal > Cidade\nA essa altura você já tem a Provação dos Ancestrais e a\narma; navegue > Arastas"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_2_1",
+			"zoneName": "Baía Ancoreta",
+			"notes": "É só seguir a área até o fim\nSaída > Fim da Jornada"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_2_2",
+			"zoneName": "Fim da Jornada",
+			"notes": "Área cheia de curvas; siga até o fim\nPonto de Controle até o início para lutar com Omniphobia\nPortal > Cidade e navegue > Whakapanu"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_3_1",
+			"zoneName": "Ilha Whakapanu",
+			"notes": "XP ótimo aqui\nDá para matar O Grande Branco pela Barbatana de Tubarão;\nentregue em Ngakanu por uma Gema de Habilidade, de\nEspírito OU de Suporte\nSaída > Cavernas Cantoras"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_3_2",
+			"zoneName": "Cavernas Cantoras",
+			"notes": "O Molusco Chamativo dá um item de missão que vira um\nAmuleto Perolado com o Rog; costuma valer a pena\nMapa resolvido: é só seguir as imagens\nMate o chefe, Portal > Cidade e navegue > Prisão\nAbandonada"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_4_1",
+			"zoneName": "Olho de Hinekora",
+			"notes": "Não perca os 5% de Mana Máx. da Navali\nSaída > Salão dos Mortos"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_4_2",
+			"zoneName": "Salão dos Mortos",
+			"notes": "Não perca as 3 tatuagens de Res./Atributo\nMapa bem linear; mate o chefe\nSaída > Provação dos Ancestrais"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_4_3",
+			"zoneName": "Provação dos Ancestrais",
+			"notes": "Pegue os +2 Passivos e Portal > Cidade\nNavegue para a próxima ilha, siga as notas do Ato"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_5_1",
+			"zoneName": "Prisão Abandonada",
+			"notes": "Ache a Deusa da Justiça e depois\nSaída > Confinamento Solitário"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_5_2",
+			"zoneName": "Confinamento Solitário",
+			"notes": "Siga a parede onde as ondas batem\nMate o chefe e Portal > Cidade\nNa Cidade, comece as áreas opcionais para Matiki/Arma"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_7",
+			"zoneName": "Ilha dos Peneireiros",
+			"notes": "Mapa extremamente linear, é só seguir em frente\nMate o chefe e Portal > Cidade\nNa Cidade, comece as áreas opcionais para Matiki/Arma"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_8b",
+			"zoneName": "Arastas",
+			"notes": "1. Saia da praça da cidade, não tem nada ali\n2. Cole na parede de cima para chegar ao Sino da Tarde\n3. [Opcional] O Sino da Manhã fica no lado oposto da\n  Encosta Costeira em relação ao Sino da Tarde\n4. Siga a encosta costeira e depois atravesse a cidade\n  para matar o chefe e Saída > A Excavação"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_10",
+			"zoneName": "A Excavação",
+			"notes": "Escolha uma parede e siga até o chefe\nMate o chefe e Portal > Cidade para navegar > Ngakanu"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_11_1a",
+			"zoneName": "Ngakanu",
+			"notes": "Depois de sair do prédio principal, siga a parede até\nSaída > Coração da Tribo"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_11_2",
+			"zoneName": "Coração da Tribo",
+			"notes": "Tente sempre seguir para o norte; toda vez que vir um\nPonto de Controle, volte e ache a bifurcação: você foi\npelo caminho errado\nMate o Tavakai e o Ato 4 está concluído!"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "G4_13",
+			"zoneName": "Ponto dos Saqueadores",
+			"notes": "Área opcional!\nFaça a expedição e continue o ato"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "P1_Town",
+			"zoneName": "Maldição de Holten",
+			"notes": "Holten - Alma do Barqueiro - Runas Maiores baratas\nWolvenhold - +2 Passivos\n\n(Interlúdio da versão 0.5; pode estar desatualizado)"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "P2_Town",
+			"zoneName": "A Barya Roubada",
+			"notes": "Travessia Khari - Escadaria Bocarra - 5% de Vida Máx.\nTravessia Khari - Verme e Escorpião - +2 Passivos\nQimah - Escolha de 7 bônus (dá para trocar depois)\n\n(Interlúdio da versão 0.5; pode estar desatualizado)"
+		},
+		{
+			"lockNoteOption": "unlocked",
+			"zoneCode": "P3_Town",
+			"zoneName": "A Contingência de Doryani",
+			"notes": "Vilarejo Kriar - +40 de Espírito Máx.\nCavernas Uivantes - +2 Passivos\nPicos Kriar - Elder Maddox - Item Único\n\n(Interlúdio da versão 0.5; pode estar desatualizado)"
+		}
+	]
+}

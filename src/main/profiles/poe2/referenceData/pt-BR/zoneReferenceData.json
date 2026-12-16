@@ -1,0 +1,282 @@
+{
+	"G1_1": {
+		"act": "Act 1",
+		"zoneName": "Margem do Rio"
+	},
+	"G1_2": {
+		"act": "Act 1",
+		"zoneName": "Clearfell"
+	},
+	"G1_3": {
+		"act": "Act 1",
+		"zoneName": "Buraco de Lama"
+	},
+	"G1_4": {
+		"act": "Act 1",
+		"zoneName": "Grelwood"
+	},
+	"G1_5": {
+		"act": "Act 1",
+		"zoneName": "O Vale Vermelho"
+	},
+	"G1_6": {
+		"act": "Act 1",
+		"zoneName": "O Emaranhado Cruel"
+	},
+	"G1_7": {
+		"act": "Act 1",
+		"zoneName": "O Cemitério dos Eternos"
+	},
+	"G1_8": {
+		"act": "Act 1",
+		"zoneName": "Mausoléu do Pretor"
+	},
+	"G1_9": {
+		"act": "Act 1",
+		"zoneName": "A Tumba da Consorte"
+	},
+	"G1_11": {
+		"act": "Act 1",
+		"zoneName": "Campos de Caça"
+	},
+	"G1_12": {
+		"act": "Act 1",
+		"zoneName": "Freythorn"
+	},
+	"G1_13_1": {
+		"act": "Act 1",
+		"zoneName": "Glebas de Ogham"
+	},
+	"G1_13_2": {
+		"act": "Act 1",
+		"zoneName": "Vilarejo de Ogham"
+	},
+	"G1_14": {
+		"act": "Act 1",
+		"zoneName": "As Muralhas da Mansão"
+	},
+	"G1_15": {
+		"act": "Act 1",
+		"zoneName": "Mansão de Ogham"
+	},
+	"G2_1": {
+		"act": "Act 2",
+		"zoneName": "Arredores de Vastiri"
+	},
+	"G2_2": {
+		"act": "Act 2",
+		"zoneName": "Estreito da Traidora"
+	},
+	"G2_3": {
+		"act": "Act 2",
+		"zoneName": "Os Portões Halani"
+	},
+	"G2_4_1": {
+		"act": "Act 2",
+		"zoneName": "Keth"
+	},
+	"G2_4_2": {
+		"act": "Act 2",
+		"zoneName": "A Cidade Perdida"
+	},
+	"G2_4_3": {
+		"act": "Act 2",
+		"zoneName": "Santuários Enterrados"
+	},
+	"G2_5_1": {
+		"act": "Act 2",
+		"zoneName": "Sertão dos Mastodontes"
+	},
+	"Abyss_Intro": {
+		"act": "Act 2",
+		"zoneName": "Passagem Obscurecida"
+	},
+	"G2_5_2": {
+		"act": "Act 2",
+		"zoneName": "Os Fossos de Ossos"
+	},
+	"G2_6": {
+		"act": "Act 2",
+		"zoneName": "Vale dos Titãs"
+	},
+	"G2_7": {
+		"act": "Act 2",
+		"zoneName": "A Gruta do Titã"
+	},
+	"G2_8": {
+		"act": "Act 2",
+		"zoneName": "Deshar"
+	},
+	"G2_9_1": {
+		"act": "Act 2",
+		"zoneName": "Caminho do Luto"
+	},
+	"G2_9_2": {
+		"act": "Act 2",
+		"zoneName": "As Torres de Deshar"
+	},
+	"G2_10_1": {
+		"act": "Act 2",
+		"zoneName": "Pedreira Mawdun"
+	},
+	"G2_10_2": {
+		"act": "Act 2",
+		"zoneName": "Mina Mawdun"
+	},
+	"G2_12_1": {
+		"act": "Act 2",
+		"zoneName": "Couraçado"
+	},
+	"G2_12_2": {
+		"act": "Act 2",
+		"zoneName": "Vanguarda do Couraçado"
+	},
+	"G3_1": {
+		"act": "Act 3",
+		"zoneName": "Pântano das Areias"
+	},
+	"G3_2_1": {
+		"act": "Act 3",
+		"zoneName": "Terras Infestadas"
+	},
+	"G3_2_2": {
+		"act": "Act 3",
+		"zoneName": "As Hidrovias de Matlan"
+	},
+	"G3_3": {
+		"act": "Act 3",
+		"zoneName": "Ruínas da Selva"
+	},
+	"G3_4": {
+		"act": "Act 3",
+		"zoneName": "As Criptas Venenosas"
+	},
+	"G3_5": {
+		"act": "Act 3",
+		"zoneName": "Pantanal Quimérico"
+	},
+	"G3_6_1": {
+		"act": "Act 3",
+		"zoneName": "Maquinário de Jiquani"
+	},
+	"G3_6_2": {
+		"act": "Act 3",
+		"zoneName": "Santuário de Jiquani"
+	},
+	"G3_7": {
+		"act": "Act 3",
+		"zoneName": "O Charco Azak"
+	},
+	"G3_8": {
+		"act": "Act 3",
+		"zoneName": "A Cidade Submersa"
+	},
+	"G3_9": {
+		"act": "Act 3",
+		"zoneName": "O Cofre Derretido"
+	},
+	"G3_11": {
+		"act": "Act 3",
+		"zoneName": "Ápice da Imundície"
+	},
+	"G3_12": {
+		"act": "Act 3",
+		"zoneName": "Templo de Kopec"
+	},
+	"G3_14": {
+		"act": "Act 3",
+		"zoneName": "Utzaal"
+	},
+	"G3_16": {
+		"act": "Act 3",
+		"zoneName": "Aggorat"
+	},
+	"G3_17": {
+		"act": "Act 3",
+		"zoneName": "As Câmaras Sombrias"
+	},
+	"G4_1_1": {
+		"act": "Act 4",
+		"zoneName": "Ilha da Família"
+	},
+	"G4_1_2": {
+		"act": "Act 4",
+		"zoneName": "Galerias Vulcânicas"
+	},
+	"G4_2_1": {
+		"act": "Act 4",
+		"zoneName": "Baía Ancoreta"
+	},
+	"G4_2_2": {
+		"act": "Act 4",
+		"zoneName": "Fim da Jornada"
+	},
+	"G4_3_1": {
+		"act": "Act 4",
+		"zoneName": "Ilha Whakapanu"
+	},
+	"G4_3_2": {
+		"act": "Act 4",
+		"zoneName": "Cavernas Cantoras"
+	},
+	"G4_4_1": {
+		"act": "Act 4",
+		"zoneName": "Olho de Hinekora"
+	},
+	"G4_4_2": {
+		"act": "Act 4",
+		"zoneName": "Salão dos Mortos"
+	},
+	"G4_4_3": {
+		"act": "Act 4",
+		"zoneName": "Provação dos Ancestrais"
+	},
+	"G4_5_1": {
+		"act": "Act 4",
+		"zoneName": "Prisão Abandonada"
+	},
+	"G4_5_2": {
+		"act": "Act 4",
+		"zoneName": "Confinamento Solitário"
+	},
+	"G4_7": {
+		"act": "Act 4",
+		"zoneName": "Ilha dos Peneireiros"
+	},
+	"G4_8b": {
+		"act": "Act 4",
+		"zoneName": "Arastas"
+	},
+	"G4_10": {
+		"act": "Act 4",
+		"zoneName": "A Excavação"
+	},
+	"G4_11_1a": {
+		"act": "Act 4",
+		"zoneName": "Ngakanu"
+	},
+	"G4_11_1b": {
+		"act": "Act 4",
+		"zoneName": "Ngakanu"
+	},
+	"G4_11_2": {
+		"act": "Act 4",
+		"zoneName": "Coração da Tribo"
+	},
+	"G4_13": {
+		"act": "Act 4",
+		"zoneName": "Ponto dos Saqueadores"
+	},
+	"P1_Town": {
+		"act": "Interludes",
+		"zoneName": "Maldição de Holten"
+	},
+	"P2_Town": {
+		"act": "Interludes",
+		"zoneName": "A Barya Roubada"
+	},
+	"P3_Town": {
+		"act": "Interludes",
+		"zoneName": "A Contingência de Doryani"
+	}
+}

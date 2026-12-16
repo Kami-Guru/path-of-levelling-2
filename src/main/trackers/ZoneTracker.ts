@@ -2,6 +2,7 @@ import log from "electron-log";
 import fs from "fs";
 import path from "path";
 import {
+	getActNamesPath,
 	getZoneLayoutImagesAbsolutePath,
 	getZoneNotesPath,
 	getZoneReferenceDataPath,
@@ -17,6 +18,7 @@ import {
 	DefaultActAndZoneNotes,
 	DefaultGemBuild,
 	LockNoteOptionZodSchema,
+	Language,
 } from "../zodSchemas/schemas.js";
 import { SettingsService } from "../services/Settings.js";
 import { cpuUsage } from "process";
@@ -36,6 +38,11 @@ export class ZoneTracker {
 	zoneImageFilePaths: string[] = [""];
 	zoneReferenceData: ZoneCodeToZoneReference = Object();
 
+	// Language of the built-in notes and zone names. Act names stay as keys ("Act 1"), and
+	// actLabels maps them to what the UI shows (e.g. "Ato 1"). Missing labels show the key.
+	language: Language = "en";
+	actLabels: Record<string, string> = {};
+
 	// Guide
 	actNotes: string = "";
 	zoneNotes: string = "";
@@ -49,16 +56,9 @@ export class ZoneTracker {
 	// SettingsService needs to be loaded to call this.loadActNotes
 	// StateTracker required for this.saveZoneFromCode
 	constructor(storeService: StoreService, stateTracker: StateTracker, settingsService: SettingsService) {
-		this.zoneReferenceData = JSON.parse(
-			fs.readFileSync(getZoneReferenceDataPath(getProfile().Id), "utf-8")
-		);
+		this.language = storeService.getGlobalSetting("language") ?? "en";
 
-		// ...new Set() removes duplicates
-		this.allActs = [
-			...new Set(
-				Object.values(this.zoneReferenceData).map((zoneReference) => zoneReference.act)
-			),
-		];
+		this.loadZoneReferenceData();
 
 		this.loadDefaultActAndZoneNotes();
 
@@ -70,6 +70,42 @@ export class ZoneTracker {
 
 	init() { }
 
+	loadZoneReferenceData() {
+		this.zoneReferenceData = JSON.parse(
+			fs.readFileSync(getZoneReferenceDataPath(getProfile().Id, this.language), "utf-8")
+		);
+
+		// ...new Set() removes duplicates
+		this.allActs = [
+			...new Set(
+				Object.values(this.zoneReferenceData).map((zoneReference) => zoneReference.act)
+			),
+		];
+
+		const actNamesPath = getActNamesPath(getProfile().Id, this.language);
+		try {
+			this.actLabels = actNamesPath ? JSON.parse(fs.readFileSync(actNamesPath, "utf-8")) : {};
+		} catch (error) {
+			log.info("Could not load act names at path", actNamesPath);
+			this.actLabels = {};
+		}
+	}
+
+	/** Reloads zone names and built-in notes after the language setting changes. The user's
+	 * own notes in builds are kept: they are keyed by act name and zone code, not by text. */
+	reloadLanguage(language: Language) {
+		log.info("Reloading zone data for language", language);
+		this.language = language;
+
+		this.loadZoneReferenceData();
+		this.loadDefaultActAndZoneNotes();
+
+		// Both of these call saveZoneFromCode(this.zoneCode, true), which refreshes the zone
+		// name and the zones in the act from the new reference data.
+		this.loadActNotes();
+		this.loadZoneNotes();
+	}
+
 	getZoneDataDto(): ZoneDataDto {
 		return {
 			act: this.actName,
@@ -77,6 +113,7 @@ export class ZoneTracker {
 			zoneCode: this.zoneCode,
 			allActs: this.allActs,
 			allZonesInAct: this.allZonesInAct,
+			actLabels: this.actLabels,
 			actNotes: this.actNotes,
 			zoneNotes: this.zoneNotes,
 		};
@@ -101,7 +138,7 @@ export class ZoneTracker {
 	}
 
 	loadDefaultActAndZoneNotes() {
-		this.defaultZoneNotesPath = getZoneNotesPath(getProfile().Id);
+		this.defaultZoneNotesPath = getZoneNotesPath(getProfile().Id, this.language);
 		log.info("Trying to load zone notes at path", this.defaultZoneNotesPath);
 
 		try {

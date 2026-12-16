@@ -9,6 +9,7 @@ export function ZoneNotesComponent(props: { sharedZoneCode: string; setSharedZon
 		zoneNameSelected: "",
 		allActNames: [""],
 		allZoneNames: [""],
+		actLabels: {} as Record<string, string>,
 		currentActNotes: "",
 		currentZoneNotes: "",
 	});
@@ -19,6 +20,7 @@ export function ZoneNotesComponent(props: { sharedZoneCode: string; setSharedZon
 			zoneNameSelected: zoneTracker.zone,
 			allActNames: zoneTracker.allActs,
 			allZoneNames: zoneTracker.allZonesInAct,
+			actLabels: zoneTracker.actLabels ?? {},
 			currentActNotes: zoneTracker.actNotes,
 			currentZoneNotes: zoneTracker.zoneNotes,
 		});
@@ -177,7 +179,7 @@ export function ZoneNotesComponent(props: { sharedZoneCode: string; setSharedZon
 					{zoneDropdown.allActNames.map(function (act: any) {
 						return (
 							<option value={act} selected={act == zoneDropdown.actNameSelected}>
-								{act}
+								{zoneDropdown.actLabels[act] ?? act}
 							</option>
 						);
 					})}

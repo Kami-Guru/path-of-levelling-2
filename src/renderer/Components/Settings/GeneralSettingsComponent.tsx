@@ -27,6 +27,19 @@ export function GeneralSettingsComponent({
         setFontSizeInput(String(fontSize));
     }, [fontSize]);
 
+    // Language of the built-in notes and zone names
+    const [language, setLanguage] = useState('en');
+
+    useEffect(() => {
+        window.electron.getLanguage().then((language) => setLanguage(language));
+    }, []);
+
+    const handleLanguageChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+        window.electron.saveLanguage(event.target.value).then((savedLanguage) => {
+            setLanguage(savedLanguage);
+        });
+    };
+
     const handleSaveFontSize = () => {
         const parsed = parseInt(fontSizeInput, 10);
         if (!isNaN(parsed)) {
@@ -94,6 +107,19 @@ export function GeneralSettingsComponent({
                 <button onClick={handleSaveFontSize} style={{ marginLeft: 8 }}>
                     Save
                 </button>
+            </div>
+            <div className="LanguageWrapper">
+                <label className="SettingsLabel">Notes language / Idioma das notas:</label>
+                <select
+                    className="LanguageDropdown"
+                    name="language"
+                    value={language}
+                    onChange={handleLanguageChange}
+                    style={{ marginLeft: 8 }}
+                >
+                    <option value="en">English</option>
+                    <option value="pt-BR">Português (Brasil)</option>
+                </select>
             </div>
             <div className="HotkeysWrapper">
                 <h3>Hotkeys</h3>

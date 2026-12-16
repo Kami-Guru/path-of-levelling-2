@@ -155,6 +155,24 @@ function createIPCEventListeners(mainWindow: BrowserWindow, logWatcher: LogWatch
 		return objectFactory.getSettingsService().getFontSize();
 	});
 
+	ipcMainHandle("getLanguage", async (_) => {
+		return objectFactory.getSettingsService().getLanguage();
+	});
+
+	ipcMainHandle("saveLanguage", async (_, language) => {
+		const newLanguage = objectFactory.getSettingsService().saveLanguage(language);
+		objectFactory.getZoneTracker().reloadLanguage(newLanguage);
+
+		// Zone names and built-in notes changed: refresh the Zone Tracker overlay
+		ipcWebContentsSend(
+			"zoneUpdatesFromLog",
+			mainWindow.webContents,
+			objectFactory.getZoneTracker().getZoneDataDto()
+		);
+
+		return newLanguage;
+	});
+
 	// Handle events from the General Settings overlay
 	ipcMainHandle("getClientPath", async (_) => {
 		return objectFactory.getSettingsService().getClientTxtPath();
