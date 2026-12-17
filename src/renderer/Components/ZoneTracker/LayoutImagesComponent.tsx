@@ -1,7 +1,9 @@
+import { useTranslation } from "../../i18n";
 import { useEffect, useState } from 'react';
 import { Rnd } from 'react-rnd';
 
 export function LayoutImagesComponent(props: { sharedZoneCode: any }) {
+	const { t } = useTranslation();
 	const [filePaths, setFilePaths] = useState(['']);
 
 	// Get initial state - this is required for layout images to appear when the component
@@ -101,12 +103,12 @@ export function LayoutImagesComponent(props: { sharedZoneCode: any }) {
 			{/* Move/Resize button just to the right */}
 			{isHovered && !moveMode && (
 				<div className="TrackerMoveResizeButtonContainer">
-					<button onClick={() => setMoveMode(true)}>Move/Resize</button>
+					<button onClick={() => setMoveMode(true)}>{t("Move/Resize")}</button>
 				</div>
 			)}
 			{moveMode && (
 				<div className="TrackerMoveResizeButtonContainer">
-					<button onClick={() => setMoveMode(false)}>Done</button>
+					<button onClick={() => setMoveMode(false)}>{t("Done")}</button>
 				</div>
 			)}
 			<div className="LayoutImages">

@@ -1,7 +1,9 @@
+import { useTranslation } from "../i18n";
 import { useEffect, useState } from 'react';
 import { Rnd } from 'react-rnd';
 
 export function GemTrackerComponent() {
+	const { t } = useTranslation();
 	const [gemDropdown, setGemDropdown] = useState({
 		selectedLevel: 0,
 		gemLinks: [''],
@@ -47,14 +49,12 @@ export function GemTrackerComponent() {
 
 	const getGemLevelDisplayString = (gemSetupLevel: any, index: number) => {
 		if (index == gemDropdown.allGemSetupLevels.length - 1) {
-			return 'Level: ' + gemSetupLevel.toString() + '+';
+			return t("Level: {level}+", { level: gemSetupLevel });
 		} else {
-			return (
-				'Level: ' +
-				gemSetupLevel.toString() +
-				' to ' +
-				gemDropdown.allGemSetupLevels[index + 1].toString()
-			);
+			return t("Level: {from} to {to}", {
+				from: gemSetupLevel,
+				to: gemDropdown.allGemSetupLevels[index + 1],
+			});
 		}
 	};
 
@@ -140,12 +140,12 @@ export function GemTrackerComponent() {
 			{/* Move/Resize button just to the right */}
 			{isHovered && !moveMode && (
 				<div className="TrackerMoveResizeButtonContainer">
-					<button onClick={() => setMoveMode(true)}>Move/Resize</button>
+					<button onClick={() => setMoveMode(true)}>{t("Move/Resize")}</button>
 				</div>
 			)}
 			{moveMode && (
 				<div className="TrackerMoveResizeButtonContainer">
-					<button onClick={() => setMoveMode(false)}>Done</button>
+					<button onClick={() => setMoveMode(false)}>{t("Done")}</button>
 				</div>
 			)}
 			<div className="GemTracker">
@@ -175,7 +175,7 @@ export function GemTrackerComponent() {
 				</select>
 				<div className="GemLinksDiv">
 					{gemDropdown.gemLinks?.map(function (gemLink: string) {
-						return <p className="GemLinks">{gemLink}</p>;
+						return <p className="GemLinks">{t(gemLink)}</p>;
 					})}
 					<p className="GemLinks"> </p>
 					{/*  TODO: This is a newline basically, I proooobably shouldn't be doing this lol */}

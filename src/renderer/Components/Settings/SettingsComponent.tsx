@@ -1,3 +1,4 @@
+import { useTranslation } from "../../i18n";
 import { useEffect, useState } from 'react';
 import { Rnd } from 'react-rnd';
 // Import missing components
@@ -14,6 +15,7 @@ export function SettingsComponent({
 	setFontSizeFunction: (n: number) => void;
 	fontSize: number;
 }) {
+	const { t } = useTranslation();
 	const [activePage, setActivePage] = useState<'General' | 'Gems' | 'Act Notes' | 'Zone Notes' | 'About'>('General');
 	const [isHovered, setIsHovered] = useState(false);
 	const [moveMode, setMoveMode] = useState(false);
@@ -112,12 +114,12 @@ export function SettingsComponent({
 			{/* Move/Resize button just to the right */}
 			{isHovered && !moveMode && (
 				<div className="TrackerMoveResizeButtonContainer">
-					<button onClick={() => setMoveMode(true)}>Move/Resize</button>
+					<button onClick={() => setMoveMode(true)}>{t("Move/Resize")}</button>
 				</div>
 			)}
 			{moveMode && (
 				<div className="TrackerMoveResizeButtonContainer">
-					<button onClick={() => setMoveMode(false)}>Done</button>
+					<button onClick={() => setMoveMode(false)}>{t("Done")}</button>
 				</div>
 			)}
 			<div className="SettingsOverlay">
@@ -127,12 +129,12 @@ export function SettingsComponent({
 					{/* Hidden Move Button */}
 					{isHovered && !moveMode && (
 						<div className="SettingsMenu">
-							<button onClick={() => setMoveMode(true)}>Move/Resize</button>
+							<button onClick={() => setMoveMode(true)}>{t("Move/Resize")}</button>
 						</div>
 					)}
 					{moveMode && (
 						<div className="SettingsMenu">
-							<button onClick={() => setMoveMode(false)}>Done</button>
+							<button onClick={() => setMoveMode(false)}>{t("Done")}</button>
 						</div>
 					)}
 				</div>
@@ -142,31 +144,31 @@ export function SettingsComponent({
 						className={`SidebarTab${activePage === 'General' ? ' Active' : ''}`}
 						onClick={() => setActivePage('General')}
 					>
-						<h3>General</h3>
+						<h3>{t("General")}</h3>
 					</button>
 					<button
 						className={`SidebarTab${activePage === 'Gems' ? ' Active' : ''}`}
 						onClick={() => setActivePage('Gems')}
 					>
-						<h3>Gems</h3>
+						<h3>{t("Gems")}</h3>
 					</button>
 					<button
 						className={`SidebarTab${activePage === 'Act Notes' ? ' Active' : ''}`}
 						onClick={() => setActivePage('Act Notes')}
 					>
-						<h3>Act Notes</h3>
+						<h3>{t("Act Notes")}</h3>
 					</button>
 					<button
 						className={`SidebarTab${activePage === 'Zone Notes' ? ' Active' : ''}`}
 						onClick={() => setActivePage('Zone Notes')}
 					>
-						<h3>Zone Notes</h3>
+						<h3>{t("Zone Notes")}</h3>
 					</button>
 					<button
 						className={`SidebarTab${activePage === 'About' ? ' Active' : ''}`}
 						onClick={() => setActivePage('About')}
 					>
-						<h3>About</h3>
+						<h3>{t("About")}</h3>
 					</button>
 				</div>
 				{/* Main Content */}

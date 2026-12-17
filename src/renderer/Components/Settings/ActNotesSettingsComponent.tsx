@@ -1,3 +1,4 @@
+import { useTranslation } from "../../i18n";
 import React, { useEffect, useState } from "react";
 import { ActNote, LockNoteOption } from "../../../main/zodSchemas/schemas";
 
@@ -33,6 +34,7 @@ function getLockButtonProps(lockNoteOption: LockNoteOption): {
 }
 
 export function ActNotesSettingsComponent() {
+	const { t } = useTranslation();
     const [selectedBuild, setSelectedBuild] = useState("");
     const [allBuildNames, setAllBuildNames] = useState<string[]>([]);
     const [addingBuild, setAddingBuild] = useState(false);
@@ -87,7 +89,7 @@ export function ActNotesSettingsComponent() {
     const handleDeleteBuild = () => {
         if (
             selectedBuild &&
-            window.confirm(`Are you sure you want to delete build "${selectedBuild}"?`)
+            window.confirm(t('Are you sure you want to delete build "{name}"?', { name: selectedBuild }))
         ) {
             window.electron.postDeleteBuildFromActNotes(selectedBuild).then((response) => {
                 setSelectedBuild(response.buildName);
@@ -189,9 +191,9 @@ export function ActNotesSettingsComponent() {
                 <button
                     className="ActNotesSettingsResetActButton"
                     onClick={() => handleResetAct(actNote.actName)}
-                    title={`Reset notes for ${actNote.actName} to default`}
+                    title={t("Reset notes for {name} to default", { name: actNote.actName })}
                 >
-                    Reset
+                    {t("Reset")}
                 </button>
             </div>
         );
@@ -199,11 +201,11 @@ export function ActNotesSettingsComponent() {
 
     return (
         <div className="ActNotesSettingsComponent">
-            <h3>Act Notes</h3>
+            <h3>{t("Act Notes")}</h3>
 
             {/* Row at the top for selecting/adding/deleting build */}
             <div className="ActNotesSettingsBuildRow">
-                <label htmlFor="build-select">Select Build:</label>
+                <label htmlFor="build-select">{t("Select Build:")}</label>
                 <select
                     id="build-select"
                     value={addingBuild ? "__add__" : selectedBuild}
@@ -215,15 +217,15 @@ export function ActNotesSettingsComponent() {
                             {buildName}
                         </option>
                     ))}
-                    <option value="__add__">Add build...</option>
+                    <option value="__add__">{t("Add build...")}</option>
                 </select>
                 {!addingBuild && (
                     <button
                         className="ActNotesSettingsDeleteBuildButton"
                         onClick={handleDeleteBuild}
-                        title="Delete current build"
+                        title={t("Delete current build")}
                     >
-                        Delete Build
+                        {t("Delete Build")}
                     </button>
                 )}
             </div>
@@ -235,16 +237,16 @@ export function ActNotesSettingsComponent() {
                         className="ActNotesSettingsCopyButton"
                         onClick={handleCopyActNotesFromBuild}
                         disabled={!buildToCopyName || buildToCopyName === selectedBuild}
-                        title="Copy act notes from another build"
+                        title={t("Copy act notes from another build")}
                     >
-                        Copy Act Notes From:
+                        {t("Copy Act Notes From:")}
                     </button>
                     <select
                         className="ActNotesSettingsCopySelect"
                         value={buildToCopyName}
                         onChange={e => setBuildToCopyName(e.target.value)}
                     >
-                        <option value="">Select build...</option>
+                        <option value="">{t("Select build...")}</option>
                         {allBuildNames
                             .filter(name => name !== selectedBuild)
                             .map(name => (
@@ -261,7 +263,7 @@ export function ActNotesSettingsComponent() {
                         type="text"
                         value={newBuildName}
                         onChange={(e) => setNewBuildName(e.target.value)}
-                        placeholder="Enter new build name"
+                        placeholder={t("Enter new build name")}
                         className="ActNotesSettingsAddBuildInput"
                     />
                     <button
@@ -271,7 +273,7 @@ export function ActNotesSettingsComponent() {
                             !newBuildName.trim() || allBuildNames.includes(newBuildName.trim())
                         }
                     >
-                        Create
+                        {t("Create")}
                     </button>
                 </div>
             )}
@@ -282,7 +284,7 @@ export function ActNotesSettingsComponent() {
 
             <div className="ActNotesSettingsBanner">
                 <button className="ActNotesSettingsSaveButton" onClick={handleSaveActNotes}>
-                    Save
+                    {t("Save")}
                 </button>
             </div>
         </div>
