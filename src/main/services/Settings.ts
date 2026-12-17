@@ -1,6 +1,6 @@
 import { BrowserWindow } from 'electron';
 import { LogWatcherService } from './LogWatcherService.js';
-import { OverlayPosition, UiSettings } from '../zodSchemas/schemas.js';
+import { Language, LanguageZodSchema, OverlayPosition, UiSettings } from '../zodSchemas/schemas.js';
 import { objectFactory } from '../objectFactory.js';
 
 export class SettingsService {
@@ -15,6 +15,19 @@ export class SettingsService {
 
 	saveFontSize(fontSize: number) {
 		objectFactory.getStoreService().setGlobalSetting('fontSize', fontSize);
+	}
+
+	getLanguage(): Language {
+		return objectFactory.getStoreService().getGlobalSetting('language') ?? 'en';
+	}
+
+	/** Saves the language if it is a supported one, then returns the language now in use. */
+	saveLanguage(language: string): Language {
+		const parsed = LanguageZodSchema.safeParse(language);
+		if (parsed.success) {
+			objectFactory.getStoreService().setGlobalSetting('language', parsed.data);
+		}
+		return this.getLanguage();
 	}
 
 	getClientTxtPath(): string {

@@ -1,7 +1,9 @@
+import { useTranslation } from "../i18n";
 import { useEffect, useState } from "react";
 import { Rnd } from "react-rnd";
 
 export function LevelTrackerComponent() {
+	const { t } = useTranslation();
 	//TODO need to do a lot of renaming here since this was copied from zone tracker
 	//TODO eg there is no dropdown, you can't even input on the level tracker currently
 	const [levelDropdown, setLevelDropdown] = useState({
@@ -36,7 +38,7 @@ export function LevelTrackerComponent() {
 		// @ts-ignore
 		var diff = levelDropdown.playerLevel - levelDropdown.monsterLevel;
 
-		return "Level Diff: " + (diff < 0 ? "" : "+") + diff.toString();
+		return t("Level Diff:") + " " + (diff < 0 ? "" : "+") + diff.toString();
 	}
 
 	// Setting up the deggable/resizable state
@@ -125,17 +127,17 @@ export function LevelTrackerComponent() {
 			{/* Move/Resize button just to the right */}
 			{isHovered && !moveMode && (
 				<div className="TrackerMoveResizeButtonContainer">
-					<button onClick={() => setMoveMode(true)}>Move/Resize</button>
+					<button onClick={() => setMoveMode(true)}>{t("Move/Resize")}</button>
 				</div>
 			)}
 			{moveMode && (
 				<div className="TrackerMoveResizeButtonContainer">
-					<button onClick={() => setMoveMode(false)}>Done</button>
+					<button onClick={() => setMoveMode(false)}>{t("Done")}</button>
 				</div>
 			)}
 			<div className="LevelTracker">
 				<p>{getDiffLine()}</p>
-				<p className="ExpMulti">Exp Multi: {levelDropdown.expMulti.toString()}</p>
+				<p className="ExpMulti">{t("Exp Multi:")} {levelDropdown.expMulti.toString()}</p>
 			</div>
 		</Rnd>
 	);

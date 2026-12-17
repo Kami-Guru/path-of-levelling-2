@@ -1,7 +1,9 @@
+import { useTranslation } from "../../i18n";
 import React, { useState, useEffect } from "react";
 import { GemSetup } from "../../../main/zodSchemas/schemas";
 
 export function GemSettingsComponent() {
+	const { t } = useTranslation();
 	const [selectedBuild, setSelectedBuild] = useState("");
 	const [allBuildNames, setAllBuildNames] = useState<string[]>([]);
 	const [addingBuild, setAddingBuild] = useState(false);
@@ -92,7 +94,7 @@ export function GemSettingsComponent() {
 	const handleDeleteBuild = () => {
 		if (
 			selectedBuild &&
-			window.confirm(`Are you sure you want to delete build "${selectedBuild}"?`)
+			window.confirm(t('Are you sure you want to delete build "{name}"?', { name: selectedBuild }))
 		) {
 			window.electron.postDeleteBuild(selectedBuild).then((response) => {
 				setSelectedBuild(response.buildName);
@@ -127,9 +129,9 @@ export function GemSettingsComponent() {
 
 	return (
 		<div className="GemSettingsComponent">
-			<h3>Gems Settings</h3>
+			<h3>{t("Gems Settings")}</h3>
 			<div className="GemSettingsBuildRow">
-				<label htmlFor="build-select">Select Build:</label>
+				<label htmlFor="build-select">{t("Select Build:")}</label>
 				<select
 					id="build-select"
 					value={addingBuild ? "__add__" : selectedBuild}
@@ -141,15 +143,15 @@ export function GemSettingsComponent() {
 							{buildName}
 						</option>
 					))}
-					<option value="__add__">Add build...</option>
+					<option value="__add__">{t("Add build...")}</option>
 				</select>
 				{!addingBuild && (
 					<button
 						className="GemSettingsDeleteBuildButton"
 						onClick={handleDeleteBuild}
-						title="Delete current build"
+						title={t("Delete current build")}
 					>
-						Delete Build
+						{t("Delete Build")}
 					</button>
 				)}
 			</div>
@@ -159,7 +161,7 @@ export function GemSettingsComponent() {
 						type="text"
 						value={newBuildName}
 						onChange={(e) => setNewBuildName(e.target.value)}
-						placeholder="Enter new build name"
+						placeholder={t("Enter new build name")}
 						className="GemSettingsAddBuildInput"
 					/>
 					<button
@@ -169,7 +171,7 @@ export function GemSettingsComponent() {
 							!newBuildName.trim() || allBuildNames.includes(newBuildName.trim())
 						}
 					>
-						Create
+						{t("Create")}
 					</button>
 				</div>
 			)}
@@ -177,7 +179,7 @@ export function GemSettingsComponent() {
 				{editableGemSetups.map((setup, idx) => (
 					<div key={idx} className="GemSettingsBlock">
 						<label>
-							Level:&nbsp;
+							{t("Level:")}&nbsp;
 							<input
 								type="number"
 								value={setup.level}
@@ -198,7 +200,7 @@ export function GemSettingsComponent() {
 							onClick={() => {
 								setEditableGemSetups(editableGemSetups.filter((_, i) => i !== idx));
 							}}
-							title="Remove block"
+							title={t("Remove block")}
 						>
 							&times;
 						</button>
@@ -217,12 +219,12 @@ export function GemSettingsComponent() {
 						]);
 					}}
 				>
-					+ Add Gem Setup
+					{t("+ Add Gem Setup")}
 				</button>
 			</div>
 			<div className="GemSettingsBanner">
 				<button className="GemSettingsSaveButton" onClick={handleSaveBuild}>
-					Save
+					{t("Save")}
 				</button>
 			</div>
 		</div>

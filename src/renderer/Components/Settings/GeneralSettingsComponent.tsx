@@ -1,3 +1,4 @@
+import { useTranslation } from "../../i18n";
 import { electron } from 'process';
 import { useEffect, useState } from 'react';
 
@@ -8,6 +9,7 @@ export function GeneralSettingsComponent({
     fontSize: number;
     setFontSizeFunction: (n: number) => void;
 }) {
+	const { t, language, setLanguage } = useTranslation();
     // Setting up the Client Path inputs
     const [clientPath, setClientPath] = useState('');
     const [isClientPathSaveClicked, setIsClientPathSaveClicked] = useState(false);
@@ -26,6 +28,14 @@ export function GeneralSettingsComponent({
     useEffect(() => {
         setFontSizeInput(String(fontSize));
     }, [fontSize]);
+
+    // Language of the UI and of the built-in notes and zone names. Saving it also reloads the
+    // zone notes in the main process; the shared context re-renders every overlay window.
+    const handleLanguageChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+        window.electron.saveLanguage(event.target.value).then((savedLanguage) => {
+            setLanguage(savedLanguage === 'pt-BR' ? 'pt-BR' : 'en');
+        });
+    };
 
     const handleSaveFontSize = () => {
         const parsed = parseInt(fontSizeInput, 10);
@@ -61,9 +71,9 @@ export function GeneralSettingsComponent({
 
     const getClientPathSaveButtonText = () => {
         if (isClientPathSaveClicked) {
-            return 'Saved!';
+            return t('Saved!');
         }
-        return 'Save';
+        return t('Save');
     };
 
     const conditionalDisplayClientWatcherWarning = () => {
@@ -73,16 +83,16 @@ export function GeneralSettingsComponent({
 
         return (
             <p className="ClientWatcherNotActiveWarning">
-                Cannot access Path Of Exile 2 logs! Please update your path!
+                {t("Cannot access Path Of Exile 2 logs! Please update your path!")}
             </p>
         );
     };
 
     return (
         <div className="GeneralSettingsComponent">
-            <h3>General Settings</h3>
+            <h3>{t("General Settings")}</h3>
             <div className="FontSizeUpdaterWrapper">
-                <label className="SettingsLabel">Font Size:</label>
+                <label className="SettingsLabel">{t("Font Size:")}</label>
                 <input
                     autoComplete={fontSize.toString()}
                     className="FontSizeInput"
@@ -92,27 +102,40 @@ export function GeneralSettingsComponent({
                     type="number"
                 />
                 <button onClick={handleSaveFontSize} style={{ marginLeft: 8 }}>
-                    Save
+                    {t("Save")}
                 </button>
             </div>
+            <div className="LanguageWrapper">
+                <label className="SettingsLabel">{t("Language / Idioma:")}</label>
+                <select
+                    className="LanguageDropdown"
+                    name="language"
+                    value={language}
+                    onChange={handleLanguageChange}
+                    style={{ marginLeft: 8 }}
+                >
+                    <option value="en">English</option>
+                    <option value="pt-BR">Português (Brasil)</option>
+                </select>
+            </div>
             <div className="HotkeysWrapper">
-                <h3>Hotkeys</h3>
+                <h3>{t("Hotkeys")}</h3>
                 <div className="HotkeysRow">
-                    <p>Show/hide settings: Ctrl+Alt+s</p>
-                    <p>Show/hide zone notes: Ctrl+Alt+z</p>
-                    <p>Show/hide layout images: Ctrl+Alt+i</p>
-                    <p>Show/hide level tracker: Ctrl+Alt+l</p>
-                    <p>Show/hide gem tracker: Ctrl+Alt+g</p>
+                    <p>{t("Show/hide settings: Ctrl+Alt+s")}</p>
+                    <p>{t("Show/hide zone notes: Ctrl+Alt+z")}</p>
+                    <p>{t("Show/hide layout images: Ctrl+Alt+i")}</p>
+                    <p>{t("Show/hide level tracker: Ctrl+Alt+l")}</p>
+                    <p>{t("Show/hide gem tracker: Ctrl+Alt+g")}</p>
                 </div>
             </div>
             <div className="ClientPathUpdaterWrapper">
-                <h3>Enter your Client.txt Path here</h3>
+                <h3>{t("Enter your Client.txt Path here")}</h3>
                 <div>
-                    <p>Required for automatic updating. Path should look like this:</p>
+                    <p>{t("Required for automatic updating. Path should look like this:")}</p>
                     <p>{'<path-to-steam>'}/steamapps/common/Path of Exile 2/logs/Client.txt</p>
                     {conditionalDisplayClientWatcherWarning()}
                     <label className="SettingsLabel">
-                        Path:
+                        {t("Path:")}
                         <input
                             autoComplete={clientPath}
                             className="ClientPathInput"

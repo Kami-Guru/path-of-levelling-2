@@ -11,6 +11,8 @@ declare global {
 			getFontScalingFactor: () => Promise<number>;
 			getFontSize: () => Promise<number>;
 			saveFontSize: (fontSize: number) => void;
+			getLanguage: () => Promise<string>;
+			saveLanguage: (language: string) => Promise<string>;
 
 			// Client.txt tracking
 			getIsClientWatcherActive: () => Promise<boolean>;

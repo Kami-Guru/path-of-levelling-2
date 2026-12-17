@@ -1,7 +1,7 @@
 import { app } from "electron";
 import path from "path";
 import fs from "fs";
-import { ProfileId } from "./zodSchemas/schemas.js";
+import { Language, ProfileId } from "./zodSchemas/schemas.js";
 import { getProfile } from "./profiles/profiles.js";
 
 export function isDev(): boolean {
@@ -28,13 +28,29 @@ export function getDesktopIconPath() {
 	);
 }
 
-export function getZoneNotesPath(profileId: ProfileId): string {
+export function getZoneNotesPath(profileId: ProfileId, language: Language = "en"): string {
 	// Path to the default Act and Zone notes - <profileId>/referenceData/zoneNotes.json
-	return path.join(getProfilePath(profileId), "referenceData", "zoneNotes.json");
+	return getReferenceDataPath(profileId, "zoneNotes.json", language);
 }
 
-export function getZoneReferenceDataPath(profileId: ProfileId): string {
-	return path.join(getProfilePath(profileId), "referenceData", "zoneReferenceData.json");
+export function getZoneReferenceDataPath(profileId: ProfileId, language: Language = "en"): string {
+	return getReferenceDataPath(profileId, "zoneReferenceData.json", language);
+}
+
+/** Display names for the acts, e.g. { "Act 1": "Ato 1" }. Only exists for translations. */
+export function getActNamesPath(profileId: ProfileId, language: Language): string | undefined {
+	const localizedPath = path.join(getProfilePath(profileId), "referenceData", language, "actNames.json");
+	return fs.existsSync(localizedPath) ? localizedPath : undefined;
+}
+
+/** Translations live in <profileId>/referenceData/<language>/<fileName>. Falls back to the
+ * English file when there is no translation for that profile/language. */
+function getReferenceDataPath(profileId: ProfileId, fileName: string, language: Language): string {
+	const defaultPath = path.join(getProfilePath(profileId), "referenceData", fileName);
+	if (language === "en") return defaultPath;
+
+	const localizedPath = path.join(getProfilePath(profileId), "referenceData", language, fileName);
+	return fs.existsSync(localizedPath) ? localizedPath : defaultPath;
 }
 
 export function getZoneLayoutImagesAbsolutePath() {

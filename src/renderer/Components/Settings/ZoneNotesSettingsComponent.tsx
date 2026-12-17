@@ -1,3 +1,4 @@
+import { useTranslation } from "../../i18n";
 import React, { useEffect, useState, useRef } from "react";
 import { LockNoteOption, ZoneNote } from "../../../main/zodSchemas/schemas";
 
@@ -33,6 +34,7 @@ function getLockButtonProps(lockNoteOption: LockNoteOption): {
 }
 
 export function ZoneNotesSettingsComponent() {
+	const { t } = useTranslation();
     const [selectedBuild, setSelectedBuild] = useState("");
     const [allBuildNames, setAllBuildNames] = useState<string[]>([]);
     const [addingBuild, setAddingBuild] = useState(false);
@@ -89,7 +91,7 @@ export function ZoneNotesSettingsComponent() {
     const handleDeleteBuild = () => {
         if (
             selectedBuild &&
-            window.confirm(`Are you sure you want to delete build "${selectedBuild}"?`)
+            window.confirm(t('Are you sure you want to delete build "{name}"?', { name: selectedBuild }))
         ) {
             window.electron.postDeleteBuildFromZoneNotes(selectedBuild).then((response) => {
                 setSelectedBuild(response.buildName);
@@ -227,9 +229,9 @@ export function ZoneNotesSettingsComponent() {
                 <button
                     className="ZoneNotesSettingsResetZoneButton"
                     onClick={() => handleResetZone(zoneNote.zoneCode)}
-                    title={`Reset notes for ${zoneNote.zoneCode} to default`}
+                    title={t("Reset notes for {name} to default", { name: zoneNote.zoneCode })}
                 >
-                    Reset
+                    {t("Reset")}
                 </button>
             </div>
         );
@@ -237,11 +239,11 @@ export function ZoneNotesSettingsComponent() {
 
     return (
         <div className="ZoneNotesSettingsComponent" ref={containerRef}>
-            <h3>Zone Notes</h3>
+            <h3>{t("Zone Notes")}</h3>
 
             {/* Row at the top for selecting/adding/deleting build */}
             <div className="ZoneNotesSettingsBuildRow">
-                <label htmlFor="build-select">Select Build:</label>
+                <label htmlFor="build-select">{t("Select Build:")}</label>
                 <select
                     id="build-select"
                     value={addingBuild ? "__add__" : selectedBuild}
@@ -253,15 +255,15 @@ export function ZoneNotesSettingsComponent() {
                             {buildName}
                         </option>
                     ))}
-                    <option value="__add__">Add build...</option>
+                    <option value="__add__">{t("Add build...")}</option>
                 </select>
                 {!addingBuild && (
                     <button
                         className="ZoneNotesSettingsDeleteBuildButton"
                         onClick={handleDeleteBuild}
-                        title="Delete current build"
+                        title={t("Delete current build")}
                     >
-                        Delete Build
+                        {t("Delete Build")}
                     </button>
                 )}
             </div>
@@ -273,16 +275,16 @@ export function ZoneNotesSettingsComponent() {
                         className="ZoneNotesSettingsCopyButton"
                         onClick={handleCopyZoneNotesFromBuild}
                         disabled={!buildToCopyName || buildToCopyName === selectedBuild}
-                        title="Copy zone notes from another build"
+                        title={t("Copy zone notes from another build")}
                     >
-                        Copy Zone Notes From:
+                        {t("Copy Zone Notes From:")}
                     </button>
                     <select
                         className="ZoneNotesSettingsCopySelect"
                         value={buildToCopyName}
                         onChange={e => setBuildToCopyName(e.target.value)}
                     >
-                        <option value="">Select build...</option>
+                        <option value="">{t("Select build...")}</option>
                         {allBuildNames
                             .filter(name => name !== selectedBuild)
                             .map(name => (
@@ -299,7 +301,7 @@ export function ZoneNotesSettingsComponent() {
                         type="text"
                         value={newBuildName}
                         onChange={(e) => setNewBuildName(e.target.value)}
-                        placeholder="Enter new build name"
+                        placeholder={t("Enter new build name")}
                         className="ZoneNotesSettingsAddBuildInput"
                     />
                     <button
@@ -309,7 +311,7 @@ export function ZoneNotesSettingsComponent() {
                             !newBuildName.trim() || allBuildNames.includes(newBuildName.trim())
                         }
                     >
-                        Create
+                        {t("Create")}
                     </button>
                 </div>
             )}
@@ -320,7 +322,7 @@ export function ZoneNotesSettingsComponent() {
 
             <div className="ZoneNotesSettingsBanner">
                 <button className="ZoneNotesSettingsSaveButton" onClick={handleSaveZoneNotes}>
-                    Save
+                    {t("Save")}
                 </button>
             </div>
         </div>

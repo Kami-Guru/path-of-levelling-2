@@ -19,6 +19,8 @@ type channelReturnTypeMapping = {
 	getFontScalingFactor: number;
 	getFontSize: number;
 	saveFontSize: number;
+	getLanguage: string;
+	saveLanguage: string;
 
 	getClientPath: string;
 	saveClientPath: boolean;
@@ -82,6 +84,7 @@ type channelRequestTypeMapping = {
 	saveGemOverlayPositionSettings: OverlayPosition;
 
 	saveFontSize: number;
+	saveLanguage: string;
 
 	saveClientPath: string;
 
@@ -180,6 +183,8 @@ type ZoneDataDto = {
 	zoneCode: string;
 	allActs: string[];
 	allZonesInAct: string[];
+	/** Act name -> name shown in the UI, e.g. "Act 1" -> "Ato 1". May be empty. */
+	actLabels: Record<string, string>;
 	actNotes: string;
 	zoneNotes: string;
 };

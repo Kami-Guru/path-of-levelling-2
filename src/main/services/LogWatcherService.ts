@@ -12,7 +12,10 @@ export class LogWatcherService {
 
 	constructor() {
 		this.newZoneRegex = RegExp('Generating level (.*) area "(.*)" with seed');
-		this.levelUpRegex = RegExp("is now level (.*)");
+		// The level-up line is written in the game's language:
+		//   English:    ": Name (Class) is now level 12"
+		//   Portuguese: ": Name (Class) chegou ao nível 12"
+		this.levelUpRegex = RegExp("(?:is now level|chegou ao n[ií]vel) ([0-9]+)");
 
 		this.previousFileSize = 0;
 
